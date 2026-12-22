@@ -757,6 +757,237 @@ class Store:
         rows = self.list_plans(task_id)
         return rows[-1] if rows else None
 
+    # ---------------------------------------------------------- P3 approvals
+    def _approval_row(self, row: Any) -> dict[str, Any] | None:
+        d = _row(row)
+        return d
+
+    def get_approval(self, approval_id: str) -> dict[str, Any] | None:
+        return self._approval_row(
+            self.conn.execute("SELECT * FROM approvals WHERE id = ?", (approval_id,)).fetchone()
+        )
+
+    def get_approval_by_plan(self, plan_id: str) -> dict[str, Any] | None:
+        return self._approval_row(
+            self.conn.execute("SELECT * FROM approvals WHERE plan_id = ?", (plan_id,)).fetchone()
+        )
+
+    def list_approvals(self, task_id: str) -> list[dict[str, Any]]:
+        rows = self.conn.execute(
+            "SELECT * FROM approvals WHERE task_id = ? ORDER BY confirmed_at, rowid", (task_id,)
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def claim_execution(
+        self,
+        *,
+        approval: dict[str, Any],
+        execution: dict[str, Any],
+        items: list[dict[str, Any]],
+        audit: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Atomically create approval (already consumed by this execution), execution and items.
+
+        Single-use guarantee: an approval row is unique per plan_id and the whole
+        claim runs under BEGIN IMMEDIATE, so concurrent confirm requests cannot
+        create two executions. Raises ValueError("PLAN_ALREADY_APPROVED:<id>")
+        when an approval for the plan already exists.
+        """
+        conn = self.conn
+        conn.commit()  # make sure no implicit transaction is open
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            existing = conn.execute(
+                "SELECT id, consumed_by_execution_id FROM approvals WHERE plan_id = ?",
+                (approval["plan_id"],),
+            ).fetchone()
+            if existing is not None:
+                raise ValueError(f"PLAN_ALREADY_APPROVED:{existing['consumed_by_execution_id'] or ''}")
+            conn.execute(
+                """INSERT INTO approvals (id, task_id, plan_id, revision, digest, session_id, actor,
+                                           channel, confirmed_at, consumed_at, consumed_by_execution_id)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    approval["id"],
+                    approval["task_id"],
+                    approval["plan_id"],
+                    approval["revision"],
+                    approval["digest"],
+                    approval["session_id"],
+                    approval.get("actor", "local-user"),
+                    approval.get("channel", "fixed_ui"),
+                    approval["confirmed_at"],
+                    approval.get("consumed_at"),
+                    approval.get("consumed_by_execution_id"),
+                ),
+            )
+            conn.execute(
+                """INSERT INTO executions (id, task_id, plan_id, approval_id, state, outcome, error,
+                                            recovery_required, cancel_requested, files_total, copy_total,
+                                            skip_total, bytes_planned, bytes_written, started_at,
+                                            finished_at, created_at, updated_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    execution["id"],
+                    execution["task_id"],
+                    execution["plan_id"],
+                    execution["approval_id"],
+                    execution["state"],
+                    execution.get("outcome"),
+                    execution.get("error"),
+                    1 if execution.get("recovery_required") else 0,
+                    1 if execution.get("cancel_requested") else 0,
+                    execution.get("files_total", 0),
+                    execution.get("copy_total", 0),
+                    execution.get("skip_total", 0),
+                    execution.get("bytes_planned", 0),
+                    execution.get("bytes_written", 0),
+                    execution.get("started_at"),
+                    execution.get("finished_at"),
+                    execution["created_at"],
+                    execution["updated_at"],
+                ),
+            )
+            conn.executemany(
+                """INSERT INTO execution_items (id, execution_id, plan_id, seq, file_id, source_rel,
+                                                target_rel, operation, skip_reason, expected_sha256,
+                                                size, state, error, actual_sha256, bytes_written,
+                                                temp_ref, owned_output_ref, published_at, verified_at,
+                                                created_at, updated_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                [
+                    (
+                        it["id"],
+                        it["execution_id"],
+                        it["plan_id"],
+                        it["seq"],
+                        it["file_id"],
+                        it["source_rel"],
+                        it.get("target_rel"),
+                        it["operation"],
+                        it.get("skip_reason"),
+                        it.get("expected_sha256"),
+                        int(it.get("size") or 0),
+                        it["state"],
+                        it.get("error"),
+                        it.get("actual_sha256"),
+                        int(it.get("bytes_written") or 0),
+                        it.get("temp_ref"),
+                        it.get("owned_output_ref"),
+                        it.get("published_at"),
+                        it.get("verified_at"),
+                        it["created_at"],
+                        it["updated_at"],
+                    )
+                    for it in items
+                ],
+            )
+            if audit is not None:
+                conn.execute(
+                    """INSERT INTO reviews (id, task_id, taxonomy_id, subject_id, action, before_json,
+                                            after_json, actor, revision, timestamp)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        new_id(),
+                        audit["task_id"],
+                        audit.get("taxonomy_id"),
+                        audit["subject_id"],
+                        audit["action"],
+                        json.dumps(audit.get("before", {}), ensure_ascii=False),
+                        json.dumps(audit.get("after", {}), ensure_ascii=False),
+                        audit.get("actor", "local-user"),
+                        audit["revision"],
+                        audit["timestamp"],
+                    ),
+                )
+            conn.execute(
+                "UPDATE tasks SET phase = 'ORGANIZE', state = 'EXECUTING', updated_at = ? WHERE id = ?",
+                (execution["updated_at"], execution["task_id"]),
+            )
+            conn.commit()
+        except BaseException:
+            conn.rollback()
+            raise
+        return self.get_execution(execution["id"])  # type: ignore[return-value]
+
+    # --------------------------------------------------------- P3 executions
+    def _execution_row(self, row: Any) -> dict[str, Any] | None:
+        d = _row(row)
+        if d is not None:
+            d["recovery_required"] = bool(d.get("recovery_required"))
+            d["cancel_requested"] = bool(d.get("cancel_requested"))
+        return d
+
+    def get_execution(self, execution_id: str) -> dict[str, Any] | None:
+        return self._execution_row(
+            self.conn.execute("SELECT * FROM executions WHERE id = ?", (execution_id,)).fetchone()
+        )
+
+    def get_execution_by_plan(self, plan_id: str) -> dict[str, Any] | None:
+        return self._execution_row(
+            self.conn.execute("SELECT * FROM executions WHERE plan_id = ?", (plan_id,)).fetchone()
+        )
+
+    def list_executions(self, task_id: str) -> list[dict[str, Any]]:
+        rows = self.conn.execute(
+            "SELECT * FROM executions WHERE task_id = ? ORDER BY created_at, rowid", (task_id,)
+        ).fetchall()
+        return [self._execution_row(r) for r in rows]  # type: ignore[misc]
+
+    def latest_execution(self, task_id: str) -> dict[str, Any] | None:
+        rows = self.list_executions(task_id)
+        return rows[-1] if rows else None
+
+    def update_execution(self, execution_id: str, **fields: Any) -> None:
+        if not fields:
+            return
+        if "recovery_required" in fields:
+            fields["recovery_required"] = 1 if fields["recovery_required"] else 0
+        if "cancel_requested" in fields:
+            fields["cancel_requested"] = 1 if fields["cancel_requested"] else 0
+        fields["updated_at"] = utc_now()
+        cols = ", ".join(f"{k} = ?" for k in fields)
+        self.conn.execute(f"UPDATE executions SET {cols} WHERE id = ?", [*fields.values(), execution_id])
+        self.conn.commit()
+
+    def request_cancel_execution(self, execution_id: str) -> None:
+        self.conn.execute(
+            "UPDATE executions SET cancel_requested = 1, updated_at = ? WHERE id = ?",
+            (utc_now(), execution_id),
+        )
+        self.conn.commit()
+
+    def cancel_execution_requested(self, execution_id: str) -> bool:
+        row = self.conn.execute(
+            "SELECT cancel_requested FROM executions WHERE id = ?", (execution_id,)
+        ).fetchone()
+        return bool(row and row["cancel_requested"])
+
+    def _exec_item_row(self, row: Any) -> dict[str, Any] | None:
+        return _row(row)
+
+    def list_execution_items(self, execution_id: str) -> list[dict[str, Any]]:
+        rows = self.conn.execute(
+            "SELECT * FROM execution_items WHERE execution_id = ? ORDER BY seq", (execution_id,)
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def get_execution_item(self, execution_id: str, file_id: str) -> dict[str, Any] | None:
+        return self._exec_item_row(
+            self.conn.execute(
+                "SELECT * FROM execution_items WHERE execution_id = ? AND file_id = ?",
+                (execution_id, file_id),
+            ).fetchone()
+        )
+
+    def update_execution_item(self, item_id: str, **fields: Any) -> None:
+        if not fields:
+            return
+        fields["updated_at"] = utc_now()
+        cols = ", ".join(f"{k} = ?" for k in fields)
+        self.conn.execute(f"UPDATE execution_items SET {cols} WHERE id = ?", [*fields.values(), item_id])
+        self.conn.commit()
+
     # ------------------------------------------------------------------ counts
     def task_counts(self, task_id: str) -> dict[str, Any]:
         files = self.list_files(task_id)

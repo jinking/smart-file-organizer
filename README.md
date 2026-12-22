@@ -206,3 +206,49 @@ PDF 文本充分性阈值（初始 100 有效字符 / 5% 乱码）、OCR 页预�
 - 全量默认测试：`.venv/bin/python -m pytest -q` → **133 passed, 4 deselected**（`tests/p2` 51 项）。
 - 真实验收脚本：`.venv/bin/python scripts/p2_verify.py --run-id p2_20261222 --provider live --resume` → 9/9 检查 PASS（合成开发集 18 对象，真实 MiniMax-M3.1-Flash）。
 - 本次真实调用：taxonomy 1 次（9,306 tokens，194.3s）+ classify_file 3 次（10,540 tokens，46.7s），0 失败。
+
+---
+
+## 8. P3 安全执行内核（2026-12-22）
+
+> 详细验收记录见 [docs/10_P3_EXECUTION.md](docs/10_P3_EXECUTION.md)。
+
+### 8.1 代码模块
+
+| 模块 | 职责 |
+|---|---|
+| `backend/storage/migrations/003_p3.sql` | `approvals`（每计划唯一、单次消费）、`executions`（每计划唯一）、`execution_items`（逐项状态日志） |
+| `backend/storage/repository.py` | `claim_execution` 在 `BEGIN IMMEDIATE` 事务内原子写入 approval + execution + items + 审计并置任务 `EXECUTING`；执行/条目查询更新与取消标记 |
+| `backend/security/session.py` | `LocalSessionStore`：仅回环 Origin、固定 UI 通道、TTL、CSRF 常量时间校验（供 P4 固定界面使用） |
+| `backend/security/safe_fs.py` | 新增 `create_dir_exclusive`（严格排他建目录）、`unlink_beneath`、`hash_file_beneath` |
+| `backend/execution/approval.py` | 唯一授权网关 `confirm_and_start`：校验会话/CSRF/Origin/显式确认 → 计划最新性/修订/摘要/评审/目标只读预检/空间 → 原子创建已消费 approval + execution |
+| `backend/execution/executor.py` | `run_execution`（授权绑定校验、只读重验、排他建目标根、流式复制+哈希、临时校验、`linkat` 不覆盖发布、发布后校验、取消/失败停止）、`reconcile_execution`、`remaining_plan`、`cleanup_outputs`、`execution_report` |
+| `backend/execution/errors.py` | 稳定错误码（`APPROVAL_REQUIRED/STALE/CONSUMED`、`SOURCE_CHANGED`、`TARGET_EXISTS`、`PATH_OUT_OF_SCOPE`、`RECOVERY_REQUIRED` 等） |
+| `backend/cli/main.py` | 仅新增只读诊断命令 `executions`、`execution-report`；无任何确认/执行/清理命令，`--yes/--force/--auto-approve` 被拒绝 |
+| `scripts/p3_verify.py`、`tests/p3/` | 隔离临时目录验收脚本与 31 项测试 |
+
+### 8.2 CLI（只读诊断）
+
+```bash
+.venv/bin/organizer executions --task <task_id> [--json]
+.venv/bin/organizer execution-report --execution-id <execution_id> [--json]
+```
+
+确认与执行**只能**由固定可视化界面的「确认并开始整理」调用 `confirm_and_start` 触发（P4 实现）；P3 通过测试与 `scripts/p3_verify.py` 的测试专用会话夹具走同一网关代码路径在隔离临时目录验证。
+
+### 8.3 关键实现决策
+
+- **唯一授权入口与单次消费**：`confirm_and_start` 必须同时收到有效回环会话、CSRF、Origin、`confirmation=True`；approval 的创建、消费与 execution/items 写入在同一个 `BEGIN IMMEDIATE` 事务内完成，`plan_id` 唯一约束 + 并发检查保证双击/重放/并发至多产生一个执行。
+- **冻结计划绑定**：确认与执行都重新计算 canonical digest 并核对计划最新性、任务 revision、评审完成与 `DRAFT` 状态；任何分类/命名/目标/revision 变化都会使旧计划与旧确认失效。
+- **只读预检先于创建**：确认阶段只做目标只读预检，不建目录；执行器在 `mkdirat` 目标根之前再次对全部 COPY 源做流式 SHA-256/大小校验并重跑目标预检；零 COPY 计划直接 `COMPLETED / NO_OPERATION`，不产生空目录。
+- **COPY only 与不覆盖**：源只读、不跟随符号链接；内容写入目标根内独占临时文件 → fsync → 重新校验 → `linkat` 原子发布（目标存在即 `EEXIST`，绝不覆盖）→ 重新读取已发布文件校验摘要；每步落库日志。
+- **失败即停与显式恢复**：安全冲突/IO 失败停止后续项并保留已完成结果；`reconcile_execution` 只读对账，按摘要认领可证明的已发布输出、清理本次未发布临时文件、不可证明项标 `RECOVERY_REQUIRED`；中断执行再次运行直接 `RECOVERY_REQUIRED`，绝不自动续跑；`remaining_plan` 生成新的 DRAFT（已校验项 `ALREADY_VERIFIED`、未决项 `PREVIOUS_ATTEMPT_UNRESOLVED` 使计划 INVALID），必须重新确认。
+- **显式清理**：`cleanup_outputs` 需确认 + 会话，只删除本执行未修改的自有副本，已修改或非自有文件拒绝并保留；不暴露于 CLI。
+- **报告闭合**：计数闭合、计划/实际字节、耗时、审批绑定、源与输出重新哈希完整性；报告不含文件正文与密钥。
+
+### 8.4 验收证据
+
+`artifacts/acceptance/p3_20261222/`：`p3_report.json`、`p3_report.md`、`plan_full_copy.json`、`execution_report_full_copy.json`、`execution_report_recovery.json`、`evidence_summary.json`、`test_results_default.txt`、`test_results_p3.txt`；运行日志 `artifacts/acceptance/p3_20261222_live.log`。
+
+- 全量默认测试：`.venv/bin/python -m pytest -q` → **164 passed, 4 deselected**（`tests/p3` 31 项）。
+- 验收脚本：`.venv/bin/python scripts/p3_verify.py --run-id p3_20261222` → **10/10 检查 PASS**（全量复制、无操作、崩溃恢复、源篡改四场景，隔离临时目录）。

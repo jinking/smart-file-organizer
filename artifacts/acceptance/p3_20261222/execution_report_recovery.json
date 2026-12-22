@@ -1,0 +1,140 @@
+{
+  "execution_id": "31f99714f468417d83702d3a4c663a63",
+  "task_id": "8da317ecf4a54c2c943fb7f0f348554e",
+  "plan_id": "995e0934256e41c7bfe99df87b2915e0",
+  "approval_id": "9da6c6d25bef48bdbbd234aee3279e26",
+  "state": "PARTIAL",
+  "outcome": "PARTIAL",
+  "error": "INTERRUPTED",
+  "recovery_required": false,
+  "cancel_requested": false,
+  "started_at": "2026-12-22T07:24:35+00:00",
+  "finished_at": "2026-12-22T07:24:35+00:00",
+  "duration_s": 0.0,
+  "source_root": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p3_20261222/tmp/run_20261222_152426/recovery/dataset",
+  "target_root": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p3_20261222/tmp/run_20261222_152426/recovery/dataset_organized",
+  "plan_digest": "ac0fed562a98a9bff0b41d143f2f4374f74e758eaea4376859e257b7ee66746c",
+  "plan_revision": 5,
+  "taxonomy_version": 1,
+  "naming_version": 1,
+  "approval": {
+    "id": "9da6c6d25bef48bdbbd234aee3279e26",
+    "session_id": "PrjNvDm265TaGyH_ce-ZfXwHY_acgX01",
+    "actor": "local-user",
+    "channel": "fixed_ui",
+    "confirmed_at": "2026-12-22T07:24:35+00:00",
+    "consumed_at": "2026-12-22T07:24:35+00:00",
+    "consumed_by_execution_id": "31f99714f468417d83702d3a4c663a63"
+  },
+  "counts": {
+    "files_total": 3,
+    "copy_planned": 3,
+    "skip_total": 0,
+    "verified": 1,
+    "failed": 0,
+    "not_run": 2,
+    "recovery_required": 0,
+    "cleaned": 0,
+    "in_flight": 0,
+    "closed": true,
+    "skip_by_reason": {}
+  },
+  "item_states": {
+    "VERIFIED": 1,
+    "NOT_RUN": 2
+  },
+  "bytes_planned": 37051,
+  "bytes_written": 76,
+  "source_integrity": {
+    "scope": "planned COPY source files re-hashed after the run",
+    "checked": 3,
+    "all_unchanged": true,
+    "files": [
+      {
+        "file_id": "f978451f47254631813191ee730c4c86",
+        "source_rel": "会议纪要/项目启动会纪要.txt",
+        "ok": true,
+        "sha256": "985b656e7b0aeeb2ce79c738d0374e5f4aab26e59d5f2f20b88c9f8b170412ed",
+        "size": 76
+      },
+      {
+        "file_id": "d4539ed893c24f3989bb02dd64df4faa",
+        "source_rel": "合同/维保服务合同.txt",
+        "ok": true,
+        "sha256": "18561910b836254d79c19b4f6d154f579abd47a0cbde7592b99c02e7ff724906",
+        "size": 132
+      },
+      {
+        "file_id": "88251f12a5694454b9055983090b286c",
+        "source_rel": "合同/设备采购合同.docx",
+        "ok": true,
+        "sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf",
+        "size": 36843
+      }
+    ],
+    "note": "verifiable evidence only; cannot rule out external processes outside this process"
+  },
+  "output_integrity": {
+    "checked": 1,
+    "all_verified": true,
+    "files": [
+      {
+        "file_id": "f978451f47254631813191ee730c4c86",
+        "target_rel": "其他资料/说明文档_项目启动会纪要.txt",
+        "ok": true,
+        "sha256": "985b656e7b0aeeb2ce79c738d0374e5f4aab26e59d5f2f20b88c9f8b170412ed",
+        "status": "ok"
+      }
+    ]
+  },
+  "items": [
+    {
+      "seq": 0,
+      "file_id": "f978451f47254631813191ee730c4c86",
+      "operation": "COPY",
+      "source_rel": "会议纪要/项目启动会纪要.txt",
+      "target_rel": "其他资料/说明文档_项目启动会纪要.txt",
+      "skip_reason": null,
+      "state": "VERIFIED",
+      "error": "CLAIMED_AFTER_CRASH",
+      "expected_sha256": "985b656e7b0aeeb2ce79c738d0374e5f4aab26e59d5f2f20b88c9f8b170412ed",
+      "actual_sha256": "985b656e7b0aeeb2ce79c738d0374e5f4aab26e59d5f2f20b88c9f8b170412ed",
+      "size": 76,
+      "bytes_written": 76,
+      "published_at": "2026-12-22T07:24:35+00:00",
+      "verified_at": "2026-12-22T07:24:35+00:00"
+    },
+    {
+      "seq": 1,
+      "file_id": "d4539ed893c24f3989bb02dd64df4faa",
+      "operation": "COPY",
+      "source_rel": "合同/维保服务合同.txt",
+      "target_rel": "合同/维保服务合同.txt",
+      "skip_reason": null,
+      "state": "NOT_RUN",
+      "error": "INTERRUPTED",
+      "expected_sha256": "18561910b836254d79c19b4f6d154f579abd47a0cbde7592b99c02e7ff724906",
+      "actual_sha256": null,
+      "size": 132,
+      "bytes_written": 0,
+      "published_at": null,
+      "verified_at": null
+    },
+    {
+      "seq": 2,
+      "file_id": "88251f12a5694454b9055983090b286c",
+      "operation": "COPY",
+      "source_rel": "合同/设备采购合同.docx",
+      "target_rel": "合同/医疗设备采购合同_HT-2026-001.docx",
+      "skip_reason": null,
+      "state": "NOT_RUN",
+      "error": "INTERRUPTED",
+      "expected_sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf",
+      "actual_sha256": null,
+      "size": 36843,
+      "bytes_written": 0,
+      "published_at": null,
+      "verified_at": null
+    }
+  ]
+}

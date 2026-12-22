@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": {
+    "pre_confirmation_readonly": "PASS",
+    "approval_bound_and_single_use_pending": "PASS",
+    "full_copy_verified_and_closed": "PASS",
+    "source_unchanged_and_target_only_new_files": "PASS",
+    "replay_rejected_single_execution": "PASS",
+    "cli_readonly_report": "PASS",
+    "t20_no_operation_no_target_dir": "PASS",
+    "t17_crash_reconcile_no_auto_resume": "PASS",
+    "t17_remaining_plan_reconfirmed_and_completed": "PASS",
+    "sec06_source_changed_same_size_same_mtime_stops": "PASS"
+  },
+  "out_dir": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p3_20261222"
+}

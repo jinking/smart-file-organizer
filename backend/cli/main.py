@@ -100,6 +100,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_ps = sub.add_parser("plan-show", help="show a frozen plan snapshot and whether it is stale")
     p_ps.add_argument("--plan-id", required=True)
     p_ps.add_argument("--json", action="store_true")
+
+    # ---- P3: read-only execution diagnostics (no confirm/execute/cleanup commands exist) ----
+    p_ex = sub.add_parser("executions", help="list executions of a task (read-only)")
+    p_ex.add_argument("--task", required=True)
+    p_ex.add_argument("--json", action="store_true")
+
+    p_er = sub.add_parser("execution-report", help="show a closed execution report (read-only)")
+    p_er.add_argument("--execution-id", required=True)
+    p_er.add_argument("--json", action="store_true")
     return parser
 
 
@@ -158,11 +167,61 @@ def _print_plan_text(out: dict) -> None:
     print("note: this is a draft preview only; no target directory was created and nothing was copied.")
 
 
+def _print_execution_text(rep: dict) -> None:
+    c = rep["counts"]
+    print(f"execution: {rep['execution_id']}  state={rep['state']}  outcome={rep['outcome']}  error={rep.get('error')}")
+    print(f"plan: {rep['plan_id']}  revision={rep['plan_revision']}  digest={rep['plan_digest']}")
+    print(f"source_root: {rep['source_root']}")
+    print(f"target_root: {rep['target_root']}")
+    print(
+        f"files={c['files_total']} COPY={c['copy_planned']} SKIP={c['skip_total']} "
+        f"verified={c['verified']} failed={c['failed']} not_run={c['not_run']} "
+        f"recovery_required={c['recovery_required']} cleaned={c['cleaned']} closed={c['closed']}"
+    )
+    print(f"bytes_planned={rep['bytes_planned']} bytes_written={rep['bytes_written']} duration_s={rep.get('duration_s')}")
+    for it in rep["items"]:
+        if it["operation"] == "COPY":
+            print(f"  {it['state']:<17} {it['source_rel']} -> {it['target_rel']}  {it.get('error') or ''}")
+        else:
+            print(f"  {'SKIPPED':<17} {it['source_rel']} ({it['skip_reason']})")
+
+
 def _handle_p2(args, cfg, store) -> int:
     from backend.classification.classify import decision_counts, decisions_with_files
     from backend.classification.errors import ClassificationError
 
     cmd = args.command
+    if cmd == "execution-report":
+        from backend.execution.errors import ExecutionError
+        from backend.execution.executor import execution_report
+
+        try:
+            rep = execution_report(store, args.execution_id)
+        except ExecutionError as exc:
+            print(f"error: {exc.code}: {exc.message}", file=sys.stderr)
+            if args.json:
+                print(json.dumps(exc.to_dict(), ensure_ascii=False))
+            return 2
+        if args.json:
+            print(json.dumps(rep, ensure_ascii=False, indent=2))
+        else:
+            _print_execution_text(rep)
+        return 0
+    if cmd == "executions":
+        task = store.get_task(args.task)
+        if task is None:
+            raise ClassificationError("TASK_NOT_FOUND", f"unknown task: {args.task}")
+        rows = store.list_executions(args.task)
+        if args.json:
+            print(json.dumps({"count": len(rows), "executions": rows}, ensure_ascii=False, indent=2))
+        else:
+            print(f"executions: {len(rows)}")
+            for r in rows:
+                print(
+                    f"  {r['id']}  plan={r['plan_id']}  state={r['state']}  outcome={r['outcome']}  "
+                    f"verified={r['bytes_written']}B  error={r.get('error')}"
+                )
+        return 0
     if cmd == "plan-show":
         from backend.planning.plan import plan_preview
 
@@ -391,7 +450,9 @@ def main(argv: list[str] | None = None) -> int:
     cfg = load_config(args.config)
     store = Store(cfg.db_path)
     try:
-        if args.command in ("taxonomy", "classify", "review", "naming", "plan", "plan-show"):
+        if args.command in (
+            "taxonomy", "classify", "review", "naming", "plan", "plan-show", "executions", "execution-report",
+        ):
             from backend.classification.errors import ClassificationError
             from backend.llm.provider import LLMError
 

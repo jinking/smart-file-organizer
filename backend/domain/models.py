@@ -43,6 +43,13 @@ class TaskState(str, Enum):
     PAUSED = "PAUSED"
     REVIEW_READY = "REVIEW_READY"
     CANCELLED = "CANCELLED"
+    # P3 execution-phase states (docs/03 §1.1)
+    PLAN_READY = "PLAN_READY"
+    EXECUTING = "EXECUTING"
+    COMPLETED = "COMPLETED"
+    PARTIAL = "PARTIAL"
+    FAILED = "FAILED"
+    STALE = "STALE"
 
 
 @dataclass

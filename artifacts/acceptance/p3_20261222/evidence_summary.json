@@ -1,0 +1,7 @@
+{
+  "full_copy_plan_digest": "29e3935fede0954a6c240470a2eb8b7f33cb4ef3b92b901f9ccc47f12f3dfcf7",
+  "full_copy_target_root": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p3_20261222/tmp/run_20261222_152426/full_copy/dataset_organized",
+  "noop_outcome": "NO_OPERATION",
+  "recovery_state": "PARTIAL",
+  "tamper_error": "SOURCE_CHANGED: source digest/size changed since the plan was built: 合同/设备采购合同.docx"
+}

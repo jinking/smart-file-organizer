@@ -1,0 +1,76 @@
+{
+  "plan_id": "f12fa18205144e27aa88d97db28f620c",
+  "task_id": "5b021c20f33a433489f7e580a3f4d2df",
+  "revision": 6,
+  "taxonomy_version": 1,
+  "naming_version": 1,
+  "source_root": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p3_20261222/tmp/run_20261222_152426/full_copy/dataset",
+  "target_root": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p3_20261222/tmp/run_20261222_152426/full_copy/dataset_organized",
+  "entries": [
+    {
+      "file_id": "af44c8c6b9fc4f708e679c72810575ae",
+      "source_rel": "Demo.app",
+      "target_rel": null,
+      "expected_sha256": null,
+      "size": 0,
+      "operation": "SKIP",
+      "skip_reason": "PACKAGE_DIRECTORY"
+    },
+    {
+      "file_id": "11f1f1a2036f4dbabe16f694a34a91a8",
+      "source_rel": "会议纪要/项目启动会纪要.txt",
+      "target_rel": "其他资料/说明文档_项目启动会纪要.txt",
+      "expected_sha256": "e12c1c53d2d351e0bc2e76a634e5d47324ce589109027dacaefaa5720292bcea",
+      "size": 116,
+      "operation": "COPY",
+      "skip_reason": null
+    },
+    {
+      "file_id": "57af0b41e3404aa7adac62f2ed8f2a87",
+      "source_rel": "合同/维保服务合同.txt",
+      "target_rel": "合同/维保服务合同.txt",
+      "expected_sha256": "6cbd5763b931508d31877dc574218ea71f5588510ebddfc39ba4dd7daf2fc686",
+      "size": 240,
+      "operation": "COPY",
+      "skip_reason": null
+    },
+    {
+      "file_id": "04b420cc696b4a7fac681a0a58b25b5a",
+      "source_rel": "合同/设备采购合同.docx",
+      "target_rel": "合同/医疗设备采购合同_HT-2026-001.docx",
+      "expected_sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf",
+      "size": 36843,
+      "operation": "COPY",
+      "skip_reason": null
+    },
+    {
+      "file_id": "d25033d0b5ce4cb7a1ebb71273cd27c3",
+      "source_rel": "未知/blob.xyz",
+      "target_rel": null,
+      "expected_sha256": "661fa071c0b3d300af514d2adc1d963cabb35b15c449c79a767ef125fdf6f13c",
+      "size": 120,
+      "operation": "SKIP",
+      "skip_reason": "USER_SKIPPED"
+    },
+    {
+      "file_id": "d86aacc02ff54e338c90a928b22b55f2",
+      "source_rel": "检测报告/超声诊断仪检测报告.txt",
+      "target_rel": "检测报告/产品检测报告.txt",
+      "expected_sha256": "f898ee18a6ced36e7c1182cf6b882d8c00e6d99e0c2b1aedbf0807ce06fd5b06",
+      "size": 94,
+      "operation": "COPY",
+      "skip_reason": null
+    },
+    {
+      "file_id": "7e47ff03b70849e3ade211418376751f",
+      "source_rel": "资质/营业执照.txt",
+      "target_rel": "企业资质/营业执照.txt",
+      "expected_sha256": "a3350d82b61e64d6313ee118262650864d88ea2cf60653d5adc5646b2adbaa13",
+      "size": 99,
+      "operation": "COPY",
+      "skip_reason": null
+    }
+  ],
+  "digest": "29e3935fede0954a6c240470a2eb8b7f33cb4ef3b92b901f9ccc47f12f3dfcf7",
+  "validation_status": "DRAFT"
+}

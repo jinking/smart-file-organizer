@@ -99,6 +99,17 @@ def _mkdirat(dir_fd: int, name: str, mode: int = 0o755) -> None:
         _raise_errno(err, "mkdirat", name)
 
 
+def _mkdirat_strict(dir_fd: int, name: str, mode: int = 0o755) -> None:
+    lib = _libc()
+    ctypes.set_errno(0)
+    rc = lib.mkdirat(dir_fd, _b(name), mode)
+    if rc != 0:
+        err = ctypes.get_errno()
+        if err == errno.EEXIST:
+            raise TargetExistsError(f"directory already exists: {name!r}")
+        _raise_errno(err, "mkdirat", name)
+
+
 def _unlinkat(dir_fd: int, name: str) -> None:
     lib = _libc()
     ctypes.set_errno(0)
@@ -272,6 +283,67 @@ def publish_no_overwrite(
             os.close(parent_fd)
     finally:
         os.close(root_fd)
+
+
+def create_dir_exclusive(path: str | os.PathLike[str]) -> None:
+    """Create a single new directory at ``path``; fails if anything already exists there.
+
+    The parent is opened without following symlinks and mkdirat() is strict:
+    EEXIST (file, directory, or symlink) raises TargetExistsError. Never recursive.
+    """
+    raw = os.path.expanduser(os.fspath(path))
+    if not raw or "\x00" in raw:
+        raise PathSafetyError("invalid directory path")
+    abs_path = os.path.abspath(raw)
+    name = os.path.basename(abs_path)
+    if name in ("", ".", ".."):
+        raise PathSafetyError("invalid directory name")
+    if "\\" in name:
+        raise PathSafetyError("backslash not allowed in directory name")
+    parent = os.path.dirname(abs_path)
+    parent_real = canonicalize_root(parent)
+    parent_fd = open_root_fd(parent_real)
+    try:
+        _mkdirat_strict(parent_fd, name)
+        try:
+            os.fsync(parent_fd)
+        except OSError:
+            pass
+    finally:
+        os.close(parent_fd)
+
+
+def unlink_beneath(root: int | str | os.PathLike[str], rel: str) -> None:
+    """Unlink one regular entry below root without following symlinks; never recursive."""
+    parts = normalize_relpath(rel)
+    root_fd = open_root_fd(root)
+    try:
+        parent_fd = _open_dir_chain(root_fd, parts[:-1], create=False)
+        try:
+            _unlinkat(parent_fd, parts[-1])
+        finally:
+            os.close(parent_fd)
+    finally:
+        os.close(root_fd)
+
+
+def hash_file_beneath(root: int | str | os.PathLike[str], rel: str, *, chunk_size: int = 1 << 20) -> tuple[str, int]:
+    """Stream-hash a regular file below root (no symlink traversal). Returns (sha256, size)."""
+    import hashlib
+
+    fd, st = open_file_beneath(root, rel)
+    try:
+        h = hashlib.sha256()
+        total = 0
+        while True:
+            chunk = os.read(fd, chunk_size)
+            if not chunk:
+                break
+            h.update(chunk)
+            total += len(chunk)
+        return h.hexdigest(), total
+    finally:
+        os.close(fd)
 
 
 @dataclass
