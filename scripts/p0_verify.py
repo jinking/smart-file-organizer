@@ -43,6 +43,7 @@ KEY_PACKAGES = [
     "magika",
     "onnxruntime",
     "markitdown",
+    "openai",
     "pydantic",
     "jsonschema",
     "pillow",

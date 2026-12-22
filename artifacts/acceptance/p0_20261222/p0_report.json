@@ -1,6 +1,6 @@
 {
   "run_id": "p0_20261222",
-  "generated_at": "2026-12-22T04:13:16.354738+00:00",
+  "generated_at": "2026-12-22T04:19:28.426976+00:00",
   "python": {
     "version": "3.12.13",
     "executable": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/.venv/bin/python"
@@ -10,7 +10,7 @@
     "release": "25.5.0",
     "machine": "x86_64"
   },
-  "lock_sha256": "857192a1564ec7a807c0b7c0c33089bb359378266e6595b196e07151a7efc121",
+  "lock_sha256": "fed8ed8daad3d14c1da4a5118694932013a4124dd75b59654f836bc8f286adba",
   "packages": [
     {
       "name": "magika",
@@ -26,6 +26,11 @@
       "name": "markitdown",
       "version": "0.1.10",
       "license": "MIT"
+    },
+    {
+      "name": "openai",
+      "version": "3.74.1",
+      "license": "Apache-2.0"
     },
     {
       "name": "pydantic",
@@ -227,7 +232,7 @@
           "text_len": 118,
           "has_chinese": true,
           "snippet": "设备采购合同\n\n合同编号：HT-2026-001\n\n甲方：北京星河科技有限公司\n\n乙方：上海明远医疗设备有限公司\n\n采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。\n\n合同总金额：人民币 1,280,000 元。\n\n",
-          "elapsed_s": 0.133
+          "elapsed_s": 0.085
         },
         {
           "file": "contract_zh.docx",
@@ -235,7 +240,7 @@
           "text_len": 107,
           "has_chinese": true,
           "snippet": "# 医疗设备采购合同\n\n合同编号：HT-2026-001\n\n甲方：北京星河科技有限公司；乙方：上海明远医疗设备有限公司。\n\n采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。",
-          "elapsed_s": 0.482
+          "elapsed_s": 0.35
         },
         {
           "file": "budget_zh.xlsx",
@@ -243,7 +248,7 @@
           "text_len": 174,
           "has_chinese": true,
           "snippet": "## 报价明细\n| 序号 | 设备名称 | 型号 | 数量 | 单价 | 小计 |\n| --- | --- | --- | --- | --- | --- |\n| 1 | 彩色多普勒超声诊断仪 | XH-9000 | 2 | 640000 | 1280000 |\n| 2 | 便携式监护仪 | PM-200 | 5 | ",
-          "elapsed_s": 0.036
+          "elapsed_s": 0.029
         },
         {
           "file": "report_zh.pptx",
@@ -251,7 +256,7 @@
           "text_len": 66,
           "has_chinese": true,
           "snippet": "<!-- Slide number: 1 -->\n# 项目验收汇报\n北京星河科技有限公司\n医疗设备采购项目，设备型号 XH-9000",
-          "elapsed_s": 0.038
+          "elapsed_s": 0.027
         },
         {
           "file": "legacy_zh.xls",
@@ -259,21 +264,21 @@
           "text_len": 174,
           "has_chinese": true,
           "snippet": "## 报价明细\n| 序号 | 设备名称 | 型号 | 数量 | 单价 | 小计 |\n| --- | --- | --- | --- | --- | --- |\n| 1 | 彩色多普勒超声诊断仪 | XH-9000 | 2 | 640000 | 1280000 |\n| 2 | 便携式监护仪 | PM-200 | 5 | ",
-          "elapsed_s": 0.026
+          "elapsed_s": 0.017
         },
         {
           "file": "legacy_zh.doc",
           "status": "UNSUPPORTED_OR_FAILED",
           "error_type": "UnsupportedFormatException",
           "error": "Could not convert stream to Markdown. No converter attempted a conversion, suggesting that the filetype is simply not supported.",
-          "elapsed_s": 0.009
+          "elapsed_s": 0.007
         },
         {
           "file": "legacy_zh.ppt",
           "status": "UNSUPPORTED_OR_FAILED",
           "error_type": "UnsupportedFormatException",
           "error": "Could not convert stream to Markdown. No converter attempted a conversion, suggesting that the filetype is simply not supported.",
-          "elapsed_s": 0.012
+          "elapsed_s": 0.006
         },
         {
           "file": "mixed_zh.pdf",
@@ -281,7 +286,7 @@
           "text_len": 57,
           "has_chinese": true,
           "snippet": "混合扫描文件：产品检测报告\n\n本页为可提取文本页，检测编号 JC-2026-088，产品型号 XH-9000。\n\n",
-          "elapsed_s": 0.036
+          "elapsed_s": 0.024
         },
         {
           "file": "scanned_zh.pdf",
@@ -289,7 +294,7 @@
           "text_len": 0,
           "has_chinese": false,
           "snippet": "",
-          "elapsed_s": 0.016
+          "elapsed_s": 0.013
         },
         {
           "file": "archive.zip",
@@ -297,14 +302,14 @@
           "text_len": 191,
           "has_chinese": true,
           "snippet": "Content from the zip file `/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/benchmarks/synthetic/p0/archive.zip`:\n\n## File: inner",
-          "elapsed_s": 0.019
+          "elapsed_s": 0.011
         },
         {
           "file": "sample.exe",
           "status": "UNSUPPORTED_OR_FAILED",
           "error_type": "UnsupportedFormatException",
           "error": "Could not convert stream to Markdown. No converter attempted a conversion, suggesting that the filetype is simply not supported.",
-          "elapsed_s": 0.01
+          "elapsed_s": 0.008
         }
       ],
       "notes": {
@@ -326,31 +331,31 @@
           "file": "scanned_zh.pdf",
           "status": "OK",
           "model": "PaddleOCR-VL-1.8",
-          "job_id": "128711424848957440",
+          "job_id": "128712988577181696",
           "pages": 1,
           "text": "医疗设备采购合同\n\n合同编号：HT-2026-001\n\n彩色多普勒超声诊断仪 型号 XH-9000",
           "has_expected": true,
-          "elapsed_s": 0.3
+          "elapsed_s": 0.28
         },
         {
           "file": "mixed_zh.pdf",
           "status": "OK",
           "model": "PaddleOCR-VL-1.8",
-          "job_id": "128711428443295744",
+          "job_id": "128712989876817920",
           "pages": 2,
           "text": "## 混合扫描文件：产品检测报告\n\n本页为可提取文本页，检测编号JC-2026-088，产品型号XH-9000。\n医疗设备采购合同\n\n合同编号：HT-2026-001\n\n彩色多普勒超声诊断仪 型号 XH-9000",
           "has_expected": true,
-          "elapsed_s": 0.9
+          "elapsed_s": 0.29
         },
         {
           "file": "scan_zh.png",
           "status": "OK",
           "model": "PaddleOCR-VL-1.8",
-          "job_id": "128711429942468608",
+          "job_id": "128712990963761152",
           "pages": 1,
           "text": "医疗设备采购合同\n\n合同编号：HT-2026-001\n\n彩色多普勒超声诊断仪 型号 XH-9000",
           "has_expected": true,
-          "elapsed_s": 0.31
+          "elapsed_s": 0.25
         }
       ]
     },
@@ -377,9 +382,9 @@
           "name": "preflight_target",
           "status": "PASS",
           "detail": {
-            "target_parent": "/private/var/folders/3z/8_jc_vfn73b708ts5sk4qdyw0000gn/T/sfo_p0_safe_ktyzyjvc",
+            "target_parent": "/private/var/folders/3z/8_jc_vfn73b708ts5sk4qdyw0000gn/T/sfo_p0_safe_b3fcwd2z",
             "target_created": true,
-            "free_bytes": 52770508800
+            "free_bytes": 51711709184
           }
         }
       ]

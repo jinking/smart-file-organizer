@@ -1,9 +1,9 @@
-........................                                                 [100%]
+................................                                         [100%]
 =============================== warnings summary ===============================
 tests/p0/test_p0_env.py::test_markitdown_extracts_chinese_text
   /Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/.venv/lib/python3.12/site-packages/markitdown/converters/_xlsx_converter.py:250: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
     sheets = pd.read_excel(file_stream, sheet_name=None, engine="xlrd")
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-24 passed, 2 deselected, 1 warning in 7.86s
+32 passed, 3 deselected, 1 warning in 4.67s
 EXIT_CODE=0

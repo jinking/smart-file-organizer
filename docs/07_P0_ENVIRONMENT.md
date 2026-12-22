@@ -8,11 +8,11 @@
 |---|---|
 | OS | macOS 26.5.2 (Darwin 25.5.0) x86_64 |
 | Python | 3.12.13（项目隔离 `.venv`） |
-| 包管理 | uv（`uv.lock` 锁定 58 个包，最终环境约 279 MB） |
+| 包管理 | uv（`uv.lock` 锁定 67 个包，最终环境约 299 MB） |
 | Node | 22.23.4（P4 前端使用，P0 未安装前端依赖） |
 | LibreOffice | `/usr/local/bin/soffice`（仅用于生成旧版 Office 合成夹具） |
 | 磁盘可用 | 约 50 GB |
-| LLM API Key | 当前 shell 未检测到（P1 真实模型测试预计阻塞，需用户提供） |
+| LLM API Key | 已配置 MiniMax M3.1 Flash（OpenAI 兼容 `https://api.minimaxi.com/v1`，`MINIMAX_API_KEY` 存于 `~/.config/smart-file-organizer/credentials.env`，0600，不入库） |
 
 ## 2. 依赖与许可证
 
@@ -20,7 +20,7 @@
 
 - Magika 1.0.3（Apache-2.0）+ onnxruntime 1.23.2（MIT）
 - MarkItDown 0.1.10（MIT），extras：`pdf,docx,pptx,xlsx,xls`
-- Pydantic 2.14.4（MIT）、jsonschema 4.26.0（MIT）
+- Pydantic 2.14.4（MIT）、jsonschema 4.26.0（MIT）、openai 3.74.1（Apache-2.0）
 - Pillow 13.0.0（MIT-CMU）、requests 2.34.2（Apache-2.0）
 - 测试夹具生成：reportlab、python-docx、openpyxl、python-pptx、pytest
 
@@ -51,8 +51,9 @@ uv sync --frozen --all-groups
 | 混合 PDF OCR（PaddleOCR-VL 云端） | PASS，2 页 | checks.ocr_cloud_pdf |
 | 中文图片 OCR（PaddleOCR-VL 云端） | PASS，0.31s | checks.ocr_cloud_pdf |
 | 路径安全原语与不覆盖发布 | PASS（5 项） | checks.safe_fs |
-| pytest 默认测试 | 24 passed, 2 deselected | test_results_default.txt |
-| pytest cloud 测试 | 2 passed | test_results_ocr.txt |
+| LLM 结构化输出（MiniMax M3.1 Flash，OpenAI 兼容） | PASS，约 4.4s，1 次通过 | `artifacts/acceptance/llm_20261222/llm_check.json` |
+| pytest 默认测试 | 32 passed, 3 deselected | test_results_default.txt |
+| pytest cloud 测试（OCR 2 + LLM 1） | 3 passed | `artifacts/acceptance/llm_20261222/test_results_cloud.txt` |
 
 ## 4. 关键发现与支持矩阵
 
@@ -61,6 +62,7 @@ uv sync --frozen --all-groups
 3. **压缩包**：MarkItDown 的 ZipConverter 会列出内部文件名并读取内容，实测确认；产品层必须将 zip/rar/7z/tar/gz 等直接路由至 MetadataExtractor，绝不调用 MarkItDown。
 4. **macOS 路径原语**：Python `os` 在 macOS 上不支持 `open/link/unlink/mkdir` 的 `dir_fd`；`backend/security/safe_fs.py` 用 ctypes 调用 libc `openat/mkdirat/linkat/unlinkat`，逐级 `O_NOFOLLOW`，用原子 `linkat` 实现不覆盖发布（`EEXIST` 即拒绝），并用并发线程测试验证仅一个成功。
 5. **云端 OCR 授权**：PaddleOCR-VL API 会把文件上传至 `paddleocr.aistudio-app.com`。P1 起所有远程 OCR/LLM 调用必须经数据授权记录（data consent）后才可执行；P0 仅用合成夹具验证。Token 存于 `~/.config/smart-file-organizer/credentials.env`（0600），不在仓库、报告、日志中输出。
+6. **MiniMax M3.1 Flash 接入（OpenAI 兼容）**：`https://api.minimaxi.com/v1`（中国站；国际站 `api.minimax.io` 对该 key 返回 401），模型名 `MiniMax-M3.1-Flash`。实测 `response_format={"type":"json_object"}` 有效；`json_schema`（strict）被服务端忽略，模型不按 schema 输出。因此 `backend/llm/provider.py` 采用 `json_object` + 提示词内嵌 JSON Schema + 本地 jsonschema 校验，校验失败允许一次纠正请求，传输错误（429/5xx/超时）有限退避重试。响应含 `reasoning_content` 与 `usage.completion_tokens_details.reasoning_tokens`，`content` 为纯 JSON。
 
 ## 5. 待定参数（未锁定，不视为已验收）
 
@@ -73,5 +75,5 @@ uv sync --frozen --all-groups
 ## 6. 已知限制
 
 - 云端 OCR 依赖网络与用户提供的 API 额度；无 token 或网络失败时该文件标记失败/待处理，不伪造文本。
-- 尚未接入真实 LLM（无 API Key），P1 真实语义画像测试将标记 NOT_RUN/阻塞直到用户提供密钥。
+- LLM 通道（MiniMax M3.1 Flash，OpenAI 兼容）已接入并实测；P1 语义画像/采样/缓存逻辑尚未实现。
 - 前端（P4）尚未初始化。

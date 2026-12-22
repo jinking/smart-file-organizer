@@ -13,6 +13,7 @@
     "magika": "1.0.3",
     "onnxruntime": "1.23.2",
     "markitdown": "0.1.10",
+    "openai": "3.74.1",
     "pydantic": "2.14.4",
     "jsonschema": "4.26.0",
     "pillow": "13.0.0",
@@ -22,6 +23,16 @@
   "soffice": "/usr/local/bin/soffice",
   "ocr_cloud_token_present": true,
   "ocr_cloud_token_source": "PADDLEOCR_API_TOKEN",
+  "llm": {
+    "provider": "openai_compatible",
+    "model": "MiniMax-M3.1-Flash",
+    "base_url": "https://api.minimaxi.com/v1",
+    "api_key_env": "MINIMAX_API_KEY",
+    "api_key_present": true,
+    "api_key_source": "MINIMAX_API_KEY",
+    "input_token_budget": 2500,
+    "timeout_s": 60.0
+  },
   "safe_fs_syscalls": true,
   "safe_fs_error": null,
   "config": {

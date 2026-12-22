@@ -17,11 +17,15 @@ pdf_max_garbled_ratio = 0.05
 max_file_size_bytes = 209715200
 
 [llm]
+# OpenAI-compatible chat completions endpoint. Default target: MiniMax M3.1 Flash.
+# The key is read from the env var named by api_key_env, or from
+# ~/.config/smart-file-organizer/credentials.env (mode 0600). Never put keys here.
 provider = "openai_compatible"
-model = ""
-base_url = ""
-api_key_env = "ORGANIZER_LLM_API_KEY"
+model = "MiniMax-M3.1-Flash"
+base_url = "https://api.minimaxi.com/v1"
+api_key_env = "MINIMAX_API_KEY"
 input_token_budget = 2500
+max_output_tokens = 4096
 timeout_s = 60.0
 max_retries = 2
 

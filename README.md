@@ -55,9 +55,10 @@ uv sync --frozen --all-groups        # 按 uv.lock 精确复现
 ```
 
 - 依赖锁定：`pyproject.toml` + `uv.lock`（SHA-256 记录在 P0 验收报告中）。
-- 关键依赖：Magika 1.0.3、MarkItDown 0.1.10（`pdf,docx,pptx,xlsx,xls`）、Pydantic 2.14.4、jsonschema 4.26.0、Pillow、requests。
+- 关键依赖：Magika 1.0.3、MarkItDown 0.1.10（`pdf,docx,pptx,xlsx,xls`）、Pydantic 2.14.4、jsonschema 4.26.0、Pillow、requests、openai 3.74.1。
 - OCR：按用户指令，影印/扫描版 PDF 与图片统一使用 **PaddleOCR-VL 云端 API**（`backend/ocr_cloud.py`，用户提供的脚本逻辑），不再安装本地 PaddleOCR/PaddlePaddle 重型栈，也不做 PDF 转图。文字版 PDF 由 MarkItDown 提取。
-- 密钥：`PADDLEOCR_API_TOKEN` 只从环境变量或本机 `~/.config/smart-file-organizer/credentials.env`（权限 0600）读取，不进仓库、日志和报告。
+- LLM：`backend/llm/provider.py` 实现 `LLMProvider` 协议（OpenAI 兼容 chat completions）。默认目标 **MiniMax M3.1 Flash**（`base_url=https://api.minimaxi.com/v1`，`model=MiniMax-M3.1-Flash`）。MiniMax 忽略 `json_schema`，故用 `json_object` + 提示词内嵌 Schema + 本地 jsonschema 校验 + 最多一次纠正 + 传输错误退避重试；业务代码只依赖协议。
+- 密钥：`PADDLEOCR_API_TOKEN`、`MINIMAX_API_KEY` 只从环境变量或本机 `~/.config/smart-file-organizer/credentials.env`（权限 0600）读取，不进仓库、日志和报告。
 
 ### 5.2 P0 合成夹具与验证
 
@@ -65,10 +66,11 @@ uv sync --frozen --all-groups        # 按 uv.lock 精确复现
 .venv/bin/python scripts/make_synthetic_fixtures.py      # 生成中文合成夹具 benchmarks/synthetic/p0/
 .venv/bin/python scripts/p0_verify.py --run-id p0_20261222
 .venv/bin/python -m pytest -q                            # 默认（不含远程调用）
-.venv/bin/python -m pytest -q -m cloud                   # PaddleOCR-VL 云端 OCR（使用合成夹具）
+.venv/bin/python -m pytest -q -m cloud                   # 远程调用：PaddleOCR-VL 云端 OCR + MiniMax LLM（合成夹具）
+.venv/bin/organizer llm-check                            # 真实 LLM 结构化输出冒烟（MiniMax M3.1 Flash）
 ```
 
-- 验收证据：`artifacts/acceptance/p0_20261222/`（`environment_report.md`、`p0_report.json`、`dependency_licenses.json`、`doctor.json`、`test_results_*.txt`）。
+- 验收证据：`artifacts/acceptance/p0_20261222/`（`environment_report.md`、`p0_report.json`、`dependency_licenses.json`、`doctor.json`、`test_results_*.txt`）；LLM 接入证据：`artifacts/acceptance/llm_20261222/`（`llm_check.json`、`test_results_cloud.txt`）。
 - 路径安全原语：`backend/security/safe_fs.py`。macOS 下 Python `os` 不提供 `open/link/mkdir/unlink` 的 `dir_fd`，因此通过 ctypes 调用 libc `openat/mkdirat/linkat/unlinkat`，逐级 `O_NOFOLLOW` 遍历，发布使用原子 `linkat`（目标存在即 `EEXIST`，绝不覆盖）。已用单元测试覆盖路径穿越、符号链接、并发竞争与只读预检。
 
 ### 5.3 支持矩阵（P0 实测）

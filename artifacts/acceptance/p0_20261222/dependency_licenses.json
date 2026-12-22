@@ -15,6 +15,11 @@
     "license": "MIT"
   },
   {
+    "name": "openai",
+    "version": "3.74.1",
+    "license": "Apache-2.0"
+  },
+  {
     "name": "pydantic",
     "version": "2.14.4",
     "license": "MIT"

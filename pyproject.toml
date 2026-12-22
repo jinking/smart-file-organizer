@@ -16,6 +16,7 @@ dependencies = [
   "jsonschema==4.26.0",
   "pillow==13.0.0",
   "requests==2.34.2",
+  "openai==3.74.1",
 ]
 
 [dependency-groups]
@@ -37,6 +38,6 @@ organizer = "backend.cli.main:main"
 testpaths = ["tests"]
 markers = [
   "slow: tests that load OCR models or call external services",
-  "cloud: tests that call the authorized remote PaddleOCR-VL API",
+  "cloud: tests that call authorized remote APIs (PaddleOCR-VL OCR, MiniMax LLM)",
 ]
 addopts = '-ra --basetemp=.pytest_tmp -m "not slow and not cloud"'

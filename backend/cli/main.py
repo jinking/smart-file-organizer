@@ -22,6 +22,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("version", help="print version")
     p_doc = sub.add_parser("doctor", help="check local environment and dependencies")
     p_doc.add_argument("--json", action="store_true", help="emit JSON report")
+    p_llm = sub.add_parser("llm-check", help="send one structured-output smoke request to the configured LLM")
+    p_llm.add_argument("--json", action="store_true", help="emit JSON result")
     return parser
 
 
@@ -41,6 +43,22 @@ def main(argv: list[str] | None = None) -> int:
             missing = [k for k, v in report["packages"].items() if v is None]
             return 1 if (missing or not report["safe_fs_syscalls"]) else 0
         return main_doctor(False)
+    if args.command == "llm-check":
+        from backend.llm.smoke import run_llm_check
+
+        cfg = load_config(args.config)
+        result = run_llm_check(cfg)
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        elif result.get("ok"):
+            print(
+                f"llm ok: model={result['model']} latency={result['latency_s']}s "
+                f"attempts={result['attempts']} repaired={result['repaired']}"
+            )
+            print(f"data: {json.dumps(result['data'], ensure_ascii=False)}")
+        else:
+            print(f"llm check FAILED: {result.get('error')} (code={result.get('code')})")
+        return 0 if result.get("ok") else 1
     parser.print_help()
     return 2
 

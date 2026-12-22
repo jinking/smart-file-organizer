@@ -31,11 +31,13 @@ class ExtractionConfig:
 
 @dataclass
 class LLMConfig:
+    # OpenAI-compatible chat completions (MiniMax M3.1 Flash by default).
     provider: str = "openai_compatible"
-    model: str = ""
-    base_url: str = ""
-    api_key_env: str = "ORGANIZER_LLM_API_KEY"
+    model: str = "MiniMax-M3.1-Flash"
+    base_url: str = "https://api.minimaxi.com/v1"
+    api_key_env: str = "MINIMAX_API_KEY"
     input_token_budget: int = 2500
+    max_output_tokens: int = 4096
     timeout_s: float = 60.0
     max_retries: int = 2
 
