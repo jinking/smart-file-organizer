@@ -1,0 +1,72 @@
+[
+  {
+    "name": "magika",
+    "version": "1.0.3",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "onnxruntime",
+    "version": "1.23.2",
+    "license": "MIT License"
+  },
+  {
+    "name": "markitdown",
+    "version": "0.1.10",
+    "license": "MIT"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "license": "MIT"
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "license": "MIT"
+  },
+  {
+    "name": "pillow",
+    "version": "13.0.0",
+    "license": "MIT-CMU"
+  },
+  {
+    "name": "reportlab",
+    "version": "4.4.10",
+    "license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc."
+  },
+  {
+    "name": "python-docx",
+    "version": "1.2.0",
+    "license": "MIT"
+  },
+  {
+    "name": "openpyxl",
+    "version": "3.1.5",
+    "license": "MIT"
+  },
+  {
+    "name": "python-pptx",
+    "version": "1.0.2",
+    "license": "MIT"
+  },
+  {
+    "name": "xlrd",
+    "version": "2.0.2",
+    "license": "BSD"
+  },
+  {
+    "name": "requests",
+    "version": "2.34.2",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "cryptography",
+    "version": "48.0.0",
+    "license": "Apache-2.0 OR BSD-3-Clause"
+  },
+  {
+    "name": "pytest",
+    "version": "9.0.3",
+    "license": "MIT"
+  }
+]

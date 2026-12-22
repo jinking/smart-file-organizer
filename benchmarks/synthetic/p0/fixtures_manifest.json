@@ -1,0 +1,16 @@
+{
+  "normal_zh.pdf": "text PDF, STSong-Light CID font",
+  "scanned_zh.pdf": "image-only scanned PDF generated from scan_zh.png",
+  "scan_zh.png": "Chinese text image",
+  "mixed_zh.pdf": "page1 text + page2 image",
+  "contract_zh.docx": "python-docx synthetic",
+  "budget_zh.xlsx": "openpyxl synthetic",
+  "report_zh.pptx": "python-pptx synthetic",
+  "notes_zh.txt": "UTF-8 Chinese text",
+  "data_zh.json": "UTF-8 JSON",
+  "table_zh.csv": "UTF-8 CSV",
+  "code_sample.py": "Python source",
+  "legacy_zh.doc": "converted from contract_zh.docx by LibreOffice",
+  "legacy_zh.xls": "converted from budget_zh.xlsx by LibreOffice",
+  "legacy_zh.ppt": "converted from report_zh.pptx by LibreOffice"
+}

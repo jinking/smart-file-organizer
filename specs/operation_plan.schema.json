@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "operation_plan",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "taxonomy_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "naming_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_rel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_rel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expected_sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "COPY",
+              "SKIP"
+            ]
+          },
+          "skip_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "file_id",
+          "source_rel",
+          "target_rel",
+          "expected_sha256",
+          "size",
+          "operation",
+          "skip_reason"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "operation": {
+                  "const": "COPY"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "target_rel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "expected_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "skip_reason": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "operation": {
+                  "const": "SKIP"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "target_rel": {
+                  "type": "null"
+                },
+                "skip_reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "VALID",
+        "INVALID",
+        "STALE"
+      ]
+    }
+  },
+  "required": [
+    "plan_id",
+    "task_id",
+    "revision",
+    "taxonomy_version",
+    "naming_version",
+    "source_root",
+    "target_root",
+    "entries",
+    "digest",
+    "validation_status"
+  ]
+}

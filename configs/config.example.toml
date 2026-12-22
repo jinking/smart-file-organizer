@@ -1,0 +1,34 @@
+# smart-file-organizer example configuration (copy to configs/config.toml)
+# Secrets are NEVER stored here. API keys are read from environment variables
+# or ~/.config/smart-file-organizer/credentials.env (mode 0600).
+
+[app]
+data_dir = "~/Library/Application Support/smart-file-organizer"
+credentials_path = "~/.config/smart-file-organizer/credentials.env"
+
+[extraction]
+markitdown_enabled = true
+# PDF OCR: text PDFs use MarkItDown; scanned/image PDFs use the user-provided
+# PaddleOCR-VL cloud API (remote call, gated by data consent in P1).
+ocr_provider = "paddleocr_cloud"
+ocr_page_budget = 4
+pdf_min_valid_chars = 100
+pdf_max_garbled_ratio = 0.05
+max_file_size_bytes = 209715200
+
+[llm]
+provider = "openai_compatible"
+model = ""
+base_url = ""
+api_key_env = "ORGANIZER_LLM_API_KEY"
+input_token_budget = 2500
+timeout_s = 60.0
+max_retries = 2
+
+[ocr_cloud]
+base_url = "https://paddleocr.aistudio-app.com/api/v2/ocr/jobs"
+model = "PaddleOCR-VL-1.8"
+token_env = "PADDLEOCR_API_TOKEN"
+timeout_s = 120.0
+poll_interval_s = 2.0
+max_poll_s = 300.0

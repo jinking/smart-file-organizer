@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "smart-file-organizer"
+version = "0.1.0"
+description = "Local intelligent file organization workbench (V1.0)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "magika==1.0.3",
+  "onnxruntime==1.23.2",
+  "markitdown[pdf,docx,pptx,xlsx,xls]==0.1.10",
+  "cryptography==48.0.0",
+  "pydantic==2.14.4",
+  "jsonschema==4.26.0",
+  "pillow==13.0.0",
+  "requests==2.34.2",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==9.0.3",
+  "reportlab==4.4.10",
+  "python-docx==1.2.0",
+  "openpyxl==3.1.5",
+  "python-pptx==1.0.2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend"]
+
+[project.scripts]
+organizer = "backend.cli.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "slow: tests that load OCR models or call external services",
+  "cloud: tests that call the authorized remote PaddleOCR-VL API",
+]
+addopts = '-ra --basetemp=.pytest_tmp -m "not slow and not cloud"'

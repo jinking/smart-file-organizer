@@ -1,0 +1,33 @@
+{
+  "python": {
+    "version": "3.12.13",
+    "executable": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/.venv/bin/python3",
+    "implementation": "CPython"
+  },
+  "platform": {
+    "system": "Darwin",
+    "release": "25.5.0",
+    "machine": "x86_64"
+  },
+  "packages": {
+    "magika": "1.0.3",
+    "onnxruntime": "1.23.2",
+    "markitdown": "0.1.10",
+    "pydantic": "2.14.4",
+    "jsonschema": "4.26.0",
+    "pillow": "13.0.0",
+    "reportlab": "4.4.10",
+    "pytest": "9.0.3"
+  },
+  "soffice": "/usr/local/bin/soffice",
+  "ocr_cloud_token_present": true,
+  "ocr_cloud_token_source": "PADDLEOCR_API_TOKEN",
+  "safe_fs_syscalls": true,
+  "safe_fs_error": null,
+  "config": {
+    "data_dir": "/Users/huangjinjin/Library/Application Support/smart-file-organizer",
+    "data_dir_exists": false,
+    "ocr_provider": "paddleocr_cloud"
+  }
+}
+EXIT_CODE=0

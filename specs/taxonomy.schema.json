@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "taxonomy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "taxonomy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "primary_dimension": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "category_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "include_rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exclude_rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "representative_file_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "category_id",
+          "name",
+          "parent_id",
+          "definition",
+          "include_rules",
+          "exclude_rules",
+          "representative_file_ids"
+        ]
+      }
+    },
+    "unresolved_file_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "taxonomy_id",
+    "version",
+    "primary_dimension",
+    "rationale",
+    "categories",
+    "unresolved_file_ids"
+  ]
+}
