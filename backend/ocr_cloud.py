@@ -9,6 +9,7 @@ import json
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import BinaryIO
 
 import requests
 
@@ -48,6 +49,11 @@ class PaddleOCRCloudClient:
         path = Path(file_path)
         if not path.is_file():
             raise OCRCloudError(f"file not found: {path}", code="OCR_CLOUD_BAD_INPUT")
+        with path.open("rb") as fh:
+            return self.recognize_fileobj(fh, path.name)
+
+    def recognize_fileobj(self, fileobj: BinaryIO, filename: str) -> OcrCloudResult:
+        """Same as recognize_file but reads from an already opened binary stream."""
         cfg = self.cfg.ocr_cloud
         optional_payload = {
             "useDocOrientationClassify": False,
@@ -56,14 +62,13 @@ class PaddleOCRCloudClient:
         }
         t0 = time.monotonic()
         try:
-            with path.open("rb") as fh:
-                resp = requests.post(
-                    cfg.base_url,
-                    headers=self._headers(),
-                    data={"model": cfg.model, "optionalPayload": json.dumps(optional_payload)},
-                    files={"file": fh},
-                    timeout=cfg.timeout_s,
-                )
+            resp = requests.post(
+                cfg.base_url,
+                headers=self._headers(),
+                data={"model": cfg.model, "optionalPayload": json.dumps(optional_payload)},
+                files={"file": (filename, fileobj)},
+                timeout=cfg.timeout_s,
+            )
         except requests.RequestException as exc:
             raise OCRCloudError(f"submit failed: {type(exc).__name__}") from exc
         if resp.status_code != 200:

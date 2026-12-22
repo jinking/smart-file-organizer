@@ -34,3 +34,33 @@ def test_minimax_m31_flash_structured_output():
     assert res.data["title"] == "设备采购合同"
     assert res.data["contract_no"] == "HT-2026-001"
     assert res.usage.get("total_tokens", 0) > 0
+
+
+@pytest.mark.cloud
+def test_minimax_m31_flash_profiles_contract_docx(tmp_path):
+    """Real end-to-end P1 profile on one synthetic docx (scan -> extract -> MiniMax -> validate)."""
+    from backend.pipeline.analyze import analyze_task, create_task
+    from backend.storage import Store
+    from tests.p1.util import copy_fixture, snapshot_tree
+
+    cfg = load_config()
+    cfg.data_dir = tmp_path / "data"
+    src = tmp_path / "src"
+    copy_fixture(src, "contract_zh.docx", "合同/设备采购合同.docx")
+    store = Store(cfg.db_path)
+    before = snapshot_tree(src)
+    task = create_task(store, cfg, src, goal="整理医疗设备采购资料")
+    res = analyze_task(store, cfg, task["id"], consent_remote=True)
+    assert res.state == "REVIEW_READY"
+    files = store.list_files(task["id"])
+    assert len(files) == 1
+    prof = store.get_profile(files[0]["id"])
+    assert prof is not None
+    d = prof["profile"]
+    assert d["file_id"] == files[0]["id"]
+    assert d["identifiers"]["contract_number"] == "HT-2026-001"
+    assert d["document_type"] and "合同" in d["document_type"]
+    assert prof["model"] == cfg.llm.model
+    assert prof["prompt_version"].startswith("P01_profile@")
+    assert prof["request_meta"]["evidence_validation"]["invalid_count"] == 0 or d["needs_review"]
+    assert snapshot_tree(src) == before

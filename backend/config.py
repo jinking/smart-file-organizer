@@ -26,7 +26,9 @@ class ExtractionConfig:
     ocr_page_budget: int = 4
     pdf_min_valid_chars: int = 100
     pdf_max_garbled_ratio: float = 0.05
+    pdf_page_min_chars: int = 20
     max_file_size_bytes: int = 200 * 1024 * 1024
+    max_text_bytes: int = 1_000_000
 
 
 @dataclass
@@ -37,7 +39,7 @@ class LLMConfig:
     base_url: str = "https://api.minimaxi.com/v1"
     api_key_env: str = "MINIMAX_API_KEY"
     input_token_budget: int = 2500
-    max_output_tokens: int = 4096
+    max_output_tokens: int = 8192
     timeout_s: float = 60.0
     max_retries: int = 2
 

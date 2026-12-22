@@ -89,3 +89,51 @@ uv sync --frozen --all-groups        # 按 uv.lock 精确复现
 ### 5.4 待定参数（P0 未锁定）
 
 PDF 文本充分性阈值（初始 100 有效字符 / 5% 乱码）、OCR 页预算、模型输入预算 2500 Token、聚类阈值等均按 `docs/06_DECISIONS.md` 作为初始建议，需在 P1/P2 开发集实测后锁定，不视为已验收性能。
+
+---
+
+## 6. P1 分析基础与结构化画像（2026-12-22）
+
+### 6.1 代码模块
+
+| 模块 | 职责 |
+|---|---|
+| `backend/domain/models.py` | `FileRecord` / `ExtractionResult` / `Segment` / `DocumentProfile` 与状态枚举 |
+| `backend/storage/` | SQLite 连接、前向迁移（`migrations/001_init.sql`）、`Store` 仓储（tasks/files/extractions/profiles/llm_cache/llm_calls/consents） |
+| `backend/scanner/scanner.py` | 递归扫描、稳定排序、流式 SHA-256（读前后 stat 校验，变动重试一次）、Magika 识别；符号链接/非普通对象/`.app` 包目录/应用私有目录显式排除并记录 |
+| `backend/extractors/` | 四路解析器：`markitdown_ext.py`（docx/xlsx/pptx/xls）、`pdf.py`（MarkItDown + 文本充足度门槛 + PaddleOCR-VL 回退 + 页预算）、`text.py`（限量读取、编码检测）、`metadata.py`（压缩包/可执行/音视频/旧版 doc·ppt/未知）；`router.py` 按 Magika+扩展名路由并记录扩展名不一致 warning |
+| `backend/profiling/prompts/` | 从 `specs/prompts.md` 拆分的版本化提示词资源（P01–P04），版本 = `名称@内容SHA256前12位` |
+| `backend/profiling/sampler.py` | Token 预算采样（短文本完整；长文本确定性头/中/尾采样；单段超长截断并标记 `[...]`；记录省略片段 ID） |
+| `backend/profiling/privacy.py` | 远程输入前密钥/令牌/私钥/密码脱敏（策略版本 `privacy-v1`），不记录命中值 |
+| `backend/profiling/evidence.py` | 证据校验（segment/metadata 引用、quote 归一化匹配、locator 一致）、关键事实字段无证据即剔除、basis 一致性、`needs_review` 标记 |
+| `backend/profiling/profiler.py` | 采样 → 缓存键 → LLM → 校验 → 缓存/调用日志；Schema 附加长度/数量约束 |
+| `backend/pipeline/analyze.py` | 分析流水线：扫描 → 解析 → 画像；逐文件检查点、取消、断点恢复、隐私同意门控；不触碰源目录与任何目标目录 |
+
+### 6.2 CLI（只分析，不整理）
+
+```bash
+# 本地解析（不远程调用）：完成后停在 PAUSED / REMOTE_CONSENT_REQUIRED
+.venv/bin/organizer analyze --source /path/to/dir --goal "整理医疗设备采购资料"
+
+# 记录远程处理同意后分析（采样文本 → MiniMax，扫描件/图片 → PaddleOCR-VL）
+.venv/bin/organizer analyze --source /path/to/dir --goal "..." --consent-remote
+
+# 断点恢复（同一 task，不重复已完成文件的模型调用）
+.venv/bin/organizer analyze --task <task_id> --consent-remote
+
+.venv/bin/organizer status  --task <task_id> [--json]
+.venv/bin/organizer files   --task <task_id> [--status PROFILED] [--json]
+.venv/bin/organizer profile --task <task_id> --file-id <file_id> [--json]
+.venv/bin/organizer cancel  --task <task_id>
+.venv/bin/organizer prompts [--json]
+```
+
+数据默认存于 `~/Library/Application Support/smart-file-organizer/organizer.sqlite`，测试可用 `ORGANIZER_DATA_DIR` 覆盖。
+
+### 6.3 关键实现决策
+
+- **隐私同意门控**：未授权远程处理时只做本地解析（OCR 回退文件标记 `OCR_NOT_CONSENTED`），随后停在 `PAUSED`，不调用任何远程接口、不生成画像；加 `--consent-remote` 恢复后自动重试此前因未同意跳过的 OCR 文件。
+- **证据校验**：`source_ref` 接受 `original_name` 或 `metadata.original_name`；嵌套字段接受叶名别名（如 `contract_number` → `identifiers.contract_number`）；伪造/不连续 quote、错误 locator 一律剔除并置 `needs_review`；日期、编号、版本、型号等关键事实字段无有效证据时置空并记录 `UNVERIFIED_FIELD_REMOVED`。
+- **缓存键**：`sha256(内容 SHA-256 + 实际类型 + 解析方法/状态/版本 + 发送内容摘要 + 采样策略 + 提示词版本 + Schema 版本 + 模型/端点/温度/输出预算 + 输入预算 + 隐私策略版本)`。`file_id` 不参与键；命中时服务端重新写入当前 `file_id`。内容相同但路径/名称不同 → 摘要不同 → 不命中。
+- **失败不伪造**：LLM 超时/限流/Schema 两次失败 → 文件 `ERROR` + `MODEL_FAILED:<code>` 并写入 `llm_calls`，不产生画像；OCR 不可用 → 降级 `METADATA_ONLY` 并保留 warning；损坏文档 → `FAILED`。
+- **提示词注入**：文件文本仅作为 JSON payload 的 data 字段发送，系统提示词固定并声明 payload 为不可信数据；模型输出经 Schema（`additionalProperties: false`）与证据校验后才能落库，无法生成 approval/路径/执行指令。
