@@ -1,0 +1,1470 @@
+[
+  {
+    "file_id": "cc3c4dba424648df817670e483288084",
+    "relative_path": "合同/设备采购合同.docx",
+    "profile": {
+      "file_id": "cc3c4dba424648df817670e483288084",
+      "profile": {
+        "file_id": "cc3c4dba424648df817670e483288084",
+        "title": "医疗设备采购合同",
+        "summary": "医疗设备采购合同。甲方为北京星河科技有限公司，乙方为上海明远医疗设备有限公司；采购标的为2台型号XH-9000的彩色多普勒超声诊断仪，合同金额为1,280,000元。现有内容未包含签署日期及完整合同条款。",
+        "document_type": "医疗设备采购合同",
+        "domain": "医疗设备采购",
+        "business_purpose": "约定甲乙双方采购彩色多普勒超声诊断仪的数量、型号及合同金额等事项。",
+        "topics": [
+          "医疗设备采购",
+          "彩色多普勒超声诊断仪",
+          "采购数量与型号",
+          "合同金额"
+        ],
+        "entities": {
+          "organizations": [
+            "北京星河科技有限公司",
+            "上海明远医疗设备有限公司"
+          ],
+          "persons": [],
+          "projects": [],
+          "products": [
+            "彩色多普勒超声诊断仪"
+          ],
+          "models": [
+            "XH-9000"
+          ]
+        },
+        "dates": {
+          "issue_date": null,
+          "signed_date": null,
+          "expiry_date": null
+        },
+        "identifiers": {
+          "document_number": "HT-2026-001",
+          "contract_number": "HT-2026-001"
+        },
+        "version": null,
+        "keywords": [
+          "医疗设备采购合同",
+          "彩色多普勒超声诊断仪",
+          "XH-9000",
+          "合同金额"
+        ],
+        "basis": "CONTENT",
+        "evidence": [
+          {
+            "field": "title",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "# 医疗设备采购合同",
+            "locator": "markdown paragraph 1"
+          },
+          {
+            "field": "document_type",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "# 医疗设备采购合同",
+            "locator": "markdown paragraph 1"
+          },
+          {
+            "field": "domain",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s4",
+            "quote": "采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。",
+            "locator": "markdown paragraph 4"
+          },
+          {
+            "field": "business_purpose",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s4",
+            "quote": "采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。",
+            "locator": "markdown paragraph 4"
+          },
+          {
+            "field": "summary",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s3",
+            "quote": "甲方：北京星河科技有限公司；乙方：上海明远医疗设备有限公司。",
+            "locator": "markdown paragraph 3"
+          },
+          {
+            "field": "summary",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s4",
+            "quote": "采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。",
+            "locator": "markdown paragraph 4"
+          },
+          {
+            "field": "entities.organizations",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s3",
+            "quote": "甲方：北京星河科技有限公司；乙方：上海明远医疗设备有限公司。",
+            "locator": "markdown paragraph 3"
+          },
+          {
+            "field": "entities.products",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s4",
+            "quote": "采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。",
+            "locator": "markdown paragraph 4"
+          },
+          {
+            "field": "entities.models",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s4",
+            "quote": "采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。",
+            "locator": "markdown paragraph 4"
+          },
+          {
+            "field": "identifiers.document_number",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s2",
+            "quote": "合同编号：HT-2026-001",
+            "locator": "markdown paragraph 2"
+          },
+          {
+            "field": "identifiers.contract_number",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s2",
+            "quote": "合同编号：HT-2026-001",
+            "locator": "markdown paragraph 2"
+          },
+          {
+            "field": "topics",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s4",
+            "quote": "采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。",
+            "locator": "markdown paragraph 4"
+          },
+          {
+            "field": "keywords",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s4",
+            "quote": "采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。",
+            "locator": "markdown paragraph 4"
+          }
+        ],
+        "needs_review": true,
+        "review_reasons": [
+          "现有片段仅包含标题、合同编号、双方名称和采购摘要，未覆盖交付验收、付款、质保、违约责任、争议解决及签字盖章等完整条款。",
+          "未提供可证实的签发日期、签署日期或有效期。",
+          "合同编号中的“2026”不足以作为签发日期或签署日期。",
+          "未见明确版本信息，无法确认是否存在其他版本或修订稿。"
+        ]
+      },
+      "raw_response": "{\"file_id\":\"cc3c4dba424648df817670e483288084\",\"title\":\"医疗设备采购合同\",\"summary\":\"医疗设备采购合同。甲方为北京星河科技有限公司，乙方为上海明远医疗设备有限公司；采购标的为2台型号XH-9000的彩色多普勒超声诊断仪，合同金额为1,280,000元。现有内容未包含签署日期及完整合同条款。\",\"document_type\":\"医疗设备采购合同\",\"domain\":\"医疗设备采购\",\"business_purpose\":\"约定甲乙双方采购彩色多普勒超声诊断仪的数量、型号及合同金额等事项。\",\"topics\":[\"医疗设备采购\",\"彩色多普勒超声诊断仪\",\"采购数量与型号\",\"合同金额\"],\"entities\":{\"organizations\":[\"北京星河科技有限公司\",\"上海明远医疗设备有限公司\"],\"persons\":[],\"projects\":[],\"products\":[\"彩色多普勒超声诊断仪\"],\"models\":[\"XH-9000\"]},\"dates\":{\"issue_date\":null,\"signed_date\":null,\"expiry_date\":null},\"identifiers\":{\"document_number\":\"HT-2026-001\",\"contract_number\":\"HT-2026-001\"},\"version\":null,\"keywords\":[\"医疗设备采购合同\",\"彩色多普勒超声诊断仪\",\"XH-9000\",\"合同金额\"],\"basis\":\"CONTENT\",\"evidence\":[{\"field\":\"title\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"# 医疗设备采购合同\",\"locator\":\"markdown paragraph 1\"},{\"field\":\"document_type\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"# 医疗设备采购合同\",\"locator\":\"markdown paragraph 1\"},{\"field\":\"domain\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s4\",\"quote\":\"采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。\",\"locator\":\"markdown paragraph 4\"},{\"field\":\"business_purpose\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s4\",\"quote\":\"采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。\",\"locator\":\"markdown paragraph 4\"},{\"field\":\"summary\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s3\",\"quote\":\"甲方：北京星河科技有限公司；乙方：上海明远医疗设备有限公司。\",\"locator\":\"markdown paragraph 3\"},{\"field\":\"summary\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s4\",\"quote\":\"采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。\",\"locator\":\"markdown paragraph 4\"},{\"field\":\"entities.organizations\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s3\",\"quote\":\"甲方：北京星河科技有限公司；乙方：上海明远医疗设备有限公司。\",\"locator\":\"markdown paragraph 3\"},{\"field\":\"entities.products\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s4\",\"quote\":\"采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。\",\"locator\":\"markdown paragraph 4\"},{\"field\":\"entities.models\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s4\",\"quote\":\"采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。\",\"locator\":\"markdown paragraph 4\"},{\"field\":\"identifiers.document_number\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s2\",\"quote\":\"合同编号：HT-2026-001\",\"locator\":\"markdown paragraph 2\"},{\"field\":\"identifiers.contract_number\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s2\",\"quote\":\"合同编号：HT-2026-001\",\"locator\":\"markdown paragraph 2\"},{\"field\":\"topics\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s4\",\"quote\":\"采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。\",\"locator\":\"markdown paragraph 4\"},{\"field\":\"keywords\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s4\",\"quote\":\"采购彩色多普勒超声诊断仪 2 台，型号 XH-9000，合同金额 1,280,000 元。\",\"locator\":\"markdown paragraph 4\"}],\"needs_review\":true,\"review_reasons\":[\"现有片段仅包含标题、合同编号、双方名称和采购摘要，未覆盖交付验收、付款、质保、违约责任、争议解决及签字盖章等完整条款。\",\"未提供可证实的签发日期、签署日期或有效期。\",\"合同编号中的“2026”不足以作为签发日期或签署日期。\",\"未见明确版本信息，无法确认是否存在其他版本或修订稿。\"]}",
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P01_profile@5fd087ba33c9",
+      "schema_version": "71d31ab7704c",
+      "cache_key": "d840dfaf7ec0919618b8c30f185ef10d803e49823066f8b82e32700119be8cc9",
+      "basis": "CONTENT",
+      "needs_review": true,
+      "review_reasons": [
+        "现有片段仅包含标题、合同编号、双方名称和采购摘要，未覆盖交付验收、付款、质保、违约责任、争议解决及签字盖章等完整条款。",
+        "未提供可证实的签发日期、签署日期或有效期。",
+        "合同编号中的“2026”不足以作为签发日期或签署日期。",
+        "未见明确版本信息，无法确认是否存在其他版本或修订稿。"
+      ],
+      "request_meta": {
+        "task": "document_profile",
+        "cache_hit": false,
+        "cache_key": "d840dfaf7ec0919618b8c30f185ef10d803e49823066f8b82e32700119be8cc9",
+        "prompt_version": "P01_profile@5fd087ba33c9",
+        "schema_version": "71d31ab7704c",
+        "sampler_version": "sampler-v1",
+        "privacy_policy_version": "privacy-v1",
+        "payload_digest": "e16298d6fae2f23a54db4708ed98c10862c4a00f0fec25434be54ac162873f25",
+        "sampling": {
+          "sampler_version": "sampler-v1",
+          "strategy": "full",
+          "budget_tokens": 2500,
+          "estimated_tokens": 75,
+          "original_tokens_est": 75,
+          "original_chars": 101,
+          "included_chars": 101,
+          "truncated": false,
+          "included_segment_ids": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ],
+          "omitted_segment_ids": [],
+          "redactions": 0,
+          "privacy_policy_version": "privacy-v1"
+        },
+        "evidence_validation": {
+          "valid_count": 13,
+          "invalid_count": 0,
+          "invalid": [],
+          "review_reasons": [
+            "现有片段仅包含标题、合同编号、双方名称和采购摘要，未覆盖交付验收、付款、质保、违约责任、争议解决及签字盖章等完整条款。",
+            "未提供可证实的签发日期、签署日期或有效期。",
+            "合同编号中的“2026”不足以作为签发日期或签署日期。",
+            "未见明确版本信息，无法确认是否存在其他版本或修订稿。"
+          ],
+          "removed_fields": [],
+          "basis": "CONTENT",
+          "needs_review": true
+        },
+        "usage": {
+          "completion_tokens": 2500,
+          "prompt_tokens": 1411,
+          "total_tokens": 3911,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 1505,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 1152,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "total_characters": 0
+        },
+        "latency_s": 17.762,
+        "attempts": 1,
+        "repaired": false,
+        "model": "MiniMax-M3.1-Flash"
+      },
+      "created_at": "2026-12-22T04:41:49+00:00"
+    }
+  },
+  {
+    "file_id": "c57c630c44d448c0a7d85e751e4bc7f0",
+    "relative_path": "合同/设备采购合同.pdf",
+    "profile": {
+      "file_id": "c57c630c44d448c0a7d85e751e4bc7f0",
+      "profile": {
+        "file_id": "c57c630c44d448c0a7d85e751e4bc7f0",
+        "title": "设备采购合同",
+        "summary": "设备采购合同，合同编号为HT-2026-001。甲方为北京星河科技有限公司，乙方为上海明远医疗设备有限公司；采购标的为2台XH-9000型号彩色多普勒超声诊断仪，合同总金额为人民币1,280,000元。",
+        "document_type": "设备采购合同",
+        "domain": "医疗设备采购",
+        "business_purpose": "约定甲方采购乙方提供的彩色多普勒超声诊断仪，明确采购标的、产品型号、数量及合同总金额。",
+        "topics": [
+          "设备采购",
+          "彩色多普勒超声诊断仪",
+          "采购数量与合同金额",
+          "合同主体"
+        ],
+        "entities": {
+          "organizations": [
+            "北京星河科技有限公司",
+            "上海明远医疗设备有限公司"
+          ],
+          "persons": [],
+          "projects": [],
+          "products": [
+            "彩色多普勒超声诊断仪"
+          ],
+          "models": [
+            "XH-9000"
+          ]
+        },
+        "dates": {
+          "issue_date": null,
+          "signed_date": null,
+          "expiry_date": null
+        },
+        "identifiers": {
+          "document_number": null,
+          "contract_number": "HT-2026-001"
+        },
+        "version": null,
+        "keywords": [
+          "设备采购合同",
+          "HT-2026-001",
+          "彩色多普勒超声诊断仪",
+          "XH-9000",
+          "人民币1,280,000元"
+        ],
+        "basis": "MIXED",
+        "evidence": [
+          {
+            "field": "title",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "设备采购合同",
+            "locator": "markdown paragraph 1"
+          },
+          {
+            "field": "document_type",
+            "source": "METADATA",
+            "source_ref": "original_name",
+            "quote": "设备采购合同.pdf",
+            "locator": "metadata.original_name"
+          },
+          {
+            "field": "summary",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s5",
+            "quote": "采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。",
+            "locator": "markdown paragraph 5"
+          },
+          {
+            "field": "summary",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s6",
+            "quote": "合同总金额：人民币 1,280,000 元。",
+            "locator": "markdown paragraph 6"
+          },
+          {
+            "field": "domain",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s4",
+            "quote": "乙方：上海明远医疗设备有限公司",
+            "locator": "markdown paragraph 4"
+          },
+          {
+            "field": "domain",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s5",
+            "quote": "采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。",
+            "locator": "markdown paragraph 5"
+          },
+          {
+            "field": "business_purpose",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s5",
+            "quote": "采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。",
+            "locator": "markdown paragraph 5"
+          },
+          {
+            "field": "topics",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s5",
+            "quote": "采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。",
+            "locator": "markdown paragraph 5"
+          },
+          {
+            "field": "entities.organizations",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s3",
+            "quote": "甲方：北京星河科技有限公司",
+            "locator": "markdown paragraph 3"
+          },
+          {
+            "field": "entities.organizations",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s4",
+            "quote": "乙方：上海明远医疗设备有限公司",
+            "locator": "markdown paragraph 4"
+          },
+          {
+            "field": "entities.products",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s5",
+            "quote": "采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。",
+            "locator": "markdown paragraph 5"
+          },
+          {
+            "field": "entities.models",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s5",
+            "quote": "采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。",
+            "locator": "markdown paragraph 5"
+          },
+          {
+            "field": "identifiers.contract_number",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s2",
+            "quote": "合同编号：HT-2026-001",
+            "locator": "markdown paragraph 2"
+          },
+          {
+            "field": "keywords",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s6",
+            "quote": "合同总金额：人民币 1,280,000 元。",
+            "locator": "markdown paragraph 6"
+          }
+        ],
+        "needs_review": true,
+        "review_reasons": [
+          "所给正文未提供签发日期、签署日期、生效日期或到期日期，dates字段无法证实。",
+          "合同编号中的“2026”不能直接作为签发日期或签署日期。",
+          "所给正文未见版本号或版本标识，version置为null。",
+          "所给正文仅包含标题、合同编号、双方、采购标的及总金额，未提供签署、交付、验收、付款、违约等条款，文件内容完整性需复核。"
+        ]
+      },
+      "raw_response": "{\n  \"file_id\": \"c57c630c44d448c0a7d85e751e4bc7f0\",\n  \"title\": \"设备采购合同\",\n  \"summary\": \"设备采购合同，合同编号为HT-2026-001。甲方为北京星河科技有限公司，乙方为上海明远医疗设备有限公司；采购标的为2台XH-9000型号彩色多普勒超声诊断仪，合同总金额为人民币1,280,000元。\",\n  \"document_type\": \"设备采购合同\",\n  \"domain\": \"医疗设备采购\",\n  \"business_purpose\": \"约定甲方采购乙方提供的彩色多普勒超声诊断仪，明确采购标的、产品型号、数量及合同总金额。\",\n  \"topics\": [\n    \"设备采购\",\n    \"彩色多普勒超声诊断仪\",\n    \"采购数量与合同金额\",\n    \"合同主体\"\n  ],\n  \"entities\": {\n    \"organizations\": [\n      \"北京星河科技有限公司\",\n      \"上海明远医疗设备有限公司\"\n    ],\n    \"persons\": [],\n    \"projects\": [],\n    \"products\": [\n      \"彩色多普勒超声诊断仪\"\n    ],\n    \"models\": [\n      \"XH-9000\"\n    ]\n  },\n  \"dates\": {\n    \"issue_date\": null,\n    \"signed_date\": null,\n    \"expiry_date\": null\n  },\n  \"identifiers\": {\n    \"document_number\": null,\n    \"contract_number\": \"HT-2026-001\"\n  },\n  \"version\": null,\n  \"keywords\": [\n    \"设备采购合同\",\n    \"HT-2026-001\",\n    \"彩色多普勒超声诊断仪\",\n    \"XH-9000\",\n    \"人民币1,280,000元\"\n  ],\n  \"basis\": \"MIXED\",\n  \"evidence\": [\n    {\n      \"field\": \"title\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s1\",\n      \"quote\": \"设备采购合同\",\n      \"locator\": \"markdown paragraph 1\"\n    },\n    {\n      \"field\": \"document_type\",\n      \"source\": \"METADATA\",\n      \"source_ref\": \"metadata.original_name\",\n      \"quote\": \"设备采购合同.pdf\",\n      \"locator\": \"metadata.original_name\"\n    },\n    {\n      \"field\": \"summary\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s5\",\n      \"quote\": \"采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。\",\n      \"locator\": \"markdown paragraph 5\"\n    },\n    {\n      \"field\": \"summary\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s6\",\n      \"quote\": \"合同总金额：人民币 1,280,000 元。\",\n      \"locator\": \"markdown paragraph 6\"\n    },\n    {\n      \"field\": \"domain\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s4\",\n      \"quote\": \"乙方：上海明远医疗设备有限公司\",\n      \"locator\": \"markdown paragraph 4\"\n    },\n    {\n      \"field\": \"domain\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s5\",\n      \"quote\": \"采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。\",\n      \"locator\": \"markdown paragraph 5\"\n    },\n    {\n      \"field\": \"business_purpose\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s5\",\n      \"quote\": \"采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。\",\n      \"locator\": \"markdown paragraph 5\"\n    },\n    {\n      \"field\": \"topics\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s5\",\n      \"quote\": \"采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。\",\n      \"locator\": \"markdown paragraph 5\"\n    },\n    {\n      \"field\": \"entities.organizations\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s3\",\n      \"quote\": \"甲方：北京星河科技有限公司\",\n      \"locator\": \"markdown paragraph 3\"\n    },\n    {\n      \"field\": \"entities.organizations\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s4\",\n      \"quote\": \"乙方：上海明远医疗设备有限公司\",\n      \"locator\": \"markdown paragraph 4\"\n    },\n    {\n      \"field\": \"entities.products\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s5\",\n      \"quote\": \"采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。\",\n      \"locator\": \"markdown paragraph 5\"\n    },\n    {\n      \"field\": \"entities.models\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s5\",\n      \"quote\": \"采购标的：彩色多普勒超声诊断仪，型号 XH-9000，数量 2 台。\",\n      \"locator\": \"markdown paragraph 5\"\n    },\n    {\n      \"field\": \"identifiers.contract_number\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s2\",\n      \"quote\": \"合同编号：HT-2026-001\",\n      \"locator\": \"markdown paragraph 2\"\n    },\n    {\n      \"field\": \"keywords\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s6\",\n      \"quote\": \"合同总金额：人民币 1,280,000 元。\",\n      \"locator\": \"markdown paragraph 6\"\n    }\n  ],\n  \"needs_review\": true,\n  \"review_reasons\": [\n    \"所给正文未提供签发日期、签署日期、生效日期或到期日期，dates字段无法证实。\",\n    \"合同编号中的“2026”不能直接作为签发日期或签署日期。\",\n    \"所给正文未见版本号或版本标识，version置为null。\",\n    \"所给正文仅包含标题、合同编号、双方、采购标的及总金额，未提供签署、交付、验收、付款、违约等条款，文件内容完整性需复核。\"\n  ]\n}",
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P01_profile@5fd087ba33c9",
+      "schema_version": "71d31ab7704c",
+      "cache_key": "4d2fe95ef3b1a72c3626e57c2e39d5b1f256dbb0270db0eb05ca71d4f8dde6d2",
+      "basis": "MIXED",
+      "needs_review": true,
+      "review_reasons": [
+        "所给正文未提供签发日期、签署日期、生效日期或到期日期，dates字段无法证实。",
+        "合同编号中的“2026”不能直接作为签发日期或签署日期。",
+        "所给正文未见版本号或版本标识，version置为null。",
+        "所给正文仅包含标题、合同编号、双方、采购标的及总金额，未提供签署、交付、验收、付款、违约等条款，文件内容完整性需复核。"
+      ],
+      "request_meta": {
+        "task": "document_profile",
+        "cache_hit": false,
+        "cache_key": "4d2fe95ef3b1a72c3626e57c2e39d5b1f256dbb0270db0eb05ca71d4f8dde6d2",
+        "prompt_version": "P01_profile@5fd087ba33c9",
+        "schema_version": "71d31ab7704c",
+        "sampler_version": "sampler-v1",
+        "privacy_policy_version": "privacy-v1",
+        "payload_digest": "4628e6de859960f8919961e351f5651b8bda3d6ce234b0233a08b17f2a1be54f",
+        "sampling": {
+          "sampler_version": "sampler-v1",
+          "strategy": "full",
+          "budget_tokens": 2500,
+          "estimated_tokens": 81,
+          "original_tokens_est": 81,
+          "original_chars": 106,
+          "included_chars": 106,
+          "truncated": false,
+          "included_segment_ids": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6"
+          ],
+          "omitted_segment_ids": [],
+          "redactions": 0,
+          "privacy_policy_version": "privacy-v1"
+        },
+        "evidence_validation": {
+          "valid_count": 14,
+          "invalid_count": 0,
+          "invalid": [],
+          "review_reasons": [
+            "所给正文未提供签发日期、签署日期、生效日期或到期日期，dates字段无法证实。",
+            "合同编号中的“2026”不能直接作为签发日期或签署日期。",
+            "所给正文未见版本号或版本标识，version置为null。",
+            "所给正文仅包含标题、合同编号、双方、采购标的及总金额，未提供签署、交付、验收、付款、违约等条款，文件内容完整性需复核。"
+          ],
+          "removed_fields": [],
+          "basis": "MIXED",
+          "needs_review": true
+        },
+        "usage": {
+          "completion_tokens": 3783,
+          "prompt_tokens": 1464,
+          "total_tokens": 5247,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 2413,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 128,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "total_characters": 0
+        },
+        "latency_s": 14.838,
+        "attempts": 1,
+        "repaired": false,
+        "model": "MiniMax-M3.1-Flash"
+      },
+      "created_at": "2026-12-22T04:42:04+00:00"
+    }
+  },
+  {
+    "file_id": "83f58daed0844cca865a36231c5c0835",
+    "relative_path": "归档/资料.zip",
+    "profile": {
+      "file_id": "83f58daed0844cca865a36231c5c0835",
+      "profile": {
+        "file_id": "83f58daed0844cca865a36231c5c0835",
+        "title": "资料.zip",
+        "summary": "该对象是名为“资料.zip”的ZIP压缩包，位于“归档/资料.zip”。当前仅有元数据，未提取正文或内部文件清单，无法确认其实际文档内容、领域、主题及主体。用户目标提示其可能用于医疗设备采购资料整理，但该用途尚待内容验证。",
+        "document_type": "ZIP压缩包",
+        "domain": null,
+        "business_purpose": "可能用于整理医疗设备采购资料（依据用户目标，具体内容及用途待验证）",
+        "topics": [],
+        "entities": {
+          "organizations": [],
+          "persons": [],
+          "projects": [],
+          "products": [],
+          "models": []
+        },
+        "dates": {
+          "issue_date": null,
+          "signed_date": null,
+          "expiry_date": null
+        },
+        "identifiers": {
+          "document_number": null,
+          "contract_number": null
+        },
+        "version": null,
+        "keywords": [],
+        "basis": "METADATA",
+        "evidence": [
+          {
+            "field": "title",
+            "source": "METADATA",
+            "source_ref": "original_name",
+            "quote": "资料.zip",
+            "locator": "metadata.original_name"
+          },
+          {
+            "field": "document_type",
+            "source": "METADATA",
+            "source_ref": "detected_type",
+            "quote": "zip",
+            "locator": "metadata.detected_type"
+          }
+        ],
+        "needs_review": true,
+        "review_reasons": [
+          "extraction_status为METADATA_ONLY且segments为空，无法核实正文内容或压缩包内部文件清单。",
+          "原始文件名“资料.zip”较为泛化，无法据此确定具体领域、主题、文档类型及业务用途。",
+          "用户目标提及医疗设备采购资料，但用户目标不能作为文件实际内容或主题的证据，具体用途待确认。",
+          "仅有文件修改时间mtime_ns，不能将其作为签发日期、签署日期或到期日期。"
+        ]
+      },
+      "raw_response": "{\"file_id\":\"83f58daed0844cca865a36231c5c0835\",\"title\":\"资料.zip\",\"summary\":\"该对象是名为“资料.zip”的ZIP压缩包，位于“归档/资料.zip”。当前仅有元数据，未提取正文或内部文件清单，无法确认其实际文档内容、领域、主题及主体。用户目标提示其可能用于医疗设备采购资料整理，但该用途尚待内容验证。\",\"document_type\":\"ZIP压缩包\",\"domain\":null,\"business_purpose\":\"可能用于整理医疗设备采购资料（依据用户目标，具体内容及用途待验证）\",\"topics\":[],\"entities\":{\"organizations\":[],\"persons\":[],\"projects\":[],\"products\":[],\"models\":[]},\"dates\":{\"issue_date\":null,\"signed_date\":null,\"expiry_date\":null},\"identifiers\":{\"document_number\":null,\"contract_number\":null},\"version\":null,\"keywords\":[],\"basis\":\"METADATA\",\"evidence\":[{\"field\":\"title\",\"source\":\"METADATA\",\"source_ref\":\"metadata.original_name\",\"quote\":\"资料.zip\",\"locator\":\"metadata.original_name\"},{\"field\":\"document_type\",\"source\":\"METADATA\",\"source_ref\":\"metadata.detected_type\",\"quote\":\"zip\",\"locator\":\"metadata.detected_type\"}],\"needs_review\":true,\"review_reasons\":[\"extraction_status为METADATA_ONLY且segments为空，无法核实正文内容或压缩包内部文件清单。\",\"原始文件名“资料.zip”较为泛化，无法据此确定具体领域、主题、文档类型及业务用途。\",\"用户目标提及医疗设备采购资料，但用户目标不能作为文件实际内容或主题的证据，具体用途待确认。\",\"仅有文件修改时间mtime_ns，不能将其作为签发日期、签署日期或到期日期。\"]}",
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P01_profile@5fd087ba33c9",
+      "schema_version": "71d31ab7704c",
+      "cache_key": "9d0ed875c209a8ba1afae3deed90a5b579d96561ee0746830b3c116d5cc3500d",
+      "basis": "METADATA",
+      "needs_review": true,
+      "review_reasons": [
+        "extraction_status为METADATA_ONLY且segments为空，无法核实正文内容或压缩包内部文件清单。",
+        "原始文件名“资料.zip”较为泛化，无法据此确定具体领域、主题、文档类型及业务用途。",
+        "用户目标提及医疗设备采购资料，但用户目标不能作为文件实际内容或主题的证据，具体用途待确认。",
+        "仅有文件修改时间mtime_ns，不能将其作为签发日期、签署日期或到期日期。"
+      ],
+      "request_meta": {
+        "task": "document_profile",
+        "cache_hit": false,
+        "cache_key": "9d0ed875c209a8ba1afae3deed90a5b579d96561ee0746830b3c116d5cc3500d",
+        "prompt_version": "P01_profile@5fd087ba33c9",
+        "schema_version": "71d31ab7704c",
+        "sampler_version": "sampler-v1",
+        "privacy_policy_version": "privacy-v1",
+        "payload_digest": "b49aa3883b146e4159ef3f87a55af1a1a1a12e336bc5aa4b795ccbb6d3bdb41a",
+        "sampling": {
+          "sampler_version": "sampler-v1",
+          "strategy": "full",
+          "budget_tokens": 2500,
+          "estimated_tokens": 0,
+          "original_tokens_est": 0,
+          "original_chars": 0,
+          "included_chars": 0,
+          "truncated": false,
+          "included_segment_ids": [],
+          "omitted_segment_ids": [],
+          "redactions": 0,
+          "privacy_policy_version": "privacy-v1"
+        },
+        "evidence_validation": {
+          "valid_count": 2,
+          "invalid_count": 0,
+          "invalid": [],
+          "review_reasons": [
+            "extraction_status为METADATA_ONLY且segments为空，无法核实正文内容或压缩包内部文件清单。",
+            "原始文件名“资料.zip”较为泛化，无法据此确定具体领域、主题、文档类型及业务用途。",
+            "用户目标提及医疗设备采购资料，但用户目标不能作为文件实际内容或主题的证据，具体用途待确认。",
+            "仅有文件修改时间mtime_ns，不能将其作为签发日期、签署日期或到期日期。"
+          ],
+          "removed_fields": [],
+          "basis": "METADATA",
+          "needs_review": true
+        },
+        "usage": {
+          "completion_tokens": 2590,
+          "prompt_tokens": 1260,
+          "total_tokens": 3850,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 2230,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 187,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "total_characters": 0
+        },
+        "latency_s": 19.633,
+        "attempts": 1,
+        "repaired": false,
+        "model": "MiniMax-M3.1-Flash"
+      },
+      "created_at": "2026-12-22T04:42:23+00:00"
+    }
+  },
+  {
+    "file_id": "02b51bc4f37e41ff8e95dc57701700fe",
+    "relative_path": "扫描件/扫描合同.pdf",
+    "profile": {
+      "file_id": "02b51bc4f37e41ff8e95dc57701700fe",
+      "profile": {
+        "file_id": "02b51bc4f37e41ff8e95dc57701700fe",
+        "title": "医疗设备采购合同",
+        "summary": "扫描的医疗设备采购合同，合同编号为HT-2026-001，采购标的为型号XH-9000的彩色多普勒超声诊断仪；当前可用片段未提供合同双方、金额、日期或期限等信息。",
+        "document_type": "采购合同（扫描PDF）",
+        "domain": "医疗设备采购",
+        "business_purpose": "采购型号XH-9000的彩色多普勒超声诊断仪",
+        "topics": [
+          "医疗设备采购",
+          "彩色多普勒超声诊断仪",
+          "超声诊断设备"
+        ],
+        "entities": {
+          "organizations": [],
+          "persons": [],
+          "projects": [],
+          "products": [
+            "彩色多普勒超声诊断仪"
+          ],
+          "models": [
+            "XH-9000"
+          ]
+        },
+        "dates": {
+          "issue_date": null,
+          "signed_date": null,
+          "expiry_date": null
+        },
+        "identifiers": {
+          "document_number": "HT-2026-001",
+          "contract_number": "HT-2026-001"
+        },
+        "version": null,
+        "keywords": [
+          "医疗设备采购合同",
+          "合同编号",
+          "HT-2026-001",
+          "彩色多普勒超声诊断仪",
+          "XH-9000"
+        ],
+        "basis": "MIXED",
+        "evidence": [
+          {
+            "field": "title",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "医疗设备采购合同",
+            "locator": "page 1"
+          },
+          {
+            "field": "document_type",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "医疗设备采购合同",
+            "locator": "page 1"
+          },
+          {
+            "field": "document_type",
+            "source": "METADATA",
+            "source_ref": "original_name",
+            "quote": "扫描合同.pdf",
+            "locator": "metadata.original_name"
+          },
+          {
+            "field": "document_type",
+            "source": "METADATA",
+            "source_ref": "detected_type",
+            "quote": "pdf",
+            "locator": "metadata.detected_type"
+          },
+          {
+            "field": "domain",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "医疗设备采购合同",
+            "locator": "page 1"
+          },
+          {
+            "field": "business_purpose",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "医疗设备采购合同",
+            "locator": "page 1"
+          },
+          {
+            "field": "entities.products",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "彩色多普勒超声诊断仪",
+            "locator": "page 1"
+          },
+          {
+            "field": "entities.models",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "型号 XH-9000",
+            "locator": "page 1"
+          },
+          {
+            "field": "identifiers.document_number",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "合同编号：HT-2026-001",
+            "locator": "page 1"
+          },
+          {
+            "field": "identifiers.contract_number",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "合同编号：HT-2026-001",
+            "locator": "page 1"
+          }
+        ],
+        "needs_review": true,
+        "review_reasons": [
+          "当前仅有1个正文提取片段，合同双方、金额、交付与验收条款等关键信息缺失。",
+          "未提供签发日期、签署日期或到期日期；合同编号中的“2026”不足以确认具体日期。",
+          "未发现版本信息，version字段无法确定。",
+          "文件元数据表明其为扫描PDF，但未提供总页数或完整页面范围，需复核扫描件是否包含完整合同。"
+        ]
+      },
+      "raw_response": "{\"file_id\":\"02b51bc4f37e41ff8e95dc57701700fe\",\"title\":\"医疗设备采购合同\",\"summary\":\"扫描的医疗设备采购合同，合同编号为HT-2026-001，采购标的为型号XH-9000的彩色多普勒超声诊断仪；当前可用片段未提供合同双方、金额、日期或期限等信息。\",\"document_type\":\"采购合同（扫描PDF）\",\"domain\":\"医疗设备采购\",\"business_purpose\":\"采购型号XH-9000的彩色多普勒超声诊断仪\",\"topics\":[\"医疗设备采购\",\"彩色多普勒超声诊断仪\",\"超声诊断设备\"],\"entities\":{\"organizations\":[],\"persons\":[],\"projects\":[],\"products\":[\"彩色多普勒超声诊断仪\"],\"models\":[\"XH-9000\"]},\"dates\":{\"issue_date\":null,\"signed_date\":null,\"expiry_date\":null},\"identifiers\":{\"document_number\":\"HT-2026-001\",\"contract_number\":\"HT-2026-001\"},\"version\":null,\"keywords\":[\"医疗设备采购合同\",\"合同编号\",\"HT-2026-001\",\"彩色多普勒超声诊断仪\",\"XH-9000\"],\"basis\":\"MIXED\",\"evidence\":[{\"field\":\"title\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"医疗设备采购合同\",\"locator\":\"page 1\"},{\"field\":\"document_type\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"医疗设备采购合同\",\"locator\":\"page 1\"},{\"field\":\"document_type\",\"source\":\"METADATA\",\"source_ref\":\"metadata.original_name\",\"quote\":\"扫描合同.pdf\",\"locator\":\"metadata.original_name\"},{\"field\":\"document_type\",\"source\":\"METADATA\",\"source_ref\":\"metadata.detected_type\",\"quote\":\"pdf\",\"locator\":\"metadata.detected_type\"},{\"field\":\"domain\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"医疗设备采购合同\",\"locator\":\"page 1\"},{\"field\":\"business_purpose\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"医疗设备采购合同\",\"locator\":\"page 1\"},{\"field\":\"entities.products\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"彩色多普勒超声诊断仪\",\"locator\":\"page 1\"},{\"field\":\"entities.models\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"型号 XH-9000\",\"locator\":\"page 1\"},{\"field\":\"identifiers.document_number\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"合同编号：HT-2026-001\",\"locator\":\"page 1\"},{\"field\":\"identifiers.contract_number\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"合同编号：HT-2026-001\",\"locator\":\"page 1\"}],\"needs_review\":true,\"review_reasons\":[\"当前仅有1个正文提取片段，合同双方、金额、交付与验收条款等关键信息缺失。\",\"未提供签发日期、签署日期或到期日期；合同编号中的“2026”不足以确认具体日期。\",\"未发现版本信息，version字段无法确定。\",\"文件元数据表明其为扫描PDF，但未提供总页数或完整页面范围，需复核扫描件是否包含完整合同。\"]}",
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P01_profile@5fd087ba33c9",
+      "schema_version": "71d31ab7704c",
+      "cache_key": "06ea79d679f95c144e04c2f9746779a02091e45a169a1aa26ee8354eade441c7",
+      "basis": "MIXED",
+      "needs_review": true,
+      "review_reasons": [
+        "当前仅有1个正文提取片段，合同双方、金额、交付与验收条款等关键信息缺失。",
+        "未提供签发日期、签署日期或到期日期；合同编号中的“2026”不足以确认具体日期。",
+        "未发现版本信息，version字段无法确定。",
+        "文件元数据表明其为扫描PDF，但未提供总页数或完整页面范围，需复核扫描件是否包含完整合同。"
+      ],
+      "request_meta": {
+        "task": "document_profile",
+        "cache_hit": false,
+        "cache_key": "06ea79d679f95c144e04c2f9746779a02091e45a169a1aa26ee8354eade441c7",
+        "prompt_version": "P01_profile@5fd087ba33c9",
+        "schema_version": "71d31ab7704c",
+        "sampler_version": "sampler-v1",
+        "privacy_policy_version": "privacy-v1",
+        "payload_digest": "abfdc0e76cdfe23177941d7a7542ae28e057d012cc53e96654ee464d57a0a281",
+        "sampling": {
+          "sampler_version": "sampler-v1",
+          "strategy": "full",
+          "budget_tokens": 2500,
+          "estimated_tokens": 30,
+          "original_tokens_est": 30,
+          "original_chars": 49,
+          "included_chars": 49,
+          "truncated": false,
+          "included_segment_ids": [
+            "s1"
+          ],
+          "omitted_segment_ids": [],
+          "redactions": 0,
+          "privacy_policy_version": "privacy-v1"
+        },
+        "evidence_validation": {
+          "valid_count": 10,
+          "invalid_count": 0,
+          "invalid": [],
+          "review_reasons": [
+            "当前仅有1个正文提取片段，合同双方、金额、交付与验收条款等关键信息缺失。",
+            "未提供签发日期、签署日期或到期日期；合同编号中的“2026”不足以确认具体日期。",
+            "未发现版本信息，version字段无法确定。",
+            "文件元数据表明其为扫描PDF，但未提供总页数或完整页面范围，需复核扫描件是否包含完整合同。"
+          ],
+          "removed_fields": [],
+          "basis": "MIXED",
+          "needs_review": true
+        },
+        "usage": {
+          "completion_tokens": 2868,
+          "prompt_tokens": 1316,
+          "total_tokens": 4184,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 2182,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 1152,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "total_characters": 0
+        },
+        "latency_s": 18.638,
+        "attempts": 1,
+        "repaired": false,
+        "model": "MiniMax-M3.1-Flash"
+      },
+      "created_at": "2026-12-22T04:42:42+00:00"
+    }
+  },
+  {
+    "file_id": "c4b68911282045a0be3636ab6b3e4b46",
+    "relative_path": "扫描件/扫描图片.png",
+    "profile": {
+      "file_id": "c4b68911282045a0be3636ab6b3e4b46",
+      "profile": {
+        "file_id": "c4b68911282045a0be3636ab6b3e4b46",
+        "title": "医疗设备采购合同",
+        "summary": "一份PNG扫描格式的医疗设备采购合同，载明合同编号HT-2026-001，以及彩色多普勒超声诊断仪（型号XH-9000）等信息。",
+        "document_type": "采购合同",
+        "domain": "医疗器械采购",
+        "business_purpose": "约定彩色多普勒超声诊断仪的采购事项",
+        "topics": [
+          "医疗设备采购",
+          "采购合同",
+          "彩色多普勒超声诊断仪"
+        ],
+        "entities": {
+          "organizations": [],
+          "persons": [],
+          "projects": [],
+          "products": [
+            "彩色多普勒超声诊断仪"
+          ],
+          "models": [
+            "XH-9000"
+          ]
+        },
+        "dates": {
+          "issue_date": null,
+          "signed_date": null,
+          "expiry_date": null
+        },
+        "identifiers": {
+          "document_number": null,
+          "contract_number": "HT-2026-001"
+        },
+        "version": null,
+        "keywords": [
+          "医疗设备采购",
+          "彩色多普勒超声诊断仪",
+          "XH-9000",
+          "HT-2026-001"
+        ],
+        "basis": "MIXED",
+        "evidence": [
+          {
+            "field": "title",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "医疗设备采购合同",
+            "locator": "page 1"
+          },
+          {
+            "field": "document_type",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "医疗设备采购合同",
+            "locator": "page 1"
+          },
+          {
+            "field": "summary",
+            "source": "METADATA",
+            "source_ref": "detected_type",
+            "quote": "png",
+            "locator": "metadata.detected_type"
+          },
+          {
+            "field": "business_purpose",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "医疗设备采购合同\n\n合同编号：HT-2026-001\n\n彩色多普勒超声诊断仪 型号 XH-9000",
+            "locator": "page 1"
+          },
+          {
+            "field": "entities.products",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "彩色多普勒超声诊断仪",
+            "locator": "page 1"
+          },
+          {
+            "field": "entities.models",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "型号 XH-9000",
+            "locator": "page 1"
+          },
+          {
+            "field": "identifiers.contract_number",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "合同编号：HT-2026-001",
+            "locator": "page 1"
+          }
+        ],
+        "needs_review": true,
+        "review_reasons": [
+          "当前正文仅包含合同标题、合同编号、产品名称及型号，未提供采购双方、金额、数量、签署日期等关键合同内容。",
+          "文件为PNG扫描图，且仅提取到一个文本片段，需确认是否存在未提取或识别不完整的页面内容。",
+          "合同编号HT-2026-001中的“2026”不足以据此确定签发日期或签署日期。"
+        ]
+      },
+      "raw_response": "{\n  \"file_id\": \"c4b68911282045a0be3636ab6b3e4b46\",\n  \"title\": \"医疗设备采购合同\",\n  \"summary\": \"一份PNG扫描格式的医疗设备采购合同，载明合同编号HT-2026-001，以及彩色多普勒超声诊断仪（型号XH-9000）等信息。\",\n  \"document_type\": \"采购合同\",\n  \"domain\": \"医疗器械采购\",\n  \"business_purpose\": \"约定彩色多普勒超声诊断仪的采购事项\",\n  \"topics\": [\n    \"医疗设备采购\",\n    \"采购合同\",\n    \"彩色多普勒超声诊断仪\"\n  ],\n  \"entities\": {\n    \"organizations\": [],\n    \"persons\": [],\n    \"projects\": [],\n    \"products\": [\n      \"彩色多普勒超声诊断仪\"\n    ],\n    \"models\": [\n      \"XH-9000\"\n    ]\n  },\n  \"dates\": {\n    \"issue_date\": null,\n    \"signed_date\": null,\n    \"expiry_date\": null\n  },\n  \"identifiers\": {\n    \"document_number\": null,\n    \"contract_number\": \"HT-2026-001\"\n  },\n  \"version\": null,\n  \"keywords\": [\n    \"医疗设备采购\",\n    \"彩色多普勒超声诊断仪\",\n    \"XH-9000\",\n    \"HT-2026-001\"\n  ],\n  \"basis\": \"MIXED\",\n  \"evidence\": [\n    {\n      \"field\": \"title\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s1\",\n      \"quote\": \"医疗设备采购合同\",\n      \"locator\": \"page 1\"\n    },\n    {\n      \"field\": \"document_type\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s1\",\n      \"quote\": \"医疗设备采购合同\",\n      \"locator\": \"page 1\"\n    },\n    {\n      \"field\": \"summary\",\n      \"source\": \"METADATA\",\n      \"source_ref\": \"detected_type\",\n      \"quote\": \"png\",\n      \"locator\": \"metadata.detected_type\"\n    },\n    {\n      \"field\": \"business_purpose\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s1\",\n      \"quote\": \"医疗设备采购合同\\n\\n合同编号：HT-2026-001\\n\\n彩色多普勒超声诊断仪 型号 XH-9000\",\n      \"locator\": \"page 1\"\n    },\n    {\n      \"field\": \"entities.products\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s1\",\n      \"quote\": \"彩色多普勒超声诊断仪\",\n      \"locator\": \"page 1\"\n    },\n    {\n      \"field\": \"entities.models\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s1\",\n      \"quote\": \"型号 XH-9000\",\n      \"locator\": \"page 1\"\n    },\n    {\n      \"field\": \"identifiers.contract_number\",\n      \"source\": \"TEXT_SEGMENT\",\n      \"source_ref\": \"s1\",\n      \"quote\": \"合同编号：HT-2026-001\",\n      \"locator\": \"page 1\"\n    }\n  ],\n  \"needs_review\": true,\n  \"review_reasons\": [\n    \"当前正文仅包含合同标题、合同编号、产品名称及型号，未提供采购双方、金额、数量、签署日期等关键合同内容。\",\n    \"文件为PNG扫描图，且仅提取到一个文本片段，需确认是否存在未提取或识别不完整的页面内容。\",\n    \"合同编号HT-2026-001中的“2026”不足以据此确定签发日期或签署日期。\"\n  ]\n}",
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P01_profile@5fd087ba33c9",
+      "schema_version": "71d31ab7704c",
+      "cache_key": "6e4232ad899e84df67f6300428915acb58093f658742b6f941758c284db95a30",
+      "basis": "MIXED",
+      "needs_review": true,
+      "review_reasons": [
+        "当前正文仅包含合同标题、合同编号、产品名称及型号，未提供采购双方、金额、数量、签署日期等关键合同内容。",
+        "文件为PNG扫描图，且仅提取到一个文本片段，需确认是否存在未提取或识别不完整的页面内容。",
+        "合同编号HT-2026-001中的“2026”不足以据此确定签发日期或签署日期。"
+      ],
+      "request_meta": {
+        "task": "document_profile",
+        "cache_hit": false,
+        "cache_key": "6e4232ad899e84df67f6300428915acb58093f658742b6f941758c284db95a30",
+        "prompt_version": "P01_profile@5fd087ba33c9",
+        "schema_version": "71d31ab7704c",
+        "sampler_version": "sampler-v1",
+        "privacy_policy_version": "privacy-v1",
+        "payload_digest": "03d2da9f138fe1dd1abb73b48c71464dcc4be3f8865ab20905293760b15194bd",
+        "sampling": {
+          "sampler_version": "sampler-v1",
+          "strategy": "full",
+          "budget_tokens": 2500,
+          "estimated_tokens": 30,
+          "original_tokens_est": 30,
+          "original_chars": 49,
+          "included_chars": 49,
+          "truncated": false,
+          "included_segment_ids": [
+            "s1"
+          ],
+          "omitted_segment_ids": [],
+          "redactions": 0,
+          "privacy_policy_version": "privacy-v1"
+        },
+        "evidence_validation": {
+          "valid_count": 7,
+          "invalid_count": 0,
+          "invalid": [],
+          "review_reasons": [
+            "当前正文仅包含合同标题、合同编号、产品名称及型号，未提供采购双方、金额、数量、签署日期等关键合同内容。",
+            "文件为PNG扫描图，且仅提取到一个文本片段，需确认是否存在未提取或识别不完整的页面内容。",
+            "合同编号HT-2026-001中的“2026”不足以据此确定签发日期或签署日期。"
+          ],
+          "removed_fields": [],
+          "basis": "MIXED",
+          "needs_review": true
+        },
+        "usage": {
+          "completion_tokens": 2560,
+          "prompt_tokens": 1318,
+          "total_tokens": 3878,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 1747,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 1152,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "total_characters": 0
+        },
+        "latency_s": 16.311,
+        "attempts": 1,
+        "repaired": false,
+        "model": "MiniMax-M3.1-Flash"
+      },
+      "created_at": "2026-12-22T04:42:58+00:00"
+    }
+  },
+  {
+    "file_id": "ccfc2436086940c9927d260284d9889e",
+    "relative_path": "旧版/legacy.doc",
+    "profile": {
+      "file_id": "ccfc2436086940c9927d260284d9889e",
+      "profile": {
+        "file_id": "ccfc2436086940c9927d260284d9889e",
+        "title": null,
+        "summary": "当前仅有文件元数据，未提取正文；原文件名为 legacy.doc，无法确认文档的具体内容、主题及用途。",
+        "document_type": "DOC 文档（.doc）",
+        "domain": null,
+        "business_purpose": null,
+        "topics": [],
+        "entities": {
+          "organizations": [],
+          "persons": [],
+          "projects": [],
+          "products": [],
+          "models": []
+        },
+        "dates": {
+          "issue_date": null,
+          "signed_date": null,
+          "expiry_date": null
+        },
+        "identifiers": {
+          "document_number": null,
+          "contract_number": null
+        },
+        "version": null,
+        "keywords": [],
+        "basis": "METADATA",
+        "evidence": [
+          {
+            "field": "document_type",
+            "source": "METADATA",
+            "source_ref": "detected_type",
+            "quote": "doc",
+            "locator": "metadata.detected_type"
+          },
+          {
+            "field": "document_type",
+            "source": "METADATA",
+            "source_ref": "original_name",
+            "quote": "legacy.doc",
+            "locator": "metadata.original_name"
+          },
+          {
+            "field": "summary",
+            "source": "METADATA",
+            "source_ref": "original_name",
+            "quote": "legacy.doc",
+            "locator": "metadata.original_name"
+          }
+        ],
+        "needs_review": true,
+        "review_reasons": [
+          "提取状态为 METADATA_ONLY，segments 为空，无法分析正文。",
+          "原文件名 legacy.doc 较为通用，不能作为可靠的文档标题。",
+          "现有元数据不足以确定领域、具体业务用途、主题、主体、日期、编号或版本。",
+          "用户目标“整理医疗设备采购资料”仅说明整理需求，不能证明本文件实际属于医疗设备采购资料。"
+        ]
+      },
+      "raw_response": "{\n  \"file_id\": \"ccfc2436086940c9927d260284d9889e\",\n  \"title\": null,\n  \"summary\": \"当前仅有文件元数据，未提取正文；原文件名为 legacy.doc，无法确认文档的具体内容、主题及用途。\",\n  \"document_type\": \"DOC 文档（.doc）\",\n  \"domain\": null,\n  \"business_purpose\": null,\n  \"topics\": [],\n  \"entities\": {\n    \"organizations\": [],\n    \"persons\": [],\n    \"projects\": [],\n    \"products\": [],\n    \"models\": []\n  },\n  \"dates\": {\n    \"issue_date\": null,\n    \"signed_date\": null,\n    \"expiry_date\": null\n  },\n  \"identifiers\": {\n    \"document_number\": null,\n    \"contract_number\": null\n  },\n  \"version\": null,\n  \"keywords\": [],\n  \"basis\": \"METADATA\",\n  \"evidence\": [\n    {\n      \"field\": \"document_type\",\n      \"source\": \"METADATA\",\n      \"source_ref\": \"metadata.detected_type\",\n      \"quote\": \"doc\",\n      \"locator\": \"metadata.detected_type\"\n    },\n    {\n      \"field\": \"document_type\",\n      \"source\": \"METADATA\",\n      \"source_ref\": \"metadata.original_name\",\n      \"quote\": \"legacy.doc\",\n      \"locator\": \"metadata.original_name\"\n    },\n    {\n      \"field\": \"summary\",\n      \"source\": \"METADATA\",\n      \"source_ref\": \"metadata.original_name\",\n      \"quote\": \"legacy.doc\",\n      \"locator\": \"metadata.original_name\"\n    }\n  ],\n  \"needs_review\": true,\n  \"review_reasons\": [\n    \"提取状态为 METADATA_ONLY，segments 为空，无法分析正文。\",\n    \"原文件名 legacy.doc 较为通用，不能作为可靠的文档标题。\",\n    \"现有元数据不足以确定领域、具体业务用途、主题、主体、日期、编号或版本。\",\n    \"用户目标“整理医疗设备采购资料”仅说明整理需求，不能证明本文件实际属于医疗设备采购资料。\"\n  ]\n}",
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P01_profile@5fd087ba33c9",
+      "schema_version": "71d31ab7704c",
+      "cache_key": "d68640b3f76e84beffdaf318697cc539aa88dfacbaa2aa136ff58743f4e07622",
+      "basis": "METADATA",
+      "needs_review": true,
+      "review_reasons": [
+        "提取状态为 METADATA_ONLY，segments 为空，无法分析正文。",
+        "原文件名 legacy.doc 较为通用，不能作为可靠的文档标题。",
+        "现有元数据不足以确定领域、具体业务用途、主题、主体、日期、编号或版本。",
+        "用户目标“整理医疗设备采购资料”仅说明整理需求，不能证明本文件实际属于医疗设备采购资料。"
+      ],
+      "request_meta": {
+        "task": "document_profile",
+        "cache_hit": false,
+        "cache_key": "d68640b3f76e84beffdaf318697cc539aa88dfacbaa2aa136ff58743f4e07622",
+        "prompt_version": "P01_profile@5fd087ba33c9",
+        "schema_version": "71d31ab7704c",
+        "sampler_version": "sampler-v1",
+        "privacy_policy_version": "privacy-v1",
+        "payload_digest": "218ed5014299298d60b368862bed462eac749f02d23c92e30870fbe85b8960bd",
+        "sampling": {
+          "sampler_version": "sampler-v1",
+          "strategy": "full",
+          "budget_tokens": 2500,
+          "estimated_tokens": 0,
+          "original_tokens_est": 0,
+          "original_chars": 0,
+          "included_chars": 0,
+          "truncated": false,
+          "included_segment_ids": [],
+          "omitted_segment_ids": [],
+          "redactions": 0,
+          "privacy_policy_version": "privacy-v1"
+        },
+        "evidence_validation": {
+          "valid_count": 3,
+          "invalid_count": 0,
+          "invalid": [],
+          "review_reasons": [
+            "提取状态为 METADATA_ONLY，segments 为空，无法分析正文。",
+            "原文件名 legacy.doc 较为通用，不能作为可靠的文档标题。",
+            "现有元数据不足以确定领域、具体业务用途、主题、主体、日期、编号或版本。",
+            "用户目标“整理医疗设备采购资料”仅说明整理需求，不能证明本文件实际属于医疗设备采购资料。"
+          ],
+          "removed_fields": [],
+          "basis": "METADATA",
+          "needs_review": true
+        },
+        "usage": {
+          "completion_tokens": 1371,
+          "prompt_tokens": 1261,
+          "total_tokens": 2632,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 922,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 1152,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "total_characters": 0
+        },
+        "latency_s": 9.444,
+        "attempts": 1,
+        "repaired": false,
+        "model": "MiniMax-M3.1-Flash"
+      },
+      "created_at": "2026-12-22T04:43:08+00:00"
+    }
+  },
+  {
+    "file_id": "0829343ed7004245b28eb1aed75521ef",
+    "relative_path": "未知/blob.xyz",
+    "profile": {
+      "file_id": "0829343ed7004245b28eb1aed75521ef",
+      "profile": {
+        "file_id": "0829343ed7004245b28eb1aed75521ef",
+        "title": "blob.xyz",
+        "summary": "文件仅有有限元数据（原始文件名 blob.xyz、相对路径、size=280 及文件系统修改时间），没有可用正文；实际内容及是否属于医疗设备采购资料均无法确认。",
+        "document_type": null,
+        "domain": null,
+        "business_purpose": "可能用于整理医疗设备采购资料；该用途仅依据任务目标推定，尚未由文件内容证实。",
+        "topics": [],
+        "entities": {
+          "organizations": [],
+          "persons": [],
+          "projects": [],
+          "products": [],
+          "models": []
+        },
+        "dates": {
+          "issue_date": null,
+          "signed_date": null,
+          "expiry_date": null
+        },
+        "identifiers": {
+          "document_number": null,
+          "contract_number": null
+        },
+        "version": null,
+        "keywords": [],
+        "basis": "METADATA",
+        "evidence": [
+          {
+            "field": "title",
+            "source": "METADATA",
+            "source_ref": "original_name",
+            "quote": "blob.xyz",
+            "locator": "metadata.original_name"
+          },
+          {
+            "field": "document_type",
+            "source": "METADATA",
+            "source_ref": "detected_type",
+            "quote": "unknown",
+            "locator": "metadata.detected_type"
+          },
+          {
+            "field": "summary",
+            "source": "METADATA",
+            "source_ref": "original_name",
+            "quote": "blob.xyz",
+            "locator": "metadata.original_name"
+          },
+          {
+            "field": "summary",
+            "source": "METADATA",
+            "source_ref": "size",
+            "quote": "280",
+            "locator": "metadata.size"
+          }
+        ],
+        "needs_review": true,
+        "review_reasons": [
+          "extraction_status 为 UNKNOWN 且 segments 为空，缺少正文，无法确认文档内容、领域、主题、实体、日期、编号及版本。",
+          "metadata.detected_type 为 unknown；blob.xyz 仅为原始文件名，不能据此确认实际文件类型或正式文档标题。",
+          "“整理医疗设备采购资料”仅来自 user_goal，可能用途尚未由文件内容证实。",
+          "metadata.mtime_ns 是文件系统修改时间，不能作为 issue_date 或 signed_date。"
+        ]
+      },
+      "raw_response": "{\n  \"file_id\": \"0829343ed7004245b28eb1aed75521ef\",\n  \"title\": \"blob.xyz\",\n  \"summary\": \"文件仅有有限元数据（原始文件名 blob.xyz、相对路径、size=280 及文件系统修改时间），没有可用正文；实际内容及是否属于医疗设备采购资料均无法确认。\",\n  \"document_type\": null,\n  \"domain\": null,\n  \"business_purpose\": \"可能用于整理医疗设备采购资料；该用途仅依据任务目标推定，尚未由文件内容证实。\",\n  \"topics\": [],\n  \"entities\": {\n    \"organizations\": [],\n    \"persons\": [],\n    \"projects\": [],\n    \"products\": [],\n    \"models\": []\n  },\n  \"dates\": {\n    \"issue_date\": null,\n    \"signed_date\": null,\n    \"expiry_date\": null\n  },\n  \"identifiers\": {\n    \"document_number\": null,\n    \"contract_number\": null\n  },\n  \"version\": null,\n  \"keywords\": [],\n  \"basis\": \"METADATA\",\n  \"evidence\": [\n    {\n      \"field\": \"title\",\n      \"source\": \"METADATA\",\n      \"source_ref\": \"metadata.original_name\",\n      \"quote\": \"blob.xyz\",\n      \"locator\": \"metadata.original_name\"\n    },\n    {\n      \"field\": \"document_type\",\n      \"source\": \"METADATA\",\n      \"source_ref\": \"metadata.detected_type\",\n      \"quote\": \"unknown\",\n      \"locator\": \"metadata.detected_type\"\n    },\n    {\n      \"field\": \"summary\",\n      \"source\": \"METADATA\",\n      \"source_ref\": \"metadata.original_name\",\n      \"quote\": \"blob.xyz\",\n      \"locator\": \"metadata.original_name\"\n    },\n    {\n      \"field\": \"summary\",\n      \"source\": \"METADATA\",\n      \"source_ref\": \"metadata.size\",\n      \"quote\": \"280\",\n      \"locator\": \"metadata.size\"\n    }\n  ],\n  \"needs_review\": true,\n  \"review_reasons\": [\n    \"extraction_status 为 UNKNOWN 且 segments 为空，缺少正文，无法确认文档内容、领域、主题、实体、日期、编号及版本。\",\n    \"metadata.detected_type 为 unknown；blob.xyz 仅为原始文件名，不能据此确认实际文件类型或正式文档标题。\",\n    \"“整理医疗设备采购资料”仅来自 user_goal，可能用途尚未由文件内容证实。\",\n    \"metadata.mtime_ns 是文件系统修改时间，不能作为 issue_date 或 signed_date。\"\n  ]\n}",
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P01_profile@5fd087ba33c9",
+      "schema_version": "71d31ab7704c",
+      "cache_key": "7d5beab002859c873e8992b677a58d9165f8c64bce15073b7415aa44cb8c053c",
+      "basis": "METADATA",
+      "needs_review": true,
+      "review_reasons": [
+        "extraction_status 为 UNKNOWN 且 segments 为空，缺少正文，无法确认文档内容、领域、主题、实体、日期、编号及版本。",
+        "metadata.detected_type 为 unknown；blob.xyz 仅为原始文件名，不能据此确认实际文件类型或正式文档标题。",
+        "“整理医疗设备采购资料”仅来自 user_goal，可能用途尚未由文件内容证实。",
+        "metadata.mtime_ns 是文件系统修改时间，不能作为 issue_date 或 signed_date。"
+      ],
+      "request_meta": {
+        "task": "document_profile",
+        "cache_hit": false,
+        "cache_key": "7d5beab002859c873e8992b677a58d9165f8c64bce15073b7415aa44cb8c053c",
+        "prompt_version": "P01_profile@5fd087ba33c9",
+        "schema_version": "71d31ab7704c",
+        "sampler_version": "sampler-v1",
+        "privacy_policy_version": "privacy-v1",
+        "payload_digest": "8f5a37154b341d3dee1e04a68747c73130fc5dfdd1503c02505a9af17da77d20",
+        "sampling": {
+          "sampler_version": "sampler-v1",
+          "strategy": "full",
+          "budget_tokens": 2500,
+          "estimated_tokens": 0,
+          "original_tokens_est": 0,
+          "original_chars": 0,
+          "included_chars": 0,
+          "truncated": false,
+          "included_segment_ids": [],
+          "omitted_segment_ids": [],
+          "redactions": 0,
+          "privacy_policy_version": "privacy-v1"
+        },
+        "evidence_validation": {
+          "valid_count": 4,
+          "invalid_count": 0,
+          "invalid": [],
+          "review_reasons": [
+            "extraction_status 为 UNKNOWN 且 segments 为空，缺少正文，无法确认文档内容、领域、主题、实体、日期、编号及版本。",
+            "metadata.detected_type 为 unknown；blob.xyz 仅为原始文件名，不能据此确认实际文件类型或正式文档标题。",
+            "“整理医疗设备采购资料”仅来自 user_goal，可能用途尚未由文件内容证实。",
+            "metadata.mtime_ns 是文件系统修改时间，不能作为 issue_date 或 signed_date。"
+          ],
+          "removed_fields": [],
+          "basis": "METADATA",
+          "needs_review": true
+        },
+        "usage": {
+          "completion_tokens": 2333,
+          "prompt_tokens": 1256,
+          "total_tokens": 3589,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 1792,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 128,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "total_characters": 0
+        },
+        "latency_s": 10.303,
+        "attempts": 1,
+        "repaired": false,
+        "model": "MiniMax-M3.1-Flash"
+      },
+      "created_at": "2026-12-22T04:43:18+00:00"
+    }
+  },
+  {
+    "file_id": "512779b865504fd48aacf3b82052f178",
+    "relative_path": "笔记/会议纪要.txt",
+    "profile": {
+      "file_id": "512779b865504fd48aacf3b82052f178",
+      "profile": {
+        "file_id": "512779b865504fd48aacf3b82052f178",
+        "title": "医疗设备采购项目启动会会议纪要",
+        "summary": "2026-12-01召开医疗设备采购项目启动会，参会单位为北京星河科技有限公司和上海明远医疗设备有限公司。",
+        "document_type": "会议纪要",
+        "domain": "医疗设备采购",
+        "business_purpose": "记录医疗设备采购项目启动会的时间、主题及参会单位。",
+        "topics": [
+          "医疗设备采购",
+          "项目启动会",
+          "会议纪要"
+        ],
+        "entities": {
+          "organizations": [
+            "北京星河科技有限公司",
+            "上海明远医疗设备有限公司"
+          ],
+          "persons": [],
+          "projects": [
+            "医疗设备采购项目"
+          ],
+          "products": [],
+          "models": []
+        },
+        "dates": {
+          "issue_date": null,
+          "signed_date": null,
+          "expiry_date": null
+        },
+        "identifiers": {
+          "document_number": null,
+          "contract_number": null
+        },
+        "version": null,
+        "keywords": [
+          "医疗设备采购项目",
+          "项目启动会",
+          "参会单位"
+        ],
+        "basis": "MIXED",
+        "evidence": [
+          {
+            "field": "document_type",
+            "source": "METADATA",
+            "source_ref": "original_name",
+            "quote": "会议纪要.txt",
+            "locator": "metadata.original_name"
+          },
+          {
+            "field": "title",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "会议纪要\n时间：2026-12-01\n主题：医疗设备采购项目启动会",
+            "locator": "lines 1-5"
+          },
+          {
+            "field": "domain",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "主题：医疗设备采购项目启动会",
+            "locator": "lines 1-5"
+          },
+          {
+            "field": "business_purpose",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "主题：医疗设备采购项目启动会\n参会：北京星河科技有限公司、上海明远医疗设备有限公司",
+            "locator": "lines 1-5"
+          },
+          {
+            "field": "entities.organizations",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "参会：北京星河科技有限公司、上海明远医疗设备有限公司",
+            "locator": "lines 1-5"
+          },
+          {
+            "field": "entities.projects",
+            "source": "TEXT_SEGMENT",
+            "source_ref": "s1",
+            "quote": "主题：医疗设备采购项目启动会",
+            "locator": "lines 1-5"
+          }
+        ],
+        "needs_review": true,
+        "review_reasons": [
+          "正文仅列出会议时间、主题和参会单位，缺少会议议程、决策、行动项、记录人及签署信息，内容不足以支持更详细的事实判断。",
+          "EVIDENCE_INVALID:date.issue_date:UNKNOWN_FIELD",
+          "UNVERIFIED_FIELD_REMOVED:dates.issue_date"
+        ]
+      },
+      "raw_response": "{\"file_id\":\"512779b865504fd48aacf3b82052f178\",\"title\":\"医疗设备采购项目启动会会议纪要\",\"summary\":\"2026-12-01召开医疗设备采购项目启动会，参会单位为北京星河科技有限公司和上海明远医疗设备有限公司。\",\"document_type\":\"会议纪要\",\"domain\":\"医疗设备采购\",\"business_purpose\":\"记录医疗设备采购项目启动会的时间、主题及参会单位。\",\"topics\":[\"医疗设备采购\",\"项目启动会\",\"会议纪要\"],\"entities\":{\"organizations\":[\"北京星河科技有限公司\",\"上海明远医疗设备有限公司\"],\"persons\":[],\"projects\":[\"医疗设备采购项目\"],\"products\":[],\"models\":[]},\"dates\":{\"issue_date\":\"2026-12-01\",\"signed_date\":null,\"expiry_date\":null},\"identifiers\":{\"document_number\":null,\"contract_number\":null},\"version\":null,\"keywords\":[\"医疗设备采购项目\",\"项目启动会\",\"参会单位\"],\"basis\":\"MIXED\",\"evidence\":[{\"field\":\"document_type\",\"source\":\"METADATA\",\"source_ref\":\"metadata.original_name\",\"quote\":\"会议纪要.txt\",\"locator\":\"metadata.original_name\"},{\"field\":\"title\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"会议纪要\\n时间：2026-12-01\\n主题：医疗设备采购项目启动会\",\"locator\":\"lines 1-5\"},{\"field\":\"date.issue_date\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"时间：2026-12-01\",\"locator\":\"lines 1-5\"},{\"field\":\"domain\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"主题：医疗设备采购项目启动会\",\"locator\":\"lines 1-5\"},{\"field\":\"business_purpose\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"主题：医疗设备采购项目启动会\\n参会：北京星河科技有限公司、上海明远医疗设备有限公司\",\"locator\":\"lines 1-5\"},{\"field\":\"entities.organizations\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"参会：北京星河科技有限公司、上海明远医疗设备有限公司\",\"locator\":\"lines 1-5\"},{\"field\":\"entities.projects\",\"source\":\"TEXT_SEGMENT\",\"source_ref\":\"s1\",\"quote\":\"主题：医疗设备采购项目启动会\",\"locator\":\"lines 1-5\"}],\"needs_review\":true,\"review_reasons\":[\"正文仅列出会议时间、主题和参会单位，缺少会议议程、决策、行动项、记录人及签署信息，内容不足以支持更详细的事实判断。\"]}",
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P01_profile@5fd087ba33c9",
+      "schema_version": "71d31ab7704c",
+      "cache_key": "1e98c45b63b3a702fd7da9a18ece6c204d858fe02df44f75b1cf5a6546a94d41",
+      "basis": "MIXED",
+      "needs_review": true,
+      "review_reasons": [
+        "正文仅列出会议时间、主题和参会单位，缺少会议议程、决策、行动项、记录人及签署信息，内容不足以支持更详细的事实判断。",
+        "EVIDENCE_INVALID:date.issue_date:UNKNOWN_FIELD",
+        "UNVERIFIED_FIELD_REMOVED:dates.issue_date"
+      ],
+      "request_meta": {
+        "task": "document_profile",
+        "cache_hit": false,
+        "cache_key": "1e98c45b63b3a702fd7da9a18ece6c204d858fe02df44f75b1cf5a6546a94d41",
+        "prompt_version": "P01_profile@5fd087ba33c9",
+        "schema_version": "71d31ab7704c",
+        "sampler_version": "sampler-v1",
+        "privacy_policy_version": "privacy-v1",
+        "payload_digest": "7a921245f71a5101be031b92cb26d54994cac82163715656c5855293ba526d48",
+        "sampling": {
+          "sampler_version": "sampler-v1",
+          "strategy": "full",
+          "budget_tokens": 2500,
+          "estimated_tokens": 50,
+          "original_tokens_est": 50,
+          "original_chars": 60,
+          "included_chars": 60,
+          "truncated": false,
+          "included_segment_ids": [
+            "s1"
+          ],
+          "omitted_segment_ids": [],
+          "redactions": 0,
+          "privacy_policy_version": "privacy-v1"
+        },
+        "evidence_validation": {
+          "valid_count": 6,
+          "invalid_count": 1,
+          "invalid": [
+            {
+              "field": "date.issue_date",
+              "source": "TEXT_SEGMENT",
+              "reason": "UNKNOWN_FIELD"
+            }
+          ],
+          "review_reasons": [
+            "正文仅列出会议时间、主题和参会单位，缺少会议议程、决策、行动项、记录人及签署信息，内容不足以支持更详细的事实判断。",
+            "EVIDENCE_INVALID:date.issue_date:UNKNOWN_FIELD",
+            "UNVERIFIED_FIELD_REMOVED:dates.issue_date"
+          ],
+          "removed_fields": [
+            "dates.issue_date"
+          ],
+          "basis": "MIXED",
+          "needs_review": true
+        },
+        "usage": {
+          "completion_tokens": 2488,
+          "prompt_tokens": 1317,
+          "total_tokens": 3805,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 1946,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 187,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "total_characters": 0
+        },
+        "latency_s": 19.638,
+        "attempts": 1,
+        "repaired": false,
+        "model": "MiniMax-M3.1-Flash"
+      },
+      "created_at": "2026-12-22T04:43:38+00:00"
+    }
+  }
+]

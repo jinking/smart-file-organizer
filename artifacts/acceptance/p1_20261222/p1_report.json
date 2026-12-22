@@ -1,0 +1,1090 @@
+{
+  "run_id": "p1_20261222",
+  "stage": "P1",
+  "model": "MiniMax-M3.1-Flash",
+  "base_url": "https://api.minimaxi.com/v1",
+  "prompt_versions": {
+    "P01_profile": "P01_profile@5fd087ba33c9",
+    "P02_taxonomy": "P02_taxonomy@e32bfb171fe1",
+    "P03_classify": "P03_classify@d691e3199a3b",
+    "P04_supplement": "P04_supplement@11b07b168809"
+  },
+  "schema_version": "71d31ab7704c",
+  "lock_sha256": "fed8ed8daad3d14c1da4a5118694932013a4124dd75b59654f836bc8f286adba",
+  "git_commit": "795be6d9723ccb51de3d7c32266f215057bf3cbd",
+  "checks": {
+    "source_unchanged": {
+      "status": "PASS",
+      "files": 11,
+      "dirs": 9
+    },
+    "no_target_or_extra_siblings": {
+      "status": "PASS",
+      "siblings": [
+        "data",
+        "dataset",
+        "dataset_changed_path"
+      ]
+    },
+    "cache_hit_same_source": {
+      "status": "PASS",
+      "task_b_real_calls": 0,
+      "task_b_cached_calls": 8,
+      "expected_profiles": 8,
+      "task_b_state": "REVIEW_READY"
+    },
+    "cache_miss_changed_path": {
+      "status": "PASS",
+      "task_c_real_calls": 1,
+      "task_c_cached_calls": 0,
+      "cache_key_task_a": "1e98c45b63b3a702fd7da9a18ece6c204d858fe02df44f75b1cf5a6546a94d41",
+      "cache_key_task_c": "3eeec8a2bb0564a1d31516ec57f2def94a153900af5e80a65986df8a9db3a390",
+      "state": "REVIEW_READY"
+    },
+    "scan_coverage": {
+      "status": "PASS",
+      "files_total": 11,
+      "by_kind": {
+        "package_dir": 1,
+        "file": 9,
+        "symlink": 1
+      },
+      "by_status": {
+        "SKIPPED": 1,
+        "PROFILED": 8,
+        "ERROR": 1,
+        "EXCLUDED": 1
+      }
+    },
+    "extraction_routes": {
+      "status": "PASS",
+      "methods": {
+        "合同/设备采购合同.docx": "markitdown",
+        "合同/设备采购合同.pdf": "markitdown",
+        "坏件/broken.docx": "markitdown",
+        "归档/资料.zip": "metadata",
+        "扫描件/扫描合同.pdf": "paddleocr",
+        "扫描件/扫描图片.png": "paddleocr",
+        "旧版/legacy.doc": "metadata",
+        "未知/blob.xyz": "metadata",
+        "笔记/会议纪要.txt": "text"
+      }
+    },
+    "profile_contract": {
+      "status": "PASS",
+      "profiles": 8,
+      "needs_review": 8,
+      "llm": {
+        "calls": 8,
+        "cached_calls": 0,
+        "failed_calls": 0,
+        "prompt_tokens": 10603,
+        "completion_tokens": 20493,
+        "total_tokens": 31096,
+        "latency_total_s": 126.56700000000001,
+        "repaired_calls": 0,
+        "real_calls": 8
+      }
+    },
+    "contract_number_extracted": {
+      "status": "PASS",
+      "docx": "HT-2026-001",
+      "scanned_pdf": "HT-2026-001"
+    }
+  },
+  "task_a": {
+    "task_id": "d84f9b9ebf364067855bd2b7e3e08050",
+    "result": {
+      "task_id": "d84f9b9ebf364067855bd2b7e3e08050",
+      "state": "REVIEW_READY",
+      "counts": {
+        "files_total": 11,
+        "by_status": {
+          "SKIPPED": 1,
+          "PROFILED": 8,
+          "ERROR": 1,
+          "EXCLUDED": 1
+        },
+        "by_kind": {
+          "package_dir": 1,
+          "file": 9,
+          "symlink": 1
+        },
+        "by_extraction": {
+          "FAILED": 1,
+          "METADATA_ONLY": 2,
+          "SUCCESS": 5,
+          "UNKNOWN": 1
+        },
+        "profiles": 8,
+        "profiles_needs_review": 8,
+        "llm": {
+          "calls": 8,
+          "cached_calls": 0,
+          "failed_calls": 0,
+          "prompt_tokens": 10603,
+          "completion_tokens": 20493,
+          "total_tokens": 31096,
+          "latency_total_s": 126.56700000000001,
+          "repaired_calls": 0,
+          "real_calls": 8
+        }
+      },
+      "blocked_reason": null,
+      "scanned_now": true,
+      "warnings": []
+    },
+    "summary": {
+      "task_id": "d84f9b9ebf364067855bd2b7e3e08050",
+      "source_root": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p1_20261222/tmp/dataset",
+      "goal": "整理医疗设备采购资料",
+      "phase": "ANALYZE",
+      "state": "REVIEW_READY",
+      "revision": 1,
+      "consent_remote": true,
+      "blocked_reason": null,
+      "created_at": "2026-12-22T04:41:25+00:00",
+      "updated_at": "2026-12-22T04:43:38+00:00",
+      "counts": {
+        "files_total": 11,
+        "by_status": {
+          "SKIPPED": 1,
+          "PROFILED": 8,
+          "ERROR": 1,
+          "EXCLUDED": 1
+        },
+        "by_kind": {
+          "package_dir": 1,
+          "file": 9,
+          "symlink": 1
+        },
+        "by_extraction": {
+          "FAILED": 1,
+          "METADATA_ONLY": 2,
+          "SUCCESS": 5,
+          "UNKNOWN": 1
+        },
+        "profiles": 8,
+        "profiles_needs_review": 8,
+        "llm": {
+          "calls": 8,
+          "cached_calls": 0,
+          "failed_calls": 0,
+          "prompt_tokens": 10603,
+          "completion_tokens": 20493,
+          "total_tokens": 31096,
+          "latency_total_s": 126.56700000000001,
+          "repaired_calls": 0,
+          "real_calls": 8
+        }
+      },
+      "files": [
+        {
+          "id": "271f8bf2a1724cb5abf0c74862d97195",
+          "relative_path": "Demo.app",
+          "kind": "package_dir",
+          "status": "SKIPPED",
+          "detected_type": "package_directory",
+          "size": 0,
+          "sha256": null,
+          "skip_reason": "PACKAGE_DIRECTORY",
+          "error": null
+        },
+        {
+          "id": "cc3c4dba424648df817670e483288084",
+          "relative_path": "合同/设备采购合同.docx",
+          "kind": "file",
+          "status": "PROFILED",
+          "detected_type": "docx",
+          "size": 36843,
+          "sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf",
+          "skip_reason": null,
+          "error": null
+        },
+        {
+          "id": "c57c630c44d448c0a7d85e751e4bc7f0",
+          "relative_path": "合同/设备采购合同.pdf",
+          "kind": "file",
+          "status": "PROFILED",
+          "detected_type": "pdf",
+          "size": 2671,
+          "sha256": "3bb1cfa0c1b6fd421ca0f2f6ab9d10cc2e7a0f7eb0aedd68c47a72e507f759d1",
+          "skip_reason": null,
+          "error": null
+        },
+        {
+          "id": "8b89b46cb00c472a9766725c54a2e9fc",
+          "relative_path": "坏件/broken.docx",
+          "kind": "file",
+          "status": "ERROR",
+          "detected_type": "docx",
+          "size": 18421,
+          "sha256": "4c8bd5060a0140198de99c53e61a1793170014562c1831224db1c32312f3ea5d",
+          "skip_reason": null,
+          "error": "EXTRACT_FAILED:EXTRACTOR_ERROR:FileConversionException:File conversion failed after 1 attempts:\n - DocxConverter threw BadZipFile with message: File is not a zip file\n"
+        },
+        {
+          "id": "83f58daed0844cca865a36231c5c0835",
+          "relative_path": "归档/资料.zip",
+          "kind": "file",
+          "status": "PROFILED",
+          "detected_type": "zip",
+          "size": 179,
+          "sha256": "7f62859a9596b3d55f2915d2e0e6ceca881fc3ac2e2e6738892ff9e4f974f949",
+          "skip_reason": null,
+          "error": null
+        },
+        {
+          "id": "02b51bc4f37e41ff8e95dc57701700fe",
+          "relative_path": "扫描件/扫描合同.pdf",
+          "kind": "file",
+          "status": "PROFILED",
+          "detected_type": "pdf",
+          "size": 33051,
+          "sha256": "a69544b4e4f632ed403c72c9d4f5bacd7d94a539f02936d5c39aecb725d9d6e1",
+          "skip_reason": null,
+          "error": null
+        },
+        {
+          "id": "c4b68911282045a0be3636ab6b3e4b46",
+          "relative_path": "扫描件/扫描图片.png",
+          "kind": "file",
+          "status": "PROFILED",
+          "detected_type": "png",
+          "size": 39672,
+          "sha256": "088de5f843f9045f909dd499156a951c8487f7fa1a5ed8e1edbc0b8b33789c62",
+          "skip_reason": null,
+          "error": null
+        },
+        {
+          "id": "ccfc2436086940c9927d260284d9889e",
+          "relative_path": "旧版/legacy.doc",
+          "kind": "file",
+          "status": "PROFILED",
+          "detected_type": "doc",
+          "size": 18432,
+          "sha256": "32347db50e63f751aa91819b157d94155aa67940bfc2236636c0884d4a8a6d5a",
+          "skip_reason": null,
+          "error": null
+        },
+        {
+          "id": "0829343ed7004245b28eb1aed75521ef",
+          "relative_path": "未知/blob.xyz",
+          "kind": "file",
+          "status": "PROFILED",
+          "detected_type": "unknown",
+          "size": 280,
+          "sha256": "62ac44a9cfbc44e290501ff080e062e761b4542be4e0dd14beaffd84c3d0d951",
+          "skip_reason": null,
+          "error": null
+        },
+        {
+          "id": "512779b865504fd48aacf3b82052f178",
+          "relative_path": "笔记/会议纪要.txt",
+          "kind": "file",
+          "status": "PROFILED",
+          "detected_type": "txt",
+          "size": 155,
+          "sha256": "298542da14eedff554d0b2d5088a1b65b5ecb274e1086157b9589fedc7701f58",
+          "skip_reason": null,
+          "error": null
+        },
+        {
+          "id": "e0784158ca2c4757bb53cb699527cbc9",
+          "relative_path": "链接.txt",
+          "kind": "symlink",
+          "status": "EXCLUDED",
+          "detected_type": null,
+          "size": 148,
+          "sha256": null,
+          "skip_reason": "SYMLINK",
+          "error": null
+        }
+      ]
+    },
+    "files": [
+      {
+        "id": "271f8bf2a1724cb5abf0c74862d97195",
+        "relative_path": "Demo.app",
+        "kind": "package_dir",
+        "status": "SKIPPED",
+        "detected_type": "package_directory",
+        "size": 0,
+        "sha256": null,
+        "skip_reason": "PACKAGE_DIRECTORY",
+        "error": null,
+        "extraction": null,
+        "profile": null
+      },
+      {
+        "id": "cc3c4dba424648df817670e483288084",
+        "relative_path": "合同/设备采购合同.docx",
+        "kind": "file",
+        "status": "PROFILED",
+        "detected_type": "docx",
+        "size": 36843,
+        "sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf",
+        "skip_reason": null,
+        "error": null,
+        "extraction": {
+          "method": "markitdown",
+          "status": "SUCCESS",
+          "segments": 4,
+          "warnings": [],
+          "extractor_version": "markitdown@0.1.10"
+        },
+        "profile": {
+          "model": "MiniMax-M3.1-Flash",
+          "prompt_version": "P01_profile@5fd087ba33c9",
+          "cache_key": "d840dfaf7ec0919618b8c30f185ef10d803e49823066f8b82e32700119be8cc9",
+          "cache_hit": false,
+          "document_type": "医疗设备采购合同",
+          "title": "医疗设备采购合同",
+          "basis": "CONTENT",
+          "needs_review": true,
+          "review_reasons": [
+            "现有片段仅包含标题、合同编号、双方名称和采购摘要，未覆盖交付验收、付款、质保、违约责任、争议解决及签字盖章等完整条款。",
+            "未提供可证实的签发日期、签署日期或有效期。",
+            "合同编号中的“2026”不足以作为签发日期或签署日期。",
+            "未见明确版本信息，无法确认是否存在其他版本或修订稿。"
+          ],
+          "evidence_count": 13,
+          "evidence_validation": {
+            "valid_count": 13,
+            "invalid_count": 0,
+            "invalid": [],
+            "review_reasons": [
+              "现有片段仅包含标题、合同编号、双方名称和采购摘要，未覆盖交付验收、付款、质保、违约责任、争议解决及签字盖章等完整条款。",
+              "未提供可证实的签发日期、签署日期或有效期。",
+              "合同编号中的“2026”不足以作为签发日期或签署日期。",
+              "未见明确版本信息，无法确认是否存在其他版本或修订稿。"
+            ],
+            "removed_fields": [],
+            "basis": "CONTENT",
+            "needs_review": true
+          },
+          "usage": {
+            "completion_tokens": 2500,
+            "prompt_tokens": 1411,
+            "total_tokens": 3911,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1505,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 1152,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "total_characters": 0
+          },
+          "latency_s": 17.762,
+          "attempts": 1,
+          "repaired": false,
+          "sampling": {
+            "sampler_version": "sampler-v1",
+            "strategy": "full",
+            "budget_tokens": 2500,
+            "estimated_tokens": 75,
+            "original_tokens_est": 75,
+            "original_chars": 101,
+            "included_chars": 101,
+            "truncated": false,
+            "included_segment_ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "omitted_segment_ids": [],
+            "redactions": 0,
+            "privacy_policy_version": "privacy-v1"
+          },
+          "contract_number": "HT-2026-001"
+        }
+      },
+      {
+        "id": "c57c630c44d448c0a7d85e751e4bc7f0",
+        "relative_path": "合同/设备采购合同.pdf",
+        "kind": "file",
+        "status": "PROFILED",
+        "detected_type": "pdf",
+        "size": 2671,
+        "sha256": "3bb1cfa0c1b6fd421ca0f2f6ab9d10cc2e7a0f7eb0aedd68c47a72e507f759d1",
+        "skip_reason": null,
+        "error": null,
+        "extraction": {
+          "method": "markitdown",
+          "status": "SUCCESS",
+          "segments": 6,
+          "warnings": [],
+          "extractor_version": "markitdown@0.1.10"
+        },
+        "profile": {
+          "model": "MiniMax-M3.1-Flash",
+          "prompt_version": "P01_profile@5fd087ba33c9",
+          "cache_key": "4d2fe95ef3b1a72c3626e57c2e39d5b1f256dbb0270db0eb05ca71d4f8dde6d2",
+          "cache_hit": false,
+          "document_type": "设备采购合同",
+          "title": "设备采购合同",
+          "basis": "MIXED",
+          "needs_review": true,
+          "review_reasons": [
+            "所给正文未提供签发日期、签署日期、生效日期或到期日期，dates字段无法证实。",
+            "合同编号中的“2026”不能直接作为签发日期或签署日期。",
+            "所给正文未见版本号或版本标识，version置为null。",
+            "所给正文仅包含标题、合同编号、双方、采购标的及总金额，未提供签署、交付、验收、付款、违约等条款，文件内容完整性需复核。"
+          ],
+          "evidence_count": 14,
+          "evidence_validation": {
+            "valid_count": 14,
+            "invalid_count": 0,
+            "invalid": [],
+            "review_reasons": [
+              "所给正文未提供签发日期、签署日期、生效日期或到期日期，dates字段无法证实。",
+              "合同编号中的“2026”不能直接作为签发日期或签署日期。",
+              "所给正文未见版本号或版本标识，version置为null。",
+              "所给正文仅包含标题、合同编号、双方、采购标的及总金额，未提供签署、交付、验收、付款、违约等条款，文件内容完整性需复核。"
+            ],
+            "removed_fields": [],
+            "basis": "MIXED",
+            "needs_review": true
+          },
+          "usage": {
+            "completion_tokens": 3783,
+            "prompt_tokens": 1464,
+            "total_tokens": 5247,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2413,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 128,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "total_characters": 0
+          },
+          "latency_s": 14.838,
+          "attempts": 1,
+          "repaired": false,
+          "sampling": {
+            "sampler_version": "sampler-v1",
+            "strategy": "full",
+            "budget_tokens": 2500,
+            "estimated_tokens": 81,
+            "original_tokens_est": 81,
+            "original_chars": 106,
+            "included_chars": 106,
+            "truncated": false,
+            "included_segment_ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6"
+            ],
+            "omitted_segment_ids": [],
+            "redactions": 0,
+            "privacy_policy_version": "privacy-v1"
+          },
+          "contract_number": "HT-2026-001"
+        }
+      },
+      {
+        "id": "8b89b46cb00c472a9766725c54a2e9fc",
+        "relative_path": "坏件/broken.docx",
+        "kind": "file",
+        "status": "ERROR",
+        "detected_type": "docx",
+        "size": 18421,
+        "sha256": "4c8bd5060a0140198de99c53e61a1793170014562c1831224db1c32312f3ea5d",
+        "skip_reason": null,
+        "error": "EXTRACT_FAILED:EXTRACTOR_ERROR:FileConversionException:File conversion failed after 1 attempts:\n - DocxConverter threw BadZipFile with message: File is not a zip file\n",
+        "extraction": {
+          "method": "markitdown",
+          "status": "FAILED",
+          "segments": 0,
+          "warnings": [
+            "EXTRACTOR_ERROR:FileConversionException:File conversion failed after 1 attempts:\n - DocxConverter threw BadZipFile with message: File is not a zip file\n"
+          ],
+          "extractor_version": "markitdown@0.1.10"
+        },
+        "profile": null
+      },
+      {
+        "id": "83f58daed0844cca865a36231c5c0835",
+        "relative_path": "归档/资料.zip",
+        "kind": "file",
+        "status": "PROFILED",
+        "detected_type": "zip",
+        "size": 179,
+        "sha256": "7f62859a9596b3d55f2915d2e0e6ceca881fc3ac2e2e6738892ff9e4f974f949",
+        "skip_reason": null,
+        "error": null,
+        "extraction": {
+          "method": "metadata",
+          "status": "METADATA_ONLY",
+          "segments": 0,
+          "warnings": [
+            "METADATA_ONLY_ROUTE"
+          ],
+          "extractor_version": "metadata@1.0.0"
+        },
+        "profile": {
+          "model": "MiniMax-M3.1-Flash",
+          "prompt_version": "P01_profile@5fd087ba33c9",
+          "cache_key": "9d0ed875c209a8ba1afae3deed90a5b579d96561ee0746830b3c116d5cc3500d",
+          "cache_hit": false,
+          "document_type": "ZIP压缩包",
+          "title": "资料.zip",
+          "basis": "METADATA",
+          "needs_review": true,
+          "review_reasons": [
+            "extraction_status为METADATA_ONLY且segments为空，无法核实正文内容或压缩包内部文件清单。",
+            "原始文件名“资料.zip”较为泛化，无法据此确定具体领域、主题、文档类型及业务用途。",
+            "用户目标提及医疗设备采购资料，但用户目标不能作为文件实际内容或主题的证据，具体用途待确认。",
+            "仅有文件修改时间mtime_ns，不能将其作为签发日期、签署日期或到期日期。"
+          ],
+          "evidence_count": 2,
+          "evidence_validation": {
+            "valid_count": 2,
+            "invalid_count": 0,
+            "invalid": [],
+            "review_reasons": [
+              "extraction_status为METADATA_ONLY且segments为空，无法核实正文内容或压缩包内部文件清单。",
+              "原始文件名“资料.zip”较为泛化，无法据此确定具体领域、主题、文档类型及业务用途。",
+              "用户目标提及医疗设备采购资料，但用户目标不能作为文件实际内容或主题的证据，具体用途待确认。",
+              "仅有文件修改时间mtime_ns，不能将其作为签发日期、签署日期或到期日期。"
+            ],
+            "removed_fields": [],
+            "basis": "METADATA",
+            "needs_review": true
+          },
+          "usage": {
+            "completion_tokens": 2590,
+            "prompt_tokens": 1260,
+            "total_tokens": 3850,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2230,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 187,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "total_characters": 0
+          },
+          "latency_s": 19.633,
+          "attempts": 1,
+          "repaired": false,
+          "sampling": {
+            "sampler_version": "sampler-v1",
+            "strategy": "full",
+            "budget_tokens": 2500,
+            "estimated_tokens": 0,
+            "original_tokens_est": 0,
+            "original_chars": 0,
+            "included_chars": 0,
+            "truncated": false,
+            "included_segment_ids": [],
+            "omitted_segment_ids": [],
+            "redactions": 0,
+            "privacy_policy_version": "privacy-v1"
+          },
+          "contract_number": null
+        }
+      },
+      {
+        "id": "02b51bc4f37e41ff8e95dc57701700fe",
+        "relative_path": "扫描件/扫描合同.pdf",
+        "kind": "file",
+        "status": "PROFILED",
+        "detected_type": "pdf",
+        "size": 33051,
+        "sha256": "a69544b4e4f632ed403c72c9d4f5bacd7d94a539f02936d5c39aecb725d9d6e1",
+        "skip_reason": null,
+        "error": null,
+        "extraction": {
+          "method": "paddleocr",
+          "status": "SUCCESS",
+          "segments": 1,
+          "warnings": [],
+          "extractor_version": "paddleocr_cloud@PaddleOCR-VL-1.8"
+        },
+        "profile": {
+          "model": "MiniMax-M3.1-Flash",
+          "prompt_version": "P01_profile@5fd087ba33c9",
+          "cache_key": "06ea79d679f95c144e04c2f9746779a02091e45a169a1aa26ee8354eade441c7",
+          "cache_hit": false,
+          "document_type": "采购合同（扫描PDF）",
+          "title": "医疗设备采购合同",
+          "basis": "MIXED",
+          "needs_review": true,
+          "review_reasons": [
+            "当前仅有1个正文提取片段，合同双方、金额、交付与验收条款等关键信息缺失。",
+            "未提供签发日期、签署日期或到期日期；合同编号中的“2026”不足以确认具体日期。",
+            "未发现版本信息，version字段无法确定。",
+            "文件元数据表明其为扫描PDF，但未提供总页数或完整页面范围，需复核扫描件是否包含完整合同。"
+          ],
+          "evidence_count": 10,
+          "evidence_validation": {
+            "valid_count": 10,
+            "invalid_count": 0,
+            "invalid": [],
+            "review_reasons": [
+              "当前仅有1个正文提取片段，合同双方、金额、交付与验收条款等关键信息缺失。",
+              "未提供签发日期、签署日期或到期日期；合同编号中的“2026”不足以确认具体日期。",
+              "未发现版本信息，version字段无法确定。",
+              "文件元数据表明其为扫描PDF，但未提供总页数或完整页面范围，需复核扫描件是否包含完整合同。"
+            ],
+            "removed_fields": [],
+            "basis": "MIXED",
+            "needs_review": true
+          },
+          "usage": {
+            "completion_tokens": 2868,
+            "prompt_tokens": 1316,
+            "total_tokens": 4184,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2182,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 1152,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "total_characters": 0
+          },
+          "latency_s": 18.638,
+          "attempts": 1,
+          "repaired": false,
+          "sampling": {
+            "sampler_version": "sampler-v1",
+            "strategy": "full",
+            "budget_tokens": 2500,
+            "estimated_tokens": 30,
+            "original_tokens_est": 30,
+            "original_chars": 49,
+            "included_chars": 49,
+            "truncated": false,
+            "included_segment_ids": [
+              "s1"
+            ],
+            "omitted_segment_ids": [],
+            "redactions": 0,
+            "privacy_policy_version": "privacy-v1"
+          },
+          "contract_number": "HT-2026-001"
+        }
+      },
+      {
+        "id": "c4b68911282045a0be3636ab6b3e4b46",
+        "relative_path": "扫描件/扫描图片.png",
+        "kind": "file",
+        "status": "PROFILED",
+        "detected_type": "png",
+        "size": 39672,
+        "sha256": "088de5f843f9045f909dd499156a951c8487f7fa1a5ed8e1edbc0b8b33789c62",
+        "skip_reason": null,
+        "error": null,
+        "extraction": {
+          "method": "paddleocr",
+          "status": "SUCCESS",
+          "segments": 1,
+          "warnings": [],
+          "extractor_version": "paddleocr_cloud@PaddleOCR-VL-1.8"
+        },
+        "profile": {
+          "model": "MiniMax-M3.1-Flash",
+          "prompt_version": "P01_profile@5fd087ba33c9",
+          "cache_key": "6e4232ad899e84df67f6300428915acb58093f658742b6f941758c284db95a30",
+          "cache_hit": false,
+          "document_type": "采购合同",
+          "title": "医疗设备采购合同",
+          "basis": "MIXED",
+          "needs_review": true,
+          "review_reasons": [
+            "当前正文仅包含合同标题、合同编号、产品名称及型号，未提供采购双方、金额、数量、签署日期等关键合同内容。",
+            "文件为PNG扫描图，且仅提取到一个文本片段，需确认是否存在未提取或识别不完整的页面内容。",
+            "合同编号HT-2026-001中的“2026”不足以据此确定签发日期或签署日期。"
+          ],
+          "evidence_count": 7,
+          "evidence_validation": {
+            "valid_count": 7,
+            "invalid_count": 0,
+            "invalid": [],
+            "review_reasons": [
+              "当前正文仅包含合同标题、合同编号、产品名称及型号，未提供采购双方、金额、数量、签署日期等关键合同内容。",
+              "文件为PNG扫描图，且仅提取到一个文本片段，需确认是否存在未提取或识别不完整的页面内容。",
+              "合同编号HT-2026-001中的“2026”不足以据此确定签发日期或签署日期。"
+            ],
+            "removed_fields": [],
+            "basis": "MIXED",
+            "needs_review": true
+          },
+          "usage": {
+            "completion_tokens": 2560,
+            "prompt_tokens": 1318,
+            "total_tokens": 3878,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1747,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 1152,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "total_characters": 0
+          },
+          "latency_s": 16.311,
+          "attempts": 1,
+          "repaired": false,
+          "sampling": {
+            "sampler_version": "sampler-v1",
+            "strategy": "full",
+            "budget_tokens": 2500,
+            "estimated_tokens": 30,
+            "original_tokens_est": 30,
+            "original_chars": 49,
+            "included_chars": 49,
+            "truncated": false,
+            "included_segment_ids": [
+              "s1"
+            ],
+            "omitted_segment_ids": [],
+            "redactions": 0,
+            "privacy_policy_version": "privacy-v1"
+          },
+          "contract_number": "HT-2026-001"
+        }
+      },
+      {
+        "id": "ccfc2436086940c9927d260284d9889e",
+        "relative_path": "旧版/legacy.doc",
+        "kind": "file",
+        "status": "PROFILED",
+        "detected_type": "doc",
+        "size": 18432,
+        "sha256": "32347db50e63f751aa91819b157d94155aa67940bfc2236636c0884d4a8a6d5a",
+        "skip_reason": null,
+        "error": null,
+        "extraction": {
+          "method": "metadata",
+          "status": "METADATA_ONLY",
+          "segments": 0,
+          "warnings": [
+            "LEGACY_OFFICE_NO_CONVERTER"
+          ],
+          "extractor_version": "metadata@1.0.0"
+        },
+        "profile": {
+          "model": "MiniMax-M3.1-Flash",
+          "prompt_version": "P01_profile@5fd087ba33c9",
+          "cache_key": "d68640b3f76e84beffdaf318697cc539aa88dfacbaa2aa136ff58743f4e07622",
+          "cache_hit": false,
+          "document_type": "DOC 文档（.doc）",
+          "title": null,
+          "basis": "METADATA",
+          "needs_review": true,
+          "review_reasons": [
+            "提取状态为 METADATA_ONLY，segments 为空，无法分析正文。",
+            "原文件名 legacy.doc 较为通用，不能作为可靠的文档标题。",
+            "现有元数据不足以确定领域、具体业务用途、主题、主体、日期、编号或版本。",
+            "用户目标“整理医疗设备采购资料”仅说明整理需求，不能证明本文件实际属于医疗设备采购资料。"
+          ],
+          "evidence_count": 3,
+          "evidence_validation": {
+            "valid_count": 3,
+            "invalid_count": 0,
+            "invalid": [],
+            "review_reasons": [
+              "提取状态为 METADATA_ONLY，segments 为空，无法分析正文。",
+              "原文件名 legacy.doc 较为通用，不能作为可靠的文档标题。",
+              "现有元数据不足以确定领域、具体业务用途、主题、主体、日期、编号或版本。",
+              "用户目标“整理医疗设备采购资料”仅说明整理需求，不能证明本文件实际属于医疗设备采购资料。"
+            ],
+            "removed_fields": [],
+            "basis": "METADATA",
+            "needs_review": true
+          },
+          "usage": {
+            "completion_tokens": 1371,
+            "prompt_tokens": 1261,
+            "total_tokens": 2632,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 922,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 1152,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "total_characters": 0
+          },
+          "latency_s": 9.444,
+          "attempts": 1,
+          "repaired": false,
+          "sampling": {
+            "sampler_version": "sampler-v1",
+            "strategy": "full",
+            "budget_tokens": 2500,
+            "estimated_tokens": 0,
+            "original_tokens_est": 0,
+            "original_chars": 0,
+            "included_chars": 0,
+            "truncated": false,
+            "included_segment_ids": [],
+            "omitted_segment_ids": [],
+            "redactions": 0,
+            "privacy_policy_version": "privacy-v1"
+          },
+          "contract_number": null
+        }
+      },
+      {
+        "id": "0829343ed7004245b28eb1aed75521ef",
+        "relative_path": "未知/blob.xyz",
+        "kind": "file",
+        "status": "PROFILED",
+        "detected_type": "unknown",
+        "size": 280,
+        "sha256": "62ac44a9cfbc44e290501ff080e062e761b4542be4e0dd14beaffd84c3d0d951",
+        "skip_reason": null,
+        "error": null,
+        "extraction": {
+          "method": "metadata",
+          "status": "UNKNOWN",
+          "segments": 0,
+          "warnings": [
+            "UNKNOWN_TYPE"
+          ],
+          "extractor_version": "metadata@1.0.0"
+        },
+        "profile": {
+          "model": "MiniMax-M3.1-Flash",
+          "prompt_version": "P01_profile@5fd087ba33c9",
+          "cache_key": "7d5beab002859c873e8992b677a58d9165f8c64bce15073b7415aa44cb8c053c",
+          "cache_hit": false,
+          "document_type": null,
+          "title": "blob.xyz",
+          "basis": "METADATA",
+          "needs_review": true,
+          "review_reasons": [
+            "extraction_status 为 UNKNOWN 且 segments 为空，缺少正文，无法确认文档内容、领域、主题、实体、日期、编号及版本。",
+            "metadata.detected_type 为 unknown；blob.xyz 仅为原始文件名，不能据此确认实际文件类型或正式文档标题。",
+            "“整理医疗设备采购资料”仅来自 user_goal，可能用途尚未由文件内容证实。",
+            "metadata.mtime_ns 是文件系统修改时间，不能作为 issue_date 或 signed_date。"
+          ],
+          "evidence_count": 4,
+          "evidence_validation": {
+            "valid_count": 4,
+            "invalid_count": 0,
+            "invalid": [],
+            "review_reasons": [
+              "extraction_status 为 UNKNOWN 且 segments 为空，缺少正文，无法确认文档内容、领域、主题、实体、日期、编号及版本。",
+              "metadata.detected_type 为 unknown；blob.xyz 仅为原始文件名，不能据此确认实际文件类型或正式文档标题。",
+              "“整理医疗设备采购资料”仅来自 user_goal，可能用途尚未由文件内容证实。",
+              "metadata.mtime_ns 是文件系统修改时间，不能作为 issue_date 或 signed_date。"
+            ],
+            "removed_fields": [],
+            "basis": "METADATA",
+            "needs_review": true
+          },
+          "usage": {
+            "completion_tokens": 2333,
+            "prompt_tokens": 1256,
+            "total_tokens": 3589,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1792,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 128,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "total_characters": 0
+          },
+          "latency_s": 10.303,
+          "attempts": 1,
+          "repaired": false,
+          "sampling": {
+            "sampler_version": "sampler-v1",
+            "strategy": "full",
+            "budget_tokens": 2500,
+            "estimated_tokens": 0,
+            "original_tokens_est": 0,
+            "original_chars": 0,
+            "included_chars": 0,
+            "truncated": false,
+            "included_segment_ids": [],
+            "omitted_segment_ids": [],
+            "redactions": 0,
+            "privacy_policy_version": "privacy-v1"
+          },
+          "contract_number": null
+        }
+      },
+      {
+        "id": "512779b865504fd48aacf3b82052f178",
+        "relative_path": "笔记/会议纪要.txt",
+        "kind": "file",
+        "status": "PROFILED",
+        "detected_type": "txt",
+        "size": 155,
+        "sha256": "298542da14eedff554d0b2d5088a1b65b5ecb274e1086157b9589fedc7701f58",
+        "skip_reason": null,
+        "error": null,
+        "extraction": {
+          "method": "text",
+          "status": "SUCCESS",
+          "segments": 1,
+          "warnings": [],
+          "extractor_version": "text@1.0.0"
+        },
+        "profile": {
+          "model": "MiniMax-M3.1-Flash",
+          "prompt_version": "P01_profile@5fd087ba33c9",
+          "cache_key": "1e98c45b63b3a702fd7da9a18ece6c204d858fe02df44f75b1cf5a6546a94d41",
+          "cache_hit": false,
+          "document_type": "会议纪要",
+          "title": "医疗设备采购项目启动会会议纪要",
+          "basis": "MIXED",
+          "needs_review": true,
+          "review_reasons": [
+            "正文仅列出会议时间、主题和参会单位，缺少会议议程、决策、行动项、记录人及签署信息，内容不足以支持更详细的事实判断。",
+            "EVIDENCE_INVALID:date.issue_date:UNKNOWN_FIELD",
+            "UNVERIFIED_FIELD_REMOVED:dates.issue_date"
+          ],
+          "evidence_count": 6,
+          "evidence_validation": {
+            "valid_count": 6,
+            "invalid_count": 1,
+            "invalid": [
+              {
+                "field": "date.issue_date",
+                "source": "TEXT_SEGMENT",
+                "reason": "UNKNOWN_FIELD"
+              }
+            ],
+            "review_reasons": [
+              "正文仅列出会议时间、主题和参会单位，缺少会议议程、决策、行动项、记录人及签署信息，内容不足以支持更详细的事实判断。",
+              "EVIDENCE_INVALID:date.issue_date:UNKNOWN_FIELD",
+              "UNVERIFIED_FIELD_REMOVED:dates.issue_date"
+            ],
+            "removed_fields": [
+              "dates.issue_date"
+            ],
+            "basis": "MIXED",
+            "needs_review": true
+          },
+          "usage": {
+            "completion_tokens": 2488,
+            "prompt_tokens": 1317,
+            "total_tokens": 3805,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1946,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 187,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "total_characters": 0
+          },
+          "latency_s": 19.638,
+          "attempts": 1,
+          "repaired": false,
+          "sampling": {
+            "sampler_version": "sampler-v1",
+            "strategy": "full",
+            "budget_tokens": 2500,
+            "estimated_tokens": 50,
+            "original_tokens_est": 50,
+            "original_chars": 60,
+            "included_chars": 60,
+            "truncated": false,
+            "included_segment_ids": [
+              "s1"
+            ],
+            "omitted_segment_ids": [],
+            "redactions": 0,
+            "privacy_policy_version": "privacy-v1"
+          },
+          "contract_number": null
+        }
+      },
+      {
+        "id": "e0784158ca2c4757bb53cb699527cbc9",
+        "relative_path": "链接.txt",
+        "kind": "symlink",
+        "status": "EXCLUDED",
+        "detected_type": null,
+        "size": 148,
+        "sha256": null,
+        "skip_reason": "SYMLINK",
+        "error": null,
+        "extraction": null,
+        "profile": null
+      }
+    ]
+  },
+  "status": "PASS",
+  "summary": {
+    "source_unchanged": "PASS",
+    "no_target_or_extra_siblings": "PASS",
+    "cache_hit_same_source": "PASS",
+    "cache_miss_changed_path": "PASS",
+    "scan_coverage": "PASS",
+    "extraction_routes": "PASS",
+    "profile_contract": "PASS",
+    "contract_number_extracted": "PASS"
+  }
+}
