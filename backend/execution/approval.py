@@ -161,6 +161,15 @@ def confirm_and_start(
             )
         raise ExecutionError("APPROVAL_STALE", "an unconsumed approval already exists for this plan")
 
+    # single active execution per task: a second plan cannot start while one is queued/executing
+    for ex in store.list_executions(plan["task_id"]):
+        if ex["state"] in ("QUEUED", "EXECUTING"):
+            raise ExecutionError(
+                "INVALID_EXECUTION_STATE",
+                "task already has an active execution; finish or reconcile it before starting another",
+                {"execution_id": ex["id"], "state": ex["state"]},
+            )
+
     now = utc_now()
     approval_id = new_id()
     execution_id = new_id()

@@ -252,3 +252,81 @@ PDF 文本充分性阈值（初始 100 有效字符 / 5% 乱码）、OCR 页预�
 
 - 全量默认测试：`.venv/bin/python -m pytest -q` → **164 passed, 4 deselected**（`tests/p3` 31 项）。
 - 验收脚本：`.venv/bin/python scripts/p3_verify.py --run-id p3_20261222` → **10/10 检查 PASS**（全量复制、无操作、崩溃恢复、源篡改四场景，隔离临时目录）。
+
+---
+
+## 9. P4 固定可视化工作台（2026-12-22）
+
+> 详细验收记录见 [docs/11_P4_WORKBENCH.md](docs/11_P4_WORKBENCH.md)。
+
+### 9.1 安装、构建与启动
+
+```bash
+# 后端依赖（已包含 fastapi / uvicorn）
+uv sync
+
+# 前端依赖与生产构建（生成 frontend/dist，被 .gitignore 忽略）
+cd frontend && npm install && npm run build && cd ..
+
+# 启动本地工作台（仅回环，同源提供 API 与前端；默认 http://127.0.0.1:8765/）
+.venv/bin/organizer serve --host 127.0.0.1 --port 8765
+# 不自动打开浏览器 / 指定其他前端构建目录
+.venv/bin/organizer serve --no-browser --frontend-dist frontend/dist
+```
+
+- `organizer serve` 拒绝非回环 host（退出码 2）；CLI 仍不提供任何 `confirm/execute/approve/--yes` 入口，确认与执行只能由固定界面完成。
+- 前端构建产物 `frontend/dist/` 不入库；首次运行前需先 `npm run build`，否则访问页面会返回 503 `FRONTEND_NOT_BUILT`。
+
+### 9.2 工作台页面
+
+| 步骤 | 页面 | 能力 |
+|---|---|---|
+| ① 任务与分析 | `#/task/<id>` | 填写源目录与业务目的、查看远程数据范围并显式勾选同意、创建任务、开始/继续/停止分析、查看进度与计数、已有任务列表 |
+| ② 分类审核 | `#/task/<id>/review` | 生成/编辑/确认分类体系；开始归类；三栏审核（分类树 + 文件列表 + 文件详情：画像、证据、解析片段、目标名称）；批量确认建议项、逐项处理待审核项、跳过；命名规则编辑 |
+| ③ 整理预览 | `#/task/<id>/preview` | 选择目标目录并生成冻结计划（只读预检）；摘要卡（版本、摘要、COPY/SKIP、预计空间、阻塞原因）；全量文件映射表（筛选仅影响查看）；固定按钮「确认并开始整理」 |
+| ④ 执行与报告 | `#/task/<id>/execution` | 状态/结果/计数闭合、进度条、逐项结果与 SHA-256；对账（不自动续跑）、生成剩余计划（需重新确认）、取消执行、清理本次已发布副本（需确认）；下载 JSON/CSV 报告 |
+
+### 9.3 代码模块
+
+| 模块 | 职责 |
+|---|---|
+| `backend/api/app.py` | FastAPI 应用工厂：回环 Host/Origin/Sec-Fetch-Site 中间件、安全响应头与 CSP、统一错误信封、`/api/v1` 路由、SPA 静态托管、`serve_main` |
+| `backend/api/schemas.py` | 请求模型（`extra="forbid"`、`StrictInt`/`StrictBool`） |
+| `backend/api/service.py` | 任务/文件/分类体系/元数据/执行视图与 CSV 报告；筛选与搜索只读 |
+| `backend/api/jobs.py` | 进程内后台作业（analyze / taxonomy_generate / classify / execute），活跃同目标作业复用 |
+| `backend/api/context.py`、`errors.py` | 线程本地 Store 池、会话、作业与错误码→HTTP 映射 |
+| `backend/cli/main.py` | 新增 `serve` 子命令（唯一新增命令） |
+| `frontend/src/` | React 19 + TypeScript 四个页面与三个编辑/详情组件、`api.ts`（会话/CSRF 内存态、错误处理） |
+| `tests/p4/` | 12 项 API 流程与安全测试；`e2e_server.py`、`seed_interrupted.py` 为 E2E 测试夹具 |
+| `frontend/e2e/` | Playwright 真实浏览器 3 条用例与助手 |
+| `scripts/p4_verify.py` | 一键验收驱动（pytest + 构建 + E2E + CLI 检查 → `p4_report.{json,md}`） |
+
+### 9.4 安全边界（P4）
+
+- **同源回环**：服务仅绑定 `127.0.0.1`/`localhost`/`::1`；API 拒绝非回环 `Host`、非回环 `Origin`、`Sec-Fetch-Site: cross-site`。
+- **会话与 CSRF**：`POST /api/v1/session` 需回环 `Origin`；HttpOnly + SameSite=Strict cookie；CSRF token 仅存前端内存；除 `health`/`session` 外所有端点需会话 + `X-CSRF-Token`；TTL 3600s。
+- **固定确认入口**：`POST /plans/{id}/confirm-and-organize` 只调用 P3 `confirm_and_start`（校验会话/CSRF/Origin/`confirmation:true`/计划最新性/修订/摘要/评审/目标只读预检），`confirmation` 必须是布尔 `true`（字符串被 422 拒绝）；计划变更后旧计划 `can_confirm=false`、旧确认返回 409。
+- **响应加固**：API `no-store`、`nosniff`、`no-referrer`；前端 CSP 仅允许同源脚本/样式与 `data:` 图片；`/meta` 只暴露 provider/model/base_url/api_key_configured，不含密钥。
+- **测试隔离**：确定性离线 provider 只在 `tests/p4/` 中，仅由 pytest 与 `tests/p4/e2e_server.py` 注入；生产 `organizer serve` 始终构造配置的真实 provider。
+
+### 9.5 验收证据与复现
+
+```bash
+# 一键复现（pytest p4 + 全量 → 前端构建 → Playwright 真实浏览器 E2E → CLI 检查）
+.venv/bin/python scripts/p4_verify.py --run-id p4_20261222
+# 仅浏览器 E2E
+cd frontend && npx playwright test
+```
+
+`artifacts/acceptance/p4_20261222/`：`p4_report.json`、`p4_report.md`、`pytest_p4.txt`、`pytest_all.txt`、`frontend_build.txt`、`e2e_output.txt`、`screenshots/`（21 张关键状态截图：任务/审核/预览/确认/执行/旧计划失效/中断对账/剩余计划）。
+
+- 全量默认测试：`.venv/bin/python -m pytest -q` → **176 passed, 4 deselected**（`tests/p4` 12 项）。
+- 浏览器 E2E：`npx playwright test` → **3 passed**（P4-E2E-01 全流程 + 确认前无写入 + SHA 校验；P4-E2E-02 改计划后旧确认失效；P4-E2E-03 中断不自动整理 → 对账 → 剩余计划 → 重新确认）。
+- 验收脚本：`.venv/bin/python scripts/p4_verify.py --run-id p4_20261222` → **PASS 8/8**（含真实 `organizer serve` 拒绝非回环 host、无确认/执行快捷子命令、同源 SPA/API 与会话校验）。
+
+### 9.6 已知限制
+
+- E2E 使用确定性离线 provider（不调用远程 LLM/OCR），验证工作台流程与安全语义；真实模型质量与盲测属 P5。
+- 浏览器证据为截图 + 断言 + 报告，未录制视频。
+- 后台作业为进程内线程；服务重启后分析需重新触发/恢复，执行中断由对账与剩余计划流程处理（不自动续跑）。
+- 会话存储为内存态，服务重启后前端自动重建会话；V1 定位单机回环单用户。

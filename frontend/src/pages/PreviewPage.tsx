@@ -1,0 +1,397 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { errorCode, errorText, formatBytes, fmtTime, get, post, shortSha } from "../api";
+import type { PlanView, TaskDetail } from "../types";
+import type { Route } from "../App";
+
+const BLOCKER_LABEL: Record<string, string> = {
+  PLAN_STALE: "计划已过期：任务内容在计划生成后发生变化，旧计划与旧确认已失效，请重新生成计划并重新确认",
+  UNRESOLVED_REVIEW: "仍有未决的审核项或命名冲突，请返回审核处理",
+  TARGET_EXISTS: "目标目录已存在（V1 不覆盖、不复用已有目录），请更换目标目录",
+  REVIEW_INCOMPLETE: "审核尚未全部完成（仍有建议项未确认或待审核项未处理）",
+  ALREADY_CONFIRMED: "该计划已被确认并消费，不能重复执行",
+  EXECUTION_ACTIVE: "任务已有执行正在进行中",
+};
+
+const OUTCOME_LABEL: Record<string, string> = {
+  ALL_COPY: "全部复制",
+  PARTIAL: "部分可执行",
+  BLOCKED: "被阻塞",
+  NO_OPERATION: "无操作",
+};
+
+export default function PreviewPage({ taskId, navigate }: { taskId: string; navigate: (r: Route) => void }) {
+  const [detail, setDetail] = useState<TaskDetail | null>(null);
+  const [view, setView] = useState<PlanView | null>(null);
+  const [targetRoot, setTargetRoot] = useState("");
+  const [q, setQ] = useState("");
+  const [opFilter, setOpFilter] = useState("all");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const loadDetail = useCallback(async (): Promise<TaskDetail | null> => {
+    try {
+      const d = await get<TaskDetail>(`/api/v1/tasks/${taskId}`);
+      setDetail(d);
+      return d;
+    } catch (e) {
+      setError(errorText(e));
+      return null;
+    }
+  }, [taskId]);
+
+  const loadPlan = useCallback(async (planId: string) => {
+    try {
+      const v = await get<PlanView>(`/api/v1/plans/${planId}`);
+      setView(v);
+      setTargetRoot(v.target_root);
+    } catch (e) {
+      setError(errorText(e));
+    }
+  }, []);
+
+  const reloadAll = useCallback(async () => {
+    const d = await loadDetail();
+    if (d?.plan?.plan_id) await loadPlan(d.plan.plan_id);
+    else setView(null);
+  }, [loadDetail, loadPlan]);
+
+  useEffect(() => {
+    setView(null);
+    setError(null);
+    setNotice(null);
+    setTargetRoot("");
+    void (async () => {
+      const d = await loadDetail();
+      if (d) {
+        if (d.plan?.plan_id) await loadPlan(d.plan.plan_id);
+        else setTargetRoot(d.target_root_suggested);
+      }
+    })();
+  }, [taskId, loadDetail, loadPlan]);
+
+  async function buildPlan() {
+    if (!detail) return;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const out = await post<{ plan: { plan_id: string } }>(`/api/v1/tasks/${taskId}/plans`, {
+        revision: detail.revision,
+        target_root: targetRoot.trim() || null,
+      });
+      const v = await get<PlanView>(`/api/v1/plans/${out.plan.plan_id}`);
+      setView(v);
+      setTargetRoot(v.target_root);
+      setNotice("整理计划已生成并冻结（只读预检，尚未创建目标目录，也未复制任何文件）");
+      await loadDetail();
+    } catch (e) {
+      setError(errorText(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function confirmOrganize() {
+    if (!view) return;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      await post(`/api/v1/plans/${view.plan_id}/confirm-and-organize`, {
+        revision: view.revision,
+        digest: view.digest,
+        confirmation: true,
+      });
+      navigate({ page: "execution", taskId });
+    } catch (e) {
+      const code = errorCode(e);
+      if (code === "APPROVAL_CONSUMED") {
+        setError("该计划已被确认并消费（单次确认，不能重复执行）。请查看执行记录。");
+      } else if (code === "APPROVAL_STALE" || code === "REVISION_CONFLICT" || code === "TARGET_EXISTS") {
+        setError(`确认被拒绝：${errorText(e)}。已刷新计划状态，请重新生成计划。`);
+      } else {
+        setError(errorText(e));
+      }
+      await reloadAll();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const entries = view?.entries ?? [];
+  const filtered = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return entries.filter((e) => {
+      if (opFilter !== "all" && e.operation !== opFilter) return false;
+      if (needle) {
+        const hay = `${e.source_rel} ${e.target_rel || ""} ${e.skip_reason || ""} ${e.category_name || ""}`.toLowerCase();
+        if (!hay.includes(needle)) return false;
+      }
+      return true;
+    });
+  }, [entries, q, opFilter]);
+
+  return (
+    <div className="page">
+      {error && (
+        <div className="banner error" role="alert" data-testid="preview-error">
+          {error}
+        </div>
+      )}
+      {notice && <div className="banner info">{notice}</div>}
+
+      {detail && (
+        <section className="card">
+          <div className="card-head">
+            <h2>
+              整理预览与最终确认
+              <span className="mono muted"> #{detail.task_id.slice(0, 8)}</span>
+            </h2>
+            <div className="row gap-sm wrap">
+              <span className="badge">任务版本 rev {detail.revision}</span>
+              {detail.review_complete ? <span className="badge ok">审核完成</span> : <span className="badge warn">审核未完成</span>}
+            </div>
+          </div>
+          <div className="hint">
+            源目录：<span className="mono">{detail.source_root}</span> · 目标目录将在确认后由执行器排他创建；本页不会写入源目录或目标目录。
+          </div>
+          {!view && (
+            <div className="plan-create" data-testid="plan-create">
+              <div className="form-grid">
+                <label htmlFor="target-root">目标目录（默认系统推荐：源目录同级新目录；必须不存在）</label>
+                <input
+                  id="target-root"
+                  data-testid="target-root-input"
+                  type="text"
+                  className="mono"
+                  value={targetRoot || detail.target_root_suggested}
+                  onChange={(e) => setTargetRoot(e.target.value)}
+                  spellCheck={false}
+                />
+              </div>
+              <div className="row gap">
+                <button className="primary" data-testid="build-plan" disabled={busy} onClick={() => void buildPlan()}>
+                  生成整理计划（只读预检）
+                </button>
+                <button className="ghost" onClick={() => navigate({ page: "review", taskId })}>
+                  ← 返回审核
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {view && (
+        <>
+          <section className="card" data-testid="plan-summary">
+            <div className="card-head">
+              <h2>
+                冻结计划 <span className="mono muted">{view.plan_id.slice(0, 8)}…</span>
+              </h2>
+              <span className={`badge ${view.validation_status === "DRAFT" ? "ok" : "warn"}`} data-testid="plan-validation">
+                {view.validation_status === "DRAFT" ? "预检通过（待确认）" : view.validation_status}
+              </span>
+            </div>
+            {view.blockers.length > 0 && (
+              <div className="banner warn" data-testid="plan-blockers">
+                <b>无法确认：</b>
+                <ul>
+                  {view.blockers.map((b) => (
+                    <li key={b}>{BLOCKER_LABEL[b] || b}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="kv-grid">
+              <div>
+                <span className="k">计划版本 / 任务版本</span>
+                <span className="v">
+                  plan rev {view.revision} · task rev {view.task_revision_now ?? detail?.revision}
+                </span>
+              </div>
+              <div>
+                <span className="k">计划摘要 SHA-256</span>
+                <span className="v mono" title={view.digest} data-testid="plan-digest">
+                  {shortSha(view.digest)}
+                </span>
+              </div>
+              <div>
+                <span className="k">分类版本 / 命名版本</span>
+                <span className="v">
+                  taxonomy v{view.taxonomy_version} · naming v{view.naming_version}
+                </span>
+              </div>
+              <div>
+                <span className="k">操作结论</span>
+                <span className="v">
+                  {OUTCOME_LABEL[view.outcome] || view.outcome}
+                  {view.no_operation && "（无 COPY 项：确认后不会创建空目录）"}
+                </span>
+              </div>
+              <div>
+                <span className="k">源目录</span>
+                <span className="v mono">{view.source_root}</span>
+              </div>
+              <div>
+                <span className="k">目标目录</span>
+                <span className="v mono" data-testid="plan-target">
+                  {view.target_root}
+                </span>
+              </div>
+              <div>
+                <span className="k">文件总数</span>
+                <span className="v" data-testid="plan-files-total">
+                  {view.files_total}
+                </span>
+              </div>
+              <div>
+                <span className="k">复制 / 跳过</span>
+                <span className="v" data-testid="plan-copy-skip">
+                  COPY {view.copy_count} · SKIP {view.skip_count}
+                </span>
+              </div>
+              <div>
+                <span className="k">预计复制空间</span>
+                <span className="v" data-testid="plan-bytes">
+                  {formatBytes(view.bytes_to_copy)}
+                </span>
+              </div>
+              <div>
+                <span className="k">生成时间</span>
+                <span className="v">{fmtTime(view.created_at)}</span>
+              </div>
+              {view.previous_execution_id && (
+                <div>
+                  <span className="k">剩余计划来源</span>
+                  <span className="v mono">execution {view.previous_execution_id.slice(0, 8)}…（未决项 {view.unresolved_previous_items ?? 0}）</span>
+                </div>
+              )}
+              <div>
+                <span className="k">目标目录已存在</span>
+                <span className="v">{view.target_exists ? "是（将拒绝执行）" : "否"}</span>
+              </div>
+              <div>
+                <span className="k">是否最新计划</span>
+                <span className="v">{view.stale ? "否（已过期）" : "是"}</span>
+              </div>
+              {view.approval && (
+                <div>
+                  <span className="k">确认记录</span>
+                  <span className="v">
+                    已确认于 {fmtTime(view.approval.confirmed_at)}
+                    {view.execution_id ? ` · execution ${view.execution_id.slice(0, 8)}…` : ""}
+                  </span>
+                </div>
+              )}
+            </div>
+            {view.skip_by_reason && Object.keys(view.skip_by_reason).length > 0 && (
+              <div className="hint">
+                跳过原因统计：
+                {Object.entries(view.skip_by_reason)
+                  .map(([k, v]) => `${k} × ${v}`)
+                  .join(" · ")}
+              </div>
+            )}
+          </section>
+
+          <section className="card">
+            <div className="card-head">
+              <h2>全量文件映射（{entries.length} 项）</h2>
+              <div className="row gap-sm wrap">
+                <select data-testid="plan-op-filter" value={opFilter} onChange={(e) => setOpFilter(e.target.value)} aria-label="操作筛选">
+                  <option value="all">全部操作</option>
+                  <option value="COPY">仅 COPY</option>
+                  <option value="SKIP">仅 SKIP</option>
+                </select>
+                <input
+                  data-testid="plan-search"
+                  type="search"
+                  placeholder="搜索路径 / 分类 / 原因…"
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  aria-label="搜索计划项"
+                />
+              </div>
+            </div>
+            <div className="hint">筛选仅影响查看，不改变执行范围；执行范围始终是冻结计划中的全部条目。</div>
+            <div className="table-scroll">
+              <table className="table" data-testid="plan-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>操作</th>
+                    <th>原路径</th>
+                    <th>目标路径</th>
+                    <th>大小</th>
+                    <th>分类</th>
+                    <th>审核状态</th>
+                    <th>跳过原因</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filtered.map((e, i) => (
+                    <tr key={e.file_id} data-testid={`plan-entry-${i}`} className={e.operation === "SKIP" ? "row-skip" : ""}>
+                      <td>{i + 1}</td>
+                      <td>
+                        <span className={`badge ${e.operation === "COPY" ? "ok" : "muted"}`}>{e.operation}</span>
+                      </td>
+                      <td className="mono">{e.source_rel}</td>
+                      <td className="mono" data-testid={`plan-target-rel-${i}`}>
+                        {e.target_rel || "—"}
+                      </td>
+                      <td>{formatBytes(e.size)}</td>
+                      <td>{e.category_name || e.category_id || "—"}</td>
+                      <td>{e.review_state || "—"}</td>
+                      <td>{e.skip_reason || "—"}</td>
+                    </tr>
+                  ))}
+                  {filtered.length === 0 && (
+                    <tr>
+                      <td colSpan={8} className="empty">
+                        当前筛选条件下没有条目。
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="card confirm-card" data-testid="confirm-panel">
+            <div className="confirm-warning">
+              <b>本次仅创建副本，原件不移动、不删除、不覆盖。</b>
+              <span>
+                确认后服务端将重新校验源文件摘要、目标路径与冲突，再逐项复制并校验 SHA-256；任何安全冲突都会停止后续复制。
+              </span>
+            </div>
+            <div className="row gap wrap">
+              <button className="ghost" data-testid="back-to-review" onClick={() => navigate({ page: "review", taskId })}>
+                ← 返回修改
+              </button>
+              <button className="ghost" data-testid="rebuild-plan" disabled={busy} onClick={() => void buildPlan()}>
+                重新生成计划
+              </button>
+              <span className="spacer" />
+              <button
+                className="primary big"
+                data-testid="confirm-organize"
+                disabled={busy || !view.can_confirm}
+                onClick={() => void confirmOrganize()}
+                title={view.can_confirm ? "提交当前计划版本与摘要，开始仅复制整理" : "当前计划不可确认"}
+              >
+                确认并开始整理
+              </button>
+            </div>
+            {!view.can_confirm && (
+              <div className="hint" data-testid="confirm-disabled-reason">
+                按钮已禁用：{view.blockers.map((b) => BLOCKER_LABEL[b] || b).join("；")}
+              </div>
+            )}
+          </section>
+        </>
+      )}
+    </div>
+  );
+}

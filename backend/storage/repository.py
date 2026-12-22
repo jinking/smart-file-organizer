@@ -67,6 +67,12 @@ class Store:
     def get_task(self, task_id: str) -> dict[str, Any] | None:
         return _row(self.conn.execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone())
 
+    def list_tasks(self, limit: int = 200) -> list[dict[str, Any]]:
+        rows = self.conn.execute(
+            "SELECT * FROM tasks ORDER BY created_at DESC, rowid DESC LIMIT ?", (int(limit),)
+        ).fetchall()
+        return [dict(r) for r in rows]
+
     def set_task_state(self, task_id: str, state: str | TaskState, blocked_reason: str | None = None) -> None:
         value = state.value if isinstance(state, TaskState) else state
         self.conn.execute(

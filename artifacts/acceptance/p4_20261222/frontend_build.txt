@@ -1,0 +1,14 @@
+
+> smart-file-organizer-workbench@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.32 kB
+dist/assets/index-B1tpA7od.css   12.43 kB │ gzip:  3.30 kB
+dist/assets/index-BpEqE9tE.js   282.92 kB │ gzip: 85.84 kB
+
+✓ built in 290ms

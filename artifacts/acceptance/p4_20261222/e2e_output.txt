@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 e2e/plan-change.spec.ts:17:1 › P4-E2E-02 修改计划后旧确认失效，重新生成计划并重新确认才执行 (14.9s)
+  ✓  2 e2e/recovery.spec.ts:41:1 › P4-E2E-03 中断恢复不自动整理：对账→剩余计划→重新确认→补齐副本 (14.9s)
+  ✓  3 e2e/workbench.spec.ts:21:1 › P4-E2E-01 完整工作台流程：分析→审核→预览→固定确认→仅复制执行→哈希校验 (13.7s)
+
+  3 passed (45.2s)

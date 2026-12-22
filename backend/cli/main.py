@@ -109,6 +109,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_er = sub.add_parser("execution-report", help="show a closed execution report (read-only)")
     p_er.add_argument("--execution-id", required=True)
     p_er.add_argument("--json", action="store_true")
+
+    # ---- P4: local fixed workbench (loopback HTTP; confirmation only in the browser UI) ----
+    p_srv = sub.add_parser("serve", help="start the local fixed workbench (loopback only; confirmations happen in the browser)")
+    p_srv.add_argument("--host", default="127.0.0.1", help="loopback host only (127.0.0.1 / localhost / ::1)")
+    p_srv.add_argument("--port", type=int, default=8765)
+    p_srv.add_argument("--frontend-dist", default=None, help="path to built frontend assets (default: frontend/dist)")
+    p_srv.add_argument("--no-browser", action="store_true", help="do not open the system browser")
     return parser
 
 
@@ -446,6 +453,17 @@ def main(argv: list[str] | None = None) -> int:
             for p in items:
                 print(f"{p.name}: {p.version}")
         return 0
+
+    if args.command == "serve":
+        from backend.api.app import serve_main
+
+        return serve_main(
+            cfg=load_config(args.config),
+            host=args.host,
+            port=args.port,
+            frontend_dist=args.frontend_dist,
+            open_browser=not args.no_browser,
+        )
 
     cfg = load_config(args.config)
     store = Store(cfg.db_path)

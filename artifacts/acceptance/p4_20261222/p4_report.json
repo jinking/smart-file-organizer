@@ -1,0 +1,134 @@
+{
+  "run_id": "p4_20261222",
+  "stage": "P4",
+  "status": "PASS",
+  "generated_at": "2026-12-22T16:07:41+0800",
+  "checks": [
+    {
+      "name": "pytest_p4_api_flow_and_security",
+      "status": "PASS",
+      "detail": [
+        "12 passed in 20.83s"
+      ]
+    },
+    {
+      "name": "pytest_full_suite",
+      "status": "PASS",
+      "detail": [
+        "176 passed, 4 deselected, 2 warnings in 62.70s (0:01:02)"
+      ]
+    },
+    {
+      "name": "frontend_typecheck_and_build",
+      "status": "PASS",
+      "detail": [
+        "dist/assets/index-BpEqE9tE.js   282.92 kB │ gzip: 85.84 kB",
+        "",
+        "✓ built in 290ms"
+      ]
+    },
+    {
+      "name": "frontend_dist_present",
+      "status": "PASS",
+      "detail": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/frontend/dist/index.html"
+    },
+    {
+      "name": "browser_e2e_three_specs_passed",
+      "status": "PASS",
+      "detail": {
+        "returncode": 0,
+        "tail": [
+          "  ✓  3 e2e/workbench.spec.ts:21:1 › P4-E2E-01 完整工作台流程：分析→审核→预览→固定确认→仅复制执行→哈希校验 (13.7s)",
+          "",
+          "  3 passed (45.2s)"
+        ],
+        "screenshots": 21
+      }
+    },
+    {
+      "name": "cli_serve_refuses_non_loopback_host",
+      "status": "PASS",
+      "detail": {
+        "returncode": 2,
+        "output": "refusing to bind non-loopback host; use 127.0.0.1, localhost or ::1"
+      }
+    },
+    {
+      "name": "cli_has_no_confirm_or_execute_shortcut",
+      "status": "PASS",
+      "detail": {
+        "subcommands_rejected": {
+          "confirm": 2,
+          "execute": 2,
+          "approve": 2,
+          "auto-approve": 2,
+          "organize": 2
+        },
+        "has_yes_flag": false
+      }
+    },
+    {
+      "name": "cli_serve_serves_spa_and_api_same_origin",
+      "status": "PASS",
+      "detail": {
+        "health": 200,
+        "index_status": 200,
+        "index_has_title": true,
+        "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri ",
+        "api_without_session": 403,
+        "session_without_origin": 403,
+        "session_with_origin": 200,
+        "meta_with_session": 200,
+        "provider_keys": [
+          "api_key_configured",
+          "base_url",
+          "model",
+          "provider"
+        ],
+        "api_cache_control": "no-store"
+      }
+    }
+  ],
+  "summary": {
+    "pytest_p4_api_flow_and_security": "PASS",
+    "pytest_full_suite": "PASS",
+    "frontend_typecheck_and_build": "PASS",
+    "frontend_dist_present": "PASS",
+    "browser_e2e_three_specs_passed": "PASS",
+    "cli_serve_refuses_non_loopback_host": "PASS",
+    "cli_has_no_confirm_or_execute_shortcut": "PASS",
+    "cli_serve_serves_spa_and_api_same_origin": "PASS"
+  },
+  "runs": {
+    "pytest_p4": {
+      "cmd": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/.venv/bin/python -m pytest tests/p4 -q",
+      "returncode": 0,
+      "duration_s": 22.63,
+      "stdout_tail": "............                                                             [100%]\n12 passed in 20.83s\n"
+    },
+    "pytest_all": {
+      "cmd": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/.venv/bin/python -m pytest -q",
+      "returncode": 0,
+      "duration_s": 64.44,
+      "stdout_tail": "........................................................................ [ 40%]\n........................................................................ [ 81%]\n................................                                         [100%]\n=============================== warnings summary ===============================\ntests/p0/test_p0_env.py::test_markitdown_extracts_chinese_text\ntests/p1/test_extractors.py::test_t03_office_and_text_pdf_extract_chinese\n  /Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/.venv/lib/python3.12/site-packages/markitdown/converters/_xlsx_converter.py:250: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.\n    sheets = pd.read_excel(file_stream, sheet_name=None, engine=\"xlrd\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n176 passed, 4 deselected, 2 warnings in 62.70s (0:01:02)\n"
+    },
+    "frontend_build": {
+      "cmd": "npm run build",
+      "returncode": 0,
+      "duration_s": 3.53,
+      "stdout_tail": "\n> smart-file-organizer-workbench@0.1.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.5 building client environment for production...\ntransforming...\n✓ 24 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.46 kB │ gzip:  0.32 kB\ndist/assets/index-B1tpA7od.css   12.43 kB │ gzip:  3.30 kB\ndist/assets/index-BpEqE9tE.js   282.92 kB │ gzip: 85.84 kB\n\n✓ built in 290ms\n"
+    },
+    "playwright_e2e": {
+      "cmd": "npx playwright test",
+      "returncode": 0,
+      "duration_s": 47.41,
+      "stdout_tail": "\nRunning 3 tests using 1 worker\n\n  ✓  1 e2e/plan-change.spec.ts:17:1 › P4-E2E-02 修改计划后旧确认失效，重新生成计划并重新确认才执行 (14.9s)\n  ✓  2 e2e/recovery.spec.ts:41:1 › P4-E2E-03 中断恢复不自动整理：对账→剩余计划→重新确认→补齐副本 (14.9s)\n  ✓  3 e2e/workbench.spec.ts:21:1 › P4-E2E-01 完整工作台流程：分析→审核→预览→固定确认→仅复制执行→哈希校验 (13.7s)\n\n  3 passed (45.2s)\n"
+    }
+  },
+  "screenshots_dir": "artifacts/acceptance/p4_20261222/screenshots",
+  "e2e_specs": [
+    "frontend/e2e/workbench.spec.ts (P4-E2E-01 全流程 + 确认前无写入 + SHA-256 校验)",
+    "frontend/e2e/plan-change.spec.ts (P4-E2E-02 修改计划后旧确认失效)",
+    "frontend/e2e/recovery.spec.ts (P4-E2E-03 中断恢复不自动整理 → 对账 → 剩余计划 → 重新确认)"
+  ]
+}
