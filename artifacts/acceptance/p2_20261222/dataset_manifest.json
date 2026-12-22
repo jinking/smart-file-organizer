@@ -1,0 +1,110 @@
+[
+  {
+    "relative_path": "Demo.app",
+    "truth_group": "package",
+    "origin": "synthetic_bundle",
+    "sha256": "7dc486d5ee2b280da3e1e8e7d1da360ffc4821046c4977021d2ff93e0979437a"
+  },
+  {
+    "relative_path": "会议纪要/周例会纪要.txt",
+    "truth_group": "meeting_minutes",
+    "origin": "synthetic_text",
+    "sha256": "51369c0e86ead42b69416786a7f62df975ecdc2e3fd1baf052b008d1e764137d"
+  },
+  {
+    "relative_path": "会议纪要/项目启动会纪要.txt",
+    "truth_group": "meeting_minutes",
+    "origin": "fixture:notes_zh.txt",
+    "sha256": "298542da14eedff554d0b2d5088a1b65b5ecb274e1086157b9589fedc7701f58"
+  },
+  {
+    "relative_path": "合同/维保服务合同.txt",
+    "truth_group": "contract",
+    "origin": "synthetic_text",
+    "sha256": "214b5b9454b051118c4c30054e889484683ab52445c50b93d39a9689f4f122f3"
+  },
+  {
+    "relative_path": "合同/设备采购合同.docx",
+    "truth_group": "contract",
+    "origin": "fixture:contract_zh.docx",
+    "sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf"
+  },
+  {
+    "relative_path": "合同/设备采购合同.pdf",
+    "truth_group": "contract",
+    "origin": "fixture:normal_zh.pdf",
+    "sha256": "3bb1cfa0c1b6fd421ca0f2f6ab9d10cc2e7a0f7eb0aedd68c47a72e507f759d1"
+  },
+  {
+    "relative_path": "坏件/broken.docx",
+    "truth_group": "broken",
+    "origin": "truncated_fixture",
+    "sha256": "4c8bd5060a0140198de99c53e61a1793170014562c1831224db1c32312f3ea5d"
+  },
+  {
+    "relative_path": "归档/资料.zip",
+    "truth_group": "other",
+    "origin": "fixture:archive.zip",
+    "sha256": "7f62859a9596b3d55f2915d2e0e6ceca881fc3ac2e2e6738892ff9e4f974f949"
+  },
+  {
+    "relative_path": "扫描件/扫描合同.pdf",
+    "truth_group": "contract",
+    "origin": "fixture:scanned_zh.pdf",
+    "sha256": "a69544b4e4f632ed403c72c9d4f5bacd7d94a539f02936d5c39aecb725d9d6e1"
+  },
+  {
+    "relative_path": "旧版/legacy_zh.doc",
+    "truth_group": "contract",
+    "origin": "fixture:legacy_zh.doc",
+    "sha256": "32347db50e63f751aa91819b157d94155aa67940bfc2236636c0884d4a8a6d5a"
+  },
+  {
+    "relative_path": "未知/blob.xyz",
+    "truth_group": "unknown",
+    "origin": "synthetic_binary",
+    "sha256": "62ac44a9cfbc44e290501ff080e062e761b4542be4e0dd14beaffd84c3d0d951"
+  },
+  {
+    "relative_path": "检测报告/监护仪检测报告.txt",
+    "truth_group": "test_report",
+    "origin": "synthetic_text",
+    "sha256": "83f19952a914cf4a94897ad677d47dfdfe2914dd59b58b7cced41085c3a398a8"
+  },
+  {
+    "relative_path": "检测报告/超声诊断仪检测报告.txt",
+    "truth_group": "test_report",
+    "origin": "synthetic_text",
+    "sha256": "980da8df5b2ecc6b7edb882af04ac39b7d891aeb7239feaa259674ffa2f42ffb"
+  },
+  {
+    "relative_path": "资质/医疗器械经营许可证.txt",
+    "truth_group": "qualification",
+    "origin": "synthetic_text",
+    "sha256": "af3b1ffa05f6a12e9bd9f4ed80a2716b263e64ccbe654a80c1f368905be4c0b3"
+  },
+  {
+    "relative_path": "资质/营业执照.txt",
+    "truth_group": "qualification",
+    "origin": "synthetic_text",
+    "sha256": "01a2381bbe3e686d5fad6fcc18c5f452fba66a24f8472fa285b4ce6b64450b60"
+  },
+  {
+    "relative_path": "采购/招标公告.txt",
+    "truth_group": "procurement",
+    "origin": "synthetic_text",
+    "sha256": "95e0274d1ce78652a9d68e5648ac9d80bb90a3761846cb8f0f7f4bde2b698af7"
+  },
+  {
+    "relative_path": "重复/设备采购合同副本.docx",
+    "truth_group": "contract",
+    "origin": "fixture:contract_zh.docx",
+    "sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf"
+  },
+  {
+    "relative_path": "链接.txt",
+    "truth_group": "symlink",
+    "origin": "symlink_to_contract",
+    "sha256": null
+  }
+]

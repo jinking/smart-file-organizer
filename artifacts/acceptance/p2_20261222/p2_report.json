@@ -1,0 +1,5566 @@
+{
+  "run_id": "p2_20261222",
+  "stage": "P2",
+  "model": "MiniMax-M3.1-Flash",
+  "base_url": "https://api.minimaxi.com/v1",
+  "config": {
+    "classification": {
+      "clustering_threshold": 0.62,
+      "max_clustering_items": 1500,
+      "max_taxonomy_depth": 3,
+      "max_taxonomy_categories": 40,
+      "max_candidates": 3,
+      "rule_min_score": 0.15,
+      "rule_margin": 0.12,
+      "max_payload_profiles": 40,
+      "summary_preview_chars": 180
+    },
+    "embedding": {
+      "enabled": false,
+      "provider": "openai_compatible",
+      "model": "",
+      "base_url": "",
+      "api_key_env": "EMBEDDING_API_KEY",
+      "timeout_s": 30.0,
+      "consent_scope": "remote_embedding",
+      "local_hash_dim": 256
+    },
+    "naming": {
+      "max_component_length": 120,
+      "max_path_length": 240
+    },
+    "llm_timeout_s": 240.0
+  },
+  "resumed_existing_analysis": true,
+  "git_commit": "99f05389e8acdc1c52234c14cda96c895f4be00b",
+  "dataset": {
+    "files": [
+      {
+        "relative_path": "Demo.app",
+        "truth_group": "package",
+        "origin": "synthetic_bundle",
+        "sha256": "7dc486d5ee2b280da3e1e8e7d1da360ffc4821046c4977021d2ff93e0979437a"
+      },
+      {
+        "relative_path": "会议纪要/周例会纪要.txt",
+        "truth_group": "meeting_minutes",
+        "origin": "synthetic_text",
+        "sha256": "51369c0e86ead42b69416786a7f62df975ecdc2e3fd1baf052b008d1e764137d"
+      },
+      {
+        "relative_path": "会议纪要/项目启动会纪要.txt",
+        "truth_group": "meeting_minutes",
+        "origin": "fixture:notes_zh.txt",
+        "sha256": "298542da14eedff554d0b2d5088a1b65b5ecb274e1086157b9589fedc7701f58"
+      },
+      {
+        "relative_path": "合同/维保服务合同.txt",
+        "truth_group": "contract",
+        "origin": "synthetic_text",
+        "sha256": "214b5b9454b051118c4c30054e889484683ab52445c50b93d39a9689f4f122f3"
+      },
+      {
+        "relative_path": "合同/设备采购合同.docx",
+        "truth_group": "contract",
+        "origin": "fixture:contract_zh.docx",
+        "sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf"
+      },
+      {
+        "relative_path": "合同/设备采购合同.pdf",
+        "truth_group": "contract",
+        "origin": "fixture:normal_zh.pdf",
+        "sha256": "3bb1cfa0c1b6fd421ca0f2f6ab9d10cc2e7a0f7eb0aedd68c47a72e507f759d1"
+      },
+      {
+        "relative_path": "坏件/broken.docx",
+        "truth_group": "broken",
+        "origin": "truncated_fixture",
+        "sha256": "4c8bd5060a0140198de99c53e61a1793170014562c1831224db1c32312f3ea5d"
+      },
+      {
+        "relative_path": "归档/资料.zip",
+        "truth_group": "other",
+        "origin": "fixture:archive.zip",
+        "sha256": "7f62859a9596b3d55f2915d2e0e6ceca881fc3ac2e2e6738892ff9e4f974f949"
+      },
+      {
+        "relative_path": "扫描件/扫描合同.pdf",
+        "truth_group": "contract",
+        "origin": "fixture:scanned_zh.pdf",
+        "sha256": "a69544b4e4f632ed403c72c9d4f5bacd7d94a539f02936d5c39aecb725d9d6e1"
+      },
+      {
+        "relative_path": "旧版/legacy_zh.doc",
+        "truth_group": "contract",
+        "origin": "fixture:legacy_zh.doc",
+        "sha256": "32347db50e63f751aa91819b157d94155aa67940bfc2236636c0884d4a8a6d5a"
+      },
+      {
+        "relative_path": "未知/blob.xyz",
+        "truth_group": "unknown",
+        "origin": "synthetic_binary",
+        "sha256": "62ac44a9cfbc44e290501ff080e062e761b4542be4e0dd14beaffd84c3d0d951"
+      },
+      {
+        "relative_path": "检测报告/监护仪检测报告.txt",
+        "truth_group": "test_report",
+        "origin": "synthetic_text",
+        "sha256": "83f19952a914cf4a94897ad677d47dfdfe2914dd59b58b7cced41085c3a398a8"
+      },
+      {
+        "relative_path": "检测报告/超声诊断仪检测报告.txt",
+        "truth_group": "test_report",
+        "origin": "synthetic_text",
+        "sha256": "980da8df5b2ecc6b7edb882af04ac39b7d891aeb7239feaa259674ffa2f42ffb"
+      },
+      {
+        "relative_path": "资质/医疗器械经营许可证.txt",
+        "truth_group": "qualification",
+        "origin": "synthetic_text",
+        "sha256": "af3b1ffa05f6a12e9bd9f4ed80a2716b263e64ccbe654a80c1f368905be4c0b3"
+      },
+      {
+        "relative_path": "资质/营业执照.txt",
+        "truth_group": "qualification",
+        "origin": "synthetic_text",
+        "sha256": "01a2381bbe3e686d5fad6fcc18c5f452fba66a24f8472fa285b4ce6b64450b60"
+      },
+      {
+        "relative_path": "采购/招标公告.txt",
+        "truth_group": "procurement",
+        "origin": "synthetic_text",
+        "sha256": "95e0274d1ce78652a9d68e5648ac9d80bb90a3761846cb8f0f7f4bde2b698af7"
+      },
+      {
+        "relative_path": "重复/设备采购合同副本.docx",
+        "truth_group": "contract",
+        "origin": "fixture:contract_zh.docx",
+        "sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf"
+      },
+      {
+        "relative_path": "链接.txt",
+        "truth_group": "symlink",
+        "origin": "symlink_to_contract",
+        "sha256": null
+      }
+    ],
+    "count": 18
+  },
+  "checks": {
+    "analysis_ready": {
+      "status": "PASS",
+      "state": "REVIEW_READY",
+      "by_status": {
+        "SKIPPED": 1,
+        "PROFILED": 15,
+        "ERROR": 1,
+        "EXCLUDED": 1
+      },
+      "counts": {
+        "files_total": 18,
+        "by_status": {
+          "SKIPPED": 1,
+          "PROFILED": 15,
+          "ERROR": 1,
+          "EXCLUDED": 1
+        },
+        "by_kind": {
+          "package_dir": 1,
+          "file": 16,
+          "symlink": 1
+        },
+        "by_extraction": {
+          "FAILED": 1,
+          "METADATA_ONLY": 2,
+          "SUCCESS": 12,
+          "UNKNOWN": 1
+        },
+        "profiles": 15,
+        "profiles_needs_review": 13,
+        "llm": {
+          "calls": 40,
+          "cached_calls": 0,
+          "failed_calls": 4,
+          "prompt_tokens": 78422,
+          "completion_tokens": 82576,
+          "total_tokens": 160998,
+          "latency_total_s": 845.808,
+          "repaired_calls": 2,
+          "real_calls": 40
+        }
+      }
+    },
+    "taxonomy_contract": {
+      "status": "PASS",
+      "version": 3,
+      "categories": 7,
+      "primary_dimension": "文档类型",
+      "schema_errors": [],
+      "business_errors": [],
+      "corrections": [],
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P02_taxonomy@85ed0b18c98d",
+      "phase": "REVIEW",
+      "unresolved_file_ids": [
+        "45f1d21e1a4340579670b1e2eed46785",
+        "6916c80424694a01b7eca58a450e12d6",
+        "0f151edacddd4be48d5d1772b8d5646e",
+        "9d4d0bcaea574f519527388baa815aa4",
+        "b105b19ea18544f8b5c55e0c2cb742de",
+        "acd305bcd45f4af7bda3350f5e07bacc",
+        "3a12b6cd48404aaea752b7493e8996e7",
+        "ae5bfb7ca94b4ea38216b32df1f856ed",
+        "e51094b23db64a8e83493c6cdd79b99a",
+        "85fb5a8eb6554a539a595252a348b233",
+        "0dc4ceec8b0b4199a6bb5f4564fd41e3"
+      ],
+      "validation_warnings": []
+    },
+    "taxonomy_confirm_idempotent": {
+      "status": "PASS",
+      "taxonomy_status": "CONFIRMED",
+      "revision_after_confirm": 33,
+      "already_confirmed_second": true
+    },
+    "labels_and_clusters_cover_all": {
+      "status": "PASS",
+      "clustering_method": "structured-cosine-average-v1",
+      "coverage": {
+        "total": 15,
+        "in_clusters": 10,
+        "isolated": 5,
+        "unclustered": 0
+      },
+      "cluster_count": 2,
+      "label_normalization_changes": 3,
+      "profiled_files": 15,
+      "unavailable_files": 3
+    },
+    "decision_contract_all_files": {
+      "status": "PASS",
+      "decisions": 18,
+      "scanned_files": 18,
+      "by_review_state": {
+        "PROPOSED": 10,
+        "SKIPPED": 2,
+        "NEEDS_REVIEW": 6
+      },
+      "by_source": {
+        "RULE": 12,
+        "SYSTEM": 3,
+        "MODEL": 3
+      },
+      "run": {
+        "rule": 12,
+        "model": 3,
+        "model_sent": 3,
+        "model_failed": 0,
+        "system": 3,
+        "kept_user": 0
+      }
+    },
+    "review_batch_and_exceptions": {
+      "status": "PASS",
+      "proposed_before": 10,
+      "batch_result": {
+        "task_id": "1c7e1d16b1d44d3b9a796d82f28c3bb2",
+        "confirmed": 10,
+        "noop_already_confirmed": 0,
+        "revision": 37
+      },
+      "exceptions_before": 6,
+      "content_exceptions_needing_explicit_choice": 2,
+      "explicit_set_category_used": true,
+      "resolution_log": [
+        {
+          "relative_path": "合同/设备采购合同.docx",
+          "resolution": "set_category",
+          "category_id": "doc.purchase_contract",
+          "previous_category_id": "doc.purchase_contract",
+          "review_reasons": [
+            "NAME_COLLISION"
+          ]
+        },
+        {
+          "relative_path": "坏件/broken.docx",
+          "resolution": "skip",
+          "basis": null,
+          "file_status": "ERROR",
+          "review_reasons": [
+            "PARSE_FAILED"
+          ]
+        },
+        {
+          "relative_path": "归档/资料.zip",
+          "resolution": "skip",
+          "basis": "METADATA",
+          "file_status": "PROFILED",
+          "review_reasons": [
+            "仅有压缩包名称、文件类型和概要，没有内部文件清单、标题或正文，无法核验分类条件。",
+            "候选规则命中内容为泛化词，不能证明检测报告、会议纪要或采购公告属性。",
+            "压缩包内容可能包含多个异质文档，当前无法确定整体主类别或主要文档类型。",
+            "METADATA_ONLY_INFERENCE",
+            "NO_RELIABLE_CATEGORY"
+          ]
+        },
+        {
+          "relative_path": "旧版/legacy_zh.doc",
+          "resolution": "skip",
+          "basis": "METADATA",
+          "file_status": "PROFILED",
+          "review_reasons": [
+            "缺少可读取的正文、页面预览或内容提取结果。",
+            "现有元数据及通用文件名无法识别文档具体业务属性。",
+            "候选匹配未提供各纳入规则所需的实质内容，现有证据不足以确认或排除相应类别。",
+            "METADATA_ONLY_INFERENCE",
+            "NO_RELIABLE_CATEGORY"
+          ]
+        },
+        {
+          "relative_path": "未知/blob.xyz",
+          "resolution": "skip",
+          "basis": "METADATA",
+          "file_status": "PROFILED",
+          "review_reasons": [
+            "文件类型检测结果为 unknown，且没有可分析正文。",
+            "原始标题“blob.xyz”不包含可识别的文档类型或业务语义。",
+            "候选评分依赖通用词，未提供满足任一类别纳入规则的具体证据。",
+            "METADATA_ONLY_INFERENCE",
+            "LOW_EVIDENCE",
+            "NO_RELIABLE_CATEGORY"
+          ]
+        },
+        {
+          "relative_path": "重复/设备采购合同副本.docx",
+          "resolution": "set_category",
+          "category_id": "doc.purchase_contract",
+          "previous_category_id": "doc.purchase_contract",
+          "review_reasons": [
+            "NAME_COLLISION"
+          ]
+        }
+      ],
+      "final_states": {
+        "SKIPPED": 6,
+        "USER_CONFIRMED": 12
+      },
+      "reviews_logged": 51,
+      "review_queue_before": {
+        "count": 6
+      }
+    },
+    "naming_and_plan_draft": {
+      "status": "PASS",
+      "plan_id": "af6879d7363149f987bd98a2dca37e54",
+      "digest": "e00db0109e98ca45e64f19ea6895378b3a65f7a98b1a7849033c9369bb6ced65",
+      "validation_status": "DRAFT",
+      "outcome": "PARTIAL",
+      "expected_outcome": "PARTIAL",
+      "files_total": 18,
+      "copy_count": 12,
+      "skip_count": 6,
+      "skip_by_reason": {
+        "PACKAGE_DIRECTORY": 1,
+        "USER_SKIPPED": 4,
+        "SYMLINK": 1
+      },
+      "bytes_to_copy": 111290,
+      "pending_review": 0,
+      "name_conflicts": 0,
+      "schema_errors": [],
+      "naming_issues": [],
+      "naming_version": 1,
+      "stale": false
+    },
+    "preview_read_only_no_side_effects": {
+      "status": "PASS",
+      "source_unchanged": true,
+      "siblings_unchanged": true,
+      "target_root": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p2_20261222/tmp/dataset_organized",
+      "target_exists": false,
+      "cli_plan_show_rc": 0,
+      "cli_digest_match": true
+    },
+    "embedding_gate_default_disabled": {
+      "status": "PASS",
+      "enabled": false,
+      "remote_status": {
+        "status": "NOT_RUN",
+        "reason": "EMBEDDING_DISABLED"
+      },
+      "decision": {
+        "embedding_enabled_default": false,
+        "remote_reason": "EMBEDDING_DISABLED",
+        "structured_pairwise_f1": 0.5854,
+        "local_hash_pairwise_f1": 0.5854,
+        "structured_purity_classified": 0.7,
+        "local_hash_purity_classified": 0.7,
+        "decision": "KEEP_EMBEDDING_DISABLED"
+      }
+    }
+  },
+  "taxonomy_generation_attempts": 1,
+  "labels": {
+    "会议纪要/周例会纪要.txt": {
+      "document_type": "会议纪要",
+      "domain": "医疗设备采购",
+      "topics": [
+        "医疗设备采购项目周例会",
+        "到货计划",
+        "安装排期"
+      ],
+      "keywords": [
+        "医疗设备采购",
+        "周例会",
+        "到货计划",
+        "安装排期"
+      ],
+      "organizations": [
+        "北京星河科技有限公司",
+        "上海明远医疗设备有限公司"
+      ],
+      "products": [],
+      "models": [],
+      "purposes": [
+        "记录医疗设备采购项目周例会对到货计划与安装排期的确认情况"
+      ],
+      "aliases": {
+        "会议纪要": "会议纪要",
+        "医疗设备采购": "医疗设备采购",
+        "医疗设备采购项目周例会": "医疗设备采购项目周例会",
+        "到货计划": "到货计划",
+        "安装排期": "安装排期",
+        "周例会": "周例会",
+        "记录医疗设备采购项目周例会对到货计划与安装排期的确认情况。": "记录医疗设备采购项目周例会对到货计划与安装排期的确认情况",
+        "北京星河科技有限公司": "北京星河科技有限公司",
+        "上海明远医疗设备有限公司": "上海明远医疗设备有限公司"
+      }
+    },
+    "会议纪要/项目启动会纪要.txt": {
+      "document_type": "会议纪要",
+      "domain": "医疗设备采购",
+      "topics": [
+        "医疗设备采购",
+        "项目启动会",
+        "会议纪要"
+      ],
+      "keywords": [
+        "医疗设备采购项目",
+        "项目启动会",
+        "参会单位"
+      ],
+      "organizations": [
+        "北京星河科技有限公司",
+        "上海明远医疗设备有限公司"
+      ],
+      "products": [],
+      "models": [],
+      "purposes": [
+        "记录医疗设备采购项目启动会的时间、主题及参会单位"
+      ],
+      "aliases": {
+        "会议纪要": "会议纪要",
+        "医疗设备采购": "医疗设备采购",
+        "项目启动会": "项目启动会",
+        "医疗设备采购项目": "医疗设备采购项目",
+        "参会单位": "参会单位",
+        "记录医疗设备采购项目启动会的时间、主题及参会单位。": "记录医疗设备采购项目启动会的时间、主题及参会单位",
+        "北京星河科技有限公司": "北京星河科技有限公司",
+        "上海明远医疗设备有限公司": "上海明远医疗设备有限公司"
+      }
+    },
+    "合同/维保服务合同.txt": {
+      "document_type": "维保服务合同",
+      "domain": "医疗设备维护保养",
+      "topics": [
+        "医疗设备维保",
+        "彩色多普勒超声诊断仪",
+        "年度维护保养",
+        "服务期限",
+        "合同金额"
+      ],
+      "keywords": [
+        "维保服务合同",
+        "医疗设备维护保养",
+        "彩色多普勒超声诊断仪",
+        "年度维护保养",
+        "服务期限",
+        "合同金额",
+        "人民币80,000元"
+      ],
+      "organizations": [
+        "北京星河科技有限公司",
+        "上海明远医疗设备有限公司"
+      ],
+      "products": [
+        "彩色多普勒超声诊断仪"
+      ],
+      "models": [],
+      "purposes": [
+        "明确北京星河科技有限公司与上海明远医疗设备有限公司之间彩色多普勒超声诊断仪年度维护保养服务的服务期限及合同金额"
+      ],
+      "aliases": {
+        "维保服务合同": "维保服务合同",
+        "医疗设备维护保养": "医疗设备维护保养",
+        "医疗设备维保": "医疗设备维保",
+        "彩色多普勒超声诊断仪": "彩色多普勒超声诊断仪",
+        "年度维护保养": "年度维护保养",
+        "服务期限": "服务期限",
+        "合同金额": "合同金额",
+        "人民币80,000元": "人民币80,000元",
+        "明确北京星河科技有限公司与上海明远医疗设备有限公司之间彩色多普勒超声诊断仪年度维护保养服务的服务期限及合同金额。": "明确北京星河科技有限公司与上海明远医疗设备有限公司之间彩色多普勒超声诊断仪年度维护保养服务的服务期限及合同金额",
+        "北京星河科技有限公司": "北京星河科技有限公司",
+        "上海明远医疗设备有限公司": "上海明远医疗设备有限公司"
+      }
+    },
+    "合同/设备采购合同.docx": {
+      "document_type": "采购合同",
+      "domain": "医疗设备采购",
+      "topics": [
+        "医疗设备采购",
+        "彩色多普勒超声诊断仪",
+        "采购数量与型号",
+        "合同金额"
+      ],
+      "keywords": [
+        "医疗设备",
+        "采购合同",
+        "彩色多普勒超声诊断仪",
+        "xh-9000",
+        "ht-2026-001"
+      ],
+      "organizations": [
+        "北京星河科技有限公司",
+        "上海明远医疗设备有限公司"
+      ],
+      "products": [
+        "彩色多普勒超声诊断仪"
+      ],
+      "models": [
+        "xh-9000"
+      ],
+      "purposes": [
+        "用于约定医疗设备采购事项,明确采购设备、数量、型号及合同金额"
+      ],
+      "aliases": {
+        "采购合同": "采购合同",
+        "医疗设备采购": "医疗设备采购",
+        "彩色多普勒超声诊断仪": "彩色多普勒超声诊断仪",
+        "采购数量与型号": "采购数量与型号",
+        "合同金额": "合同金额",
+        "医疗设备": "医疗设备",
+        "XH-9000": "xh-9000",
+        "HT-2026-001": "ht-2026-001",
+        "用于约定医疗设备采购事项，明确采购设备、数量、型号及合同金额。": "用于约定医疗设备采购事项,明确采购设备、数量、型号及合同金额",
+        "北京星河科技有限公司": "北京星河科技有限公司",
+        "上海明远医疗设备有限公司": "上海明远医疗设备有限公司"
+      }
+    },
+    "合同/设备采购合同.pdf": {
+      "document_type": "设备采购合同",
+      "domain": "医疗设备采购",
+      "topics": [
+        "采购",
+        "彩色多普勒超声诊断仪",
+        "采购数量",
+        "合同金额"
+      ],
+      "keywords": [
+        "设备采购合同",
+        "ht-2026-001",
+        "彩色多普勒超声诊断仪",
+        "xh-9000",
+        "人民币1,280,000元"
+      ],
+      "organizations": [
+        "北京星河科技有限公司",
+        "上海明远医疗设备有限公司"
+      ],
+      "products": [
+        "彩色多普勒超声诊断仪"
+      ],
+      "models": [
+        "xh-9000"
+      ],
+      "purposes": [
+        "约定甲方采购乙方彩色多普勒超声诊断仪的数量、型号及合同总金额"
+      ],
+      "aliases": {
+        "设备采购合同": "设备采购合同",
+        "医疗设备采购": "医疗设备采购",
+        "设备采购": "采购",
+        "彩色多普勒超声诊断仪": "彩色多普勒超声诊断仪",
+        "采购数量": "采购数量",
+        "合同金额": "合同金额",
+        "HT-2026-001": "ht-2026-001",
+        "XH-9000": "xh-9000",
+        "人民币1,280,000元": "人民币1,280,000元",
+        "约定甲方采购乙方彩色多普勒超声诊断仪的数量、型号及合同总金额。": "约定甲方采购乙方彩色多普勒超声诊断仪的数量、型号及合同总金额",
+        "北京星河科技有限公司": "北京星河科技有限公司",
+        "上海明远医疗设备有限公司": "上海明远医疗设备有限公司"
+      }
+    },
+    "归档/资料.zip": {
+      "document_type": "zip压缩包",
+      "domain": null,
+      "topics": [],
+      "keywords": [],
+      "organizations": [],
+      "products": [],
+      "models": [],
+      "purposes": [],
+      "aliases": {
+        "ZIP压缩包": "zip压缩包"
+      }
+    },
+    "扫描件/扫描合同.pdf": {
+      "document_type": "采购合同",
+      "domain": "医疗设备采购",
+      "topics": [
+        "医疗设备采购",
+        "采购合同",
+        "彩色多普勒超声诊断仪"
+      ],
+      "keywords": [
+        "采购合同",
+        "医疗设备采购",
+        "彩色多普勒超声诊断仪",
+        "xh-9000",
+        "ht-2026-001"
+      ],
+      "organizations": [],
+      "products": [
+        "彩色多普勒超声诊断仪"
+      ],
+      "models": [
+        "xh-9000"
+      ],
+      "purposes": [
+        "约定彩色多普勒超声诊断仪采购事项"
+      ],
+      "aliases": {
+        "采购合同": "采购合同",
+        "医疗设备采购": "医疗设备采购",
+        "彩色多普勒超声诊断仪": "彩色多普勒超声诊断仪",
+        "XH-9000": "xh-9000",
+        "HT-2026-001": "ht-2026-001",
+        "约定彩色多普勒超声诊断仪采购事项": "约定彩色多普勒超声诊断仪采购事项"
+      }
+    },
+    "旧版/legacy_zh.doc": {
+      "document_type": "旧版 word .doc 文档",
+      "domain": null,
+      "topics": [],
+      "keywords": [],
+      "organizations": [],
+      "products": [],
+      "models": [],
+      "purposes": [],
+      "aliases": {
+        "旧版 Word .doc 文档": "旧版 word .doc 文档"
+      }
+    },
+    "未知/blob.xyz": {
+      "document_type": null,
+      "domain": null,
+      "topics": [],
+      "keywords": [],
+      "organizations": [],
+      "products": [],
+      "models": [],
+      "purposes": [],
+      "aliases": {}
+    },
+    "检测报告/监护仪检测报告.txt": {
+      "document_type": "产品检测报告",
+      "domain": "医疗器械检测",
+      "topics": [
+        "产品检测报告",
+        "医疗设备检测",
+        "便携式监护仪",
+        "检测结论"
+      ],
+      "keywords": [
+        "监护仪",
+        "pm-200",
+        "jc-2026-101",
+        "检测编号",
+        "检测日期",
+        "合格"
+      ],
+      "organizations": [
+        "上海明远医疗设备有限公司"
+      ],
+      "products": [
+        "便携式监护仪"
+      ],
+      "models": [
+        "pm-200"
+      ],
+      "purposes": [
+        "记录便携式监护仪pm-200的检测信息及合格结论,可用于医疗设备采购项目资料中的检测报告分类归档和审查参考"
+      ],
+      "aliases": {
+        "产品检测报告": "产品检测报告",
+        "医疗器械检测": "医疗器械检测",
+        "医疗设备检测": "医疗设备检测",
+        "便携式监护仪": "便携式监护仪",
+        "检测结论": "检测结论",
+        "监护仪": "监护仪",
+        "PM-200": "pm-200",
+        "JC-2026-101": "jc-2026-101",
+        "检测编号": "检测编号",
+        "检测日期": "检测日期",
+        "合格": "合格",
+        "记录便携式监护仪PM-200的检测信息及合格结论，可用于医疗设备采购项目资料中的检测报告分类归档和审查参考。": "记录便携式监护仪pm-200的检测信息及合格结论,可用于医疗设备采购项目资料中的检测报告分类归档和审查参考",
+        "上海明远医疗设备有限公司": "上海明远医疗设备有限公司"
+      }
+    },
+    "检测报告/超声诊断仪检测报告.txt": {
+      "document_type": "产品检测报告",
+      "domain": "医疗器械检测",
+      "topics": [
+        "产品检测报告",
+        "彩色多普勒超声诊断仪",
+        "产品型号",
+        "检测编号",
+        "检测结论"
+      ],
+      "keywords": [
+        "超声诊断仪",
+        "xh-9000",
+        "jc-2026-088",
+        "合格"
+      ],
+      "organizations": [
+        "上海明远医疗设备有限公司"
+      ],
+      "products": [
+        "彩色多普勒超声诊断仪"
+      ],
+      "models": [
+        "xh-9000"
+      ],
+      "purposes": [
+        "提供彩色多普勒超声诊断仪的检测结果与合格结论,供医疗设备采购资料审核参考"
+      ],
+      "aliases": {
+        "产品检测报告": "产品检测报告",
+        "医疗器械检测": "医疗器械检测",
+        "彩色多普勒超声诊断仪": "彩色多普勒超声诊断仪",
+        "产品型号": "产品型号",
+        "检测编号": "检测编号",
+        "检测结论": "检测结论",
+        "超声诊断仪": "超声诊断仪",
+        "XH-9000": "xh-9000",
+        "JC-2026-088": "jc-2026-088",
+        "合格": "合格",
+        "提供彩色多普勒超声诊断仪的检测结果与合格结论，供医疗设备采购资料审核参考。": "提供彩色多普勒超声诊断仪的检测结果与合格结论,供医疗设备采购资料审核参考",
+        "上海明远医疗设备有限公司": "上海明远医疗设备有限公司"
+      }
+    },
+    "资质/医疗器械经营许可证.txt": {
+      "document_type": "医疗器械经营许可证",
+      "domain": "医疗器械经营管理及资质监管",
+      "topics": [
+        "医疗器械经营许可",
+        "第二类医疗器械",
+        "第三类医疗器械",
+        "企业资质"
+      ],
+      "keywords": [
+        "医疗器械经营许可证",
+        "京朝药监械经营许20260001号",
+        "第二类医疗器械",
+        "第三类医疗器械"
+      ],
+      "organizations": [
+        "上海明远医疗设备有限公司"
+      ],
+      "products": [],
+      "models": [],
+      "purposes": [
+        "证明企业经营范围涵盖第二类、第三类医疗器械,作为医疗器械采购项目资料中的资质证明"
+      ],
+      "aliases": {
+        "医疗器械经营许可证": "医疗器械经营许可证",
+        "医疗器械经营管理及资质监管": "医疗器械经营管理及资质监管",
+        "医疗器械经营许可": "医疗器械经营许可",
+        "第二类医疗器械": "第二类医疗器械",
+        "第三类医疗器械": "第三类医疗器械",
+        "企业资质": "企业资质",
+        "京朝药监械经营许20260001号": "京朝药监械经营许20260001号",
+        "证明企业经营范围涵盖第二类、第三类医疗器械，作为医疗器械采购项目资料中的资质证明。": "证明企业经营范围涵盖第二类、第三类医疗器械,作为医疗器械采购项目资料中的资质证明",
+        "上海明远医疗设备有限公司": "上海明远医疗设备有限公司"
+      }
+    },
+    "资质/营业执照.txt": {
+      "document_type": "营业执照",
+      "domain": "企业登记与资质证照",
+      "topics": [
+        "营业执照",
+        "企业主体登记",
+        "统一社会信用代码",
+        "有限责任公司",
+        "注册资本",
+        "成立日期"
+      ],
+      "keywords": [
+        "北京星河科技有限公司",
+        "91110108ma01abcd2x",
+        "王星河",
+        "人民币1000万元",
+        "2018-06-20",
+        "北京市海淀区中关村大街1号"
+      ],
+      "organizations": [
+        "北京星河科技有限公司"
+      ],
+      "products": [],
+      "models": [],
+      "purposes": [
+        "用于证明北京星河科技有限公司的企业主体身份及登记信息,供资质审查使用"
+      ],
+      "aliases": {
+        "营业执照": "营业执照",
+        "企业登记与资质证照": "企业登记与资质证照",
+        "企业主体登记": "企业主体登记",
+        "统一社会信用代码": "统一社会信用代码",
+        "有限责任公司": "有限责任公司",
+        "注册资本": "注册资本",
+        "成立日期": "成立日期",
+        "北京星河科技有限公司": "北京星河科技有限公司",
+        "91110108MA01ABCD2X": "91110108ma01abcd2x",
+        "王星河": "王星河",
+        "人民币1000万元": "人民币1000万元",
+        "2018-06-20": "2018-06-20",
+        "北京市海淀区中关村大街1号": "北京市海淀区中关村大街1号",
+        "用于证明北京星河科技有限公司的企业主体身份及登记信息，供资质审查使用。": "用于证明北京星河科技有限公司的企业主体身份及登记信息,供资质审查使用"
+      }
+    },
+    "采购/招标公告.txt": {
+      "document_type": "公开招标公告",
+      "domain": "医疗设备采购",
+      "topics": [
+        "公开招标",
+        "医疗设备采购",
+        "彩色多普勒超声诊断仪",
+        "便携式监护仪",
+        "采购预算"
+      ],
+      "keywords": [
+        "公开招标公告",
+        "医疗设备采购项目",
+        "彩色多普勒超声诊断仪",
+        "便携式监护仪",
+        "预算金额"
+      ],
+      "organizations": [
+        "北京星河科技有限公司"
+      ],
+      "products": [
+        "彩色多普勒超声诊断仪",
+        "便携式监护仪"
+      ],
+      "models": [],
+      "purposes": [
+        "通过公开招标方式采购彩色多普勒超声诊断仪和便携式监护仪"
+      ],
+      "aliases": {
+        "公开招标公告": "公开招标公告",
+        "医疗设备采购": "医疗设备采购",
+        "公开招标": "公开招标",
+        "彩色多普勒超声诊断仪": "彩色多普勒超声诊断仪",
+        "便携式监护仪": "便携式监护仪",
+        "采购预算": "采购预算",
+        "医疗设备采购项目": "医疗设备采购项目",
+        "预算金额": "预算金额",
+        "通过公开招标方式采购彩色多普勒超声诊断仪和便携式监护仪。": "通过公开招标方式采购彩色多普勒超声诊断仪和便携式监护仪",
+        "北京星河科技有限公司": "北京星河科技有限公司"
+      }
+    },
+    "重复/设备采购合同副本.docx": {
+      "document_type": "采购合同",
+      "domain": "医疗设备采购",
+      "topics": [
+        "医疗设备采购",
+        "彩色多普勒超声诊断仪",
+        "设备型号",
+        "合同金额"
+      ],
+      "keywords": [
+        "医疗设备",
+        "彩色多普勒超声诊断仪",
+        "xh-9000",
+        "采购合同",
+        "合同金额"
+      ],
+      "organizations": [
+        "北京星河科技有限公司",
+        "上海明远医疗设备有限公司"
+      ],
+      "products": [
+        "彩色多普勒超声诊断仪"
+      ],
+      "models": [
+        "xh-9000"
+      ],
+      "purposes": [
+        "采购彩色多普勒超声诊断仪"
+      ],
+      "aliases": {
+        "采购合同": "采购合同",
+        "医疗设备采购": "医疗设备采购",
+        "彩色多普勒超声诊断仪": "彩色多普勒超声诊断仪",
+        "设备型号": "设备型号",
+        "合同金额": "合同金额",
+        "医疗设备": "医疗设备",
+        "XH-9000": "xh-9000",
+        "采购彩色多普勒超声诊断仪": "采购彩色多普勒超声诊断仪",
+        "北京星河科技有限公司": "北京星河科技有限公司",
+        "上海明远医疗设备有限公司": "上海明远医疗设备有限公司"
+      }
+    }
+  },
+  "clusters": {
+    "method": "structured-cosine-average-v1",
+    "params": {
+      "threshold": 0.62,
+      "distance": "cosine",
+      "linkage": "average",
+      "max_items": 1500
+    },
+    "coverage": {
+      "total": 15,
+      "in_clusters": 10,
+      "isolated": 5,
+      "unclustered": 0
+    },
+    "clusters": [
+      {
+        "cluster_id": "c01",
+        "size": 8,
+        "members": [
+          "会议纪要/周例会纪要.txt",
+          "会议纪要/项目启动会纪要.txt",
+          "合同/维保服务合同.txt",
+          "合同/设备采购合同.docx",
+          "合同/设备采购合同.pdf",
+          "扫描件/扫描合同.pdf",
+          "采购/招标公告.txt",
+          "重复/设备采购合同副本.docx"
+        ],
+        "label_hints": {
+          "采购合同": 3,
+          "会议纪要": 2,
+          "公开招标公告": 1,
+          "维保服务合同": 1,
+          "设备采购合同": 1
+        }
+      },
+      {
+        "cluster_id": "c02",
+        "size": 2,
+        "members": [
+          "检测报告/监护仪检测报告.txt",
+          "检测报告/超声诊断仪检测报告.txt"
+        ],
+        "label_hints": {
+          "产品检测报告": 2
+        }
+      }
+    ],
+    "isolated": [
+      "归档/资料.zip",
+      "旧版/legacy_zh.doc",
+      "未知/blob.xyz",
+      "资质/医疗器械经营许可证.txt",
+      "资质/营业执照.txt"
+    ],
+    "unclustered": []
+  },
+  "classification_ablation": {
+    "denominator_note": "content-parseable files only (status PROFILED and profile basis != METADATA) whose truth group is one of the five main groups",
+    "denominator": [
+      "会议纪要/周例会纪要.txt",
+      "会议纪要/项目启动会纪要.txt",
+      "合同/维保服务合同.txt",
+      "合同/设备采购合同.docx",
+      "合同/设备采购合同.pdf",
+      "扫描件/扫描合同.pdf",
+      "检测报告/监护仪检测报告.txt",
+      "检测报告/超声诊断仪检测报告.txt",
+      "资质/医疗器械经营许可证.txt",
+      "资质/营业执照.txt",
+      "采购/招标公告.txt",
+      "重复/设备采购合同副本.docx"
+    ],
+    "metadata_only_main_group_files_reported_separately": [
+      "旧版/legacy_zh.doc"
+    ],
+    "rule_only": {
+      "denominator": 12,
+      "suggested_coverage": 1.0,
+      "proposed_count": 10,
+      "proposed_correct": 10,
+      "auto_accuracy_before_review": 0.8333,
+      "needs_review_count": 2,
+      "skipped_count": 0,
+      "confirmed_correct_after_review": 0,
+      "accuracy_after_review_all_denominator": 0.0,
+      "per_file": [
+        {
+          "relative_path": "会议纪要/周例会纪要.txt",
+          "truth": "meeting_minutes",
+          "category_id": "doc.meeting_minutes",
+          "category_name": "会议纪要",
+          "mapped_group": "meeting_minutes",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "original_name",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "topics",
+            "entities.organizations"
+          ]
+        },
+        {
+          "relative_path": "会议纪要/项目启动会纪要.txt",
+          "truth": "meeting_minutes",
+          "category_id": "doc.meeting_minutes",
+          "category_name": "会议纪要",
+          "mapped_group": "meeting_minutes",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "original_name",
+            "document_type",
+            "s1",
+            "summary",
+            "domain",
+            "business_purpose",
+            "topics"
+          ]
+        },
+        {
+          "relative_path": "合同/维保服务合同.txt",
+          "truth": "contract",
+          "category_id": "doc.maintenance_contract",
+          "category_name": "维保服务合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "entities.organizations",
+            "entities.products",
+            "dates.expiry_date"
+          ]
+        },
+        {
+          "relative_path": "合同/设备采购合同.docx",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "NEEDS_REVIEW",
+          "source": "RULE",
+          "review_reasons": [
+            "NAME_COLLISION"
+          ],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "s4",
+            "summary",
+            "s3"
+          ]
+        },
+        {
+          "relative_path": "合同/设备采购合同.pdf",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "identifiers.contract_number",
+            "s2",
+            "entities.organizations",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "relative_path": "扫描件/扫描合同.pdf",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "entities.projects",
+            "entities.products",
+            "entities.models"
+          ]
+        },
+        {
+          "relative_path": "检测报告/监护仪检测报告.txt",
+          "truth": "test_report",
+          "category_id": "doc.product_test_report",
+          "category_name": "产品检测报告",
+          "mapped_group": "test_report",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "document_type",
+            "original_name",
+            "business_purpose",
+            "s1",
+            "relative_path",
+            "entities.organizations",
+            "entities.products",
+            "entities.models"
+          ]
+        },
+        {
+          "relative_path": "检测报告/超声诊断仪检测报告.txt",
+          "truth": "test_report",
+          "category_id": "doc.product_test_report",
+          "category_name": "产品检测报告",
+          "mapped_group": "test_report",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "summary",
+            "document_type",
+            "domain",
+            "entities.organizations",
+            "entities.products",
+            "entities.models"
+          ]
+        },
+        {
+          "relative_path": "资质/医疗器械经营许可证.txt",
+          "truth": "qualification",
+          "category_id": "doc.medical_device_operating_license",
+          "category_name": "医疗器械经营许可证",
+          "mapped_group": "qualification",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "original_name",
+            "entities.organizations",
+            "entities.persons",
+            "business_purpose",
+            "dates.issue_date"
+          ]
+        },
+        {
+          "relative_path": "资质/营业执照.txt",
+          "truth": "qualification",
+          "category_id": "doc.business_license",
+          "category_name": "营业执照",
+          "mapped_group": "qualification",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "original_name",
+            "document_type",
+            "domain",
+            "relative_path",
+            "summary",
+            "business_purpose"
+          ]
+        },
+        {
+          "relative_path": "采购/招标公告.txt",
+          "truth": "procurement",
+          "category_id": "doc.procurement_announcement",
+          "category_name": "采购公告",
+          "mapped_group": "procurement",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "original_name",
+            "domain",
+            "relative_path",
+            "business_purpose",
+            "entities.organizations"
+          ]
+        },
+        {
+          "relative_path": "重复/设备采购合同副本.docx",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "NEEDS_REVIEW",
+          "source": "RULE",
+          "review_reasons": [
+            "NAME_COLLISION"
+          ],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "identifiers.contract_number",
+            "s2",
+            "entities.organizations",
+            "s3"
+          ]
+        }
+      ],
+      "run": {
+        "decisions": 18,
+        "by_review_state": {
+          "PROPOSED": 10,
+          "SKIPPED": 2,
+          "NEEDS_REVIEW": 6
+        },
+        "by_category": {
+          "doc.business_license": 1,
+          "_unassigned": 3,
+          "doc.purchase_contract": 4,
+          "doc.product_test_report": 5,
+          "doc.meeting_minutes": 2,
+          "doc.maintenance_contract": 1,
+          "doc.medical_device_operating_license": 1,
+          "doc.procurement_announcement": 1
+        },
+        "by_source": {
+          "RULE": 15,
+          "SYSTEM": 3
+        },
+        "needs_review": 6,
+        "proposed": 10,
+        "user_confirmed": 0,
+        "skipped": 2
+      },
+      "run_stats": {
+        "rule": 15,
+        "model": 0,
+        "model_sent": 0,
+        "model_failed": 0,
+        "system": 3,
+        "kept_user": 0
+      },
+      "llm": {
+        "calls": 41,
+        "cached_calls": 0,
+        "failed_calls": 4,
+        "prompt_tokens": 82882,
+        "completion_tokens": 87422,
+        "total_tokens": 170304,
+        "latency_total_s": 1040.088,
+        "repaired_calls": 3,
+        "real_calls": 41
+      }
+    },
+    "model_assisted": {
+      "denominator": 12,
+      "suggested_coverage": 1.0,
+      "proposed_count": 10,
+      "proposed_correct": 10,
+      "auto_accuracy_before_review": 0.8333,
+      "needs_review_count": 2,
+      "skipped_count": 0,
+      "confirmed_correct_after_review": 0,
+      "accuracy_after_review_all_denominator": 0.0,
+      "per_file": [
+        {
+          "relative_path": "会议纪要/周例会纪要.txt",
+          "truth": "meeting_minutes",
+          "category_id": "doc.meeting_minutes",
+          "category_name": "会议纪要",
+          "mapped_group": "meeting_minutes",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "original_name",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "topics",
+            "entities.organizations"
+          ]
+        },
+        {
+          "relative_path": "会议纪要/项目启动会纪要.txt",
+          "truth": "meeting_minutes",
+          "category_id": "doc.meeting_minutes",
+          "category_name": "会议纪要",
+          "mapped_group": "meeting_minutes",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "original_name",
+            "document_type",
+            "s1",
+            "summary",
+            "domain",
+            "business_purpose",
+            "topics"
+          ]
+        },
+        {
+          "relative_path": "合同/维保服务合同.txt",
+          "truth": "contract",
+          "category_id": "doc.maintenance_contract",
+          "category_name": "维保服务合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "entities.organizations",
+            "entities.products",
+            "dates.expiry_date"
+          ]
+        },
+        {
+          "relative_path": "合同/设备采购合同.docx",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "NEEDS_REVIEW",
+          "source": "RULE",
+          "review_reasons": [
+            "NAME_COLLISION"
+          ],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "s4",
+            "summary",
+            "s3"
+          ]
+        },
+        {
+          "relative_path": "合同/设备采购合同.pdf",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "identifiers.contract_number",
+            "s2",
+            "entities.organizations",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "relative_path": "扫描件/扫描合同.pdf",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "entities.projects",
+            "entities.products",
+            "entities.models"
+          ]
+        },
+        {
+          "relative_path": "检测报告/监护仪检测报告.txt",
+          "truth": "test_report",
+          "category_id": "doc.product_test_report",
+          "category_name": "产品检测报告",
+          "mapped_group": "test_report",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "document_type",
+            "original_name",
+            "business_purpose",
+            "s1",
+            "relative_path",
+            "entities.organizations",
+            "entities.products",
+            "entities.models"
+          ]
+        },
+        {
+          "relative_path": "检测报告/超声诊断仪检测报告.txt",
+          "truth": "test_report",
+          "category_id": "doc.product_test_report",
+          "category_name": "产品检测报告",
+          "mapped_group": "test_report",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "summary",
+            "document_type",
+            "domain",
+            "entities.organizations",
+            "entities.products",
+            "entities.models"
+          ]
+        },
+        {
+          "relative_path": "资质/医疗器械经营许可证.txt",
+          "truth": "qualification",
+          "category_id": "doc.medical_device_operating_license",
+          "category_name": "医疗器械经营许可证",
+          "mapped_group": "qualification",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "original_name",
+            "entities.organizations",
+            "entities.persons",
+            "business_purpose",
+            "dates.issue_date"
+          ]
+        },
+        {
+          "relative_path": "资质/营业执照.txt",
+          "truth": "qualification",
+          "category_id": "doc.business_license",
+          "category_name": "营业执照",
+          "mapped_group": "qualification",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "original_name",
+            "document_type",
+            "domain",
+            "relative_path",
+            "summary",
+            "business_purpose"
+          ]
+        },
+        {
+          "relative_path": "采购/招标公告.txt",
+          "truth": "procurement",
+          "category_id": "doc.procurement_announcement",
+          "category_name": "采购公告",
+          "mapped_group": "procurement",
+          "correct": true,
+          "review_state": "PROPOSED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "original_name",
+            "domain",
+            "relative_path",
+            "business_purpose",
+            "entities.organizations"
+          ]
+        },
+        {
+          "relative_path": "重复/设备采购合同副本.docx",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "NEEDS_REVIEW",
+          "source": "RULE",
+          "review_reasons": [
+            "NAME_COLLISION"
+          ],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "identifiers.contract_number",
+            "s2",
+            "entities.organizations",
+            "s3"
+          ]
+        }
+      ],
+      "run": {
+        "decisions": 18,
+        "by_review_state": {
+          "PROPOSED": 10,
+          "SKIPPED": 2,
+          "NEEDS_REVIEW": 6
+        },
+        "by_category": {
+          "doc.business_license": 1,
+          "_unassigned": 6,
+          "doc.purchase_contract": 4,
+          "doc.product_test_report": 2,
+          "doc.meeting_minutes": 2,
+          "doc.maintenance_contract": 1,
+          "doc.medical_device_operating_license": 1,
+          "doc.procurement_announcement": 1
+        },
+        "by_source": {
+          "RULE": 12,
+          "SYSTEM": 3,
+          "MODEL": 3
+        },
+        "needs_review": 6,
+        "proposed": 10,
+        "user_confirmed": 0,
+        "skipped": 2
+      },
+      "run_stats": {
+        "rule": 12,
+        "model": 3,
+        "model_sent": 3,
+        "model_failed": 0,
+        "system": 3,
+        "kept_user": 0
+      },
+      "llm": {
+        "calls": 44,
+        "cached_calls": 0,
+        "failed_calls": 4,
+        "prompt_tokens": 88858,
+        "completion_tokens": 91986,
+        "total_tokens": 180844,
+        "latency_total_s": 1086.754,
+        "repaired_calls": 3,
+        "real_calls": 44
+      }
+    },
+    "model_assisted_after_review": {
+      "denominator": 12,
+      "suggested_coverage": 1.0,
+      "proposed_count": 0,
+      "proposed_correct": 0,
+      "auto_accuracy_before_review": 0.0,
+      "needs_review_count": 0,
+      "skipped_count": 0,
+      "confirmed_correct_after_review": 12,
+      "accuracy_after_review_all_denominator": 1.0,
+      "per_file": [
+        {
+          "relative_path": "会议纪要/周例会纪要.txt",
+          "truth": "meeting_minutes",
+          "category_id": "doc.meeting_minutes",
+          "category_name": "会议纪要",
+          "mapped_group": "meeting_minutes",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "original_name",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "topics",
+            "entities.organizations"
+          ]
+        },
+        {
+          "relative_path": "会议纪要/项目启动会纪要.txt",
+          "truth": "meeting_minutes",
+          "category_id": "doc.meeting_minutes",
+          "category_name": "会议纪要",
+          "mapped_group": "meeting_minutes",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "original_name",
+            "document_type",
+            "s1",
+            "summary",
+            "domain",
+            "business_purpose",
+            "topics"
+          ]
+        },
+        {
+          "relative_path": "合同/维保服务合同.txt",
+          "truth": "contract",
+          "category_id": "doc.maintenance_contract",
+          "category_name": "维保服务合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "entities.organizations",
+            "entities.products",
+            "dates.expiry_date"
+          ]
+        },
+        {
+          "relative_path": "合同/设备采购合同.docx",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "s4",
+            "summary",
+            "s3"
+          ]
+        },
+        {
+          "relative_path": "合同/设备采购合同.pdf",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "identifiers.contract_number",
+            "s2",
+            "entities.organizations",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "relative_path": "扫描件/扫描合同.pdf",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "business_purpose",
+            "entities.projects",
+            "entities.products",
+            "entities.models"
+          ]
+        },
+        {
+          "relative_path": "检测报告/监护仪检测报告.txt",
+          "truth": "test_report",
+          "category_id": "doc.product_test_report",
+          "category_name": "产品检测报告",
+          "mapped_group": "test_report",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "document_type",
+            "original_name",
+            "business_purpose",
+            "s1",
+            "relative_path",
+            "entities.organizations",
+            "entities.products",
+            "entities.models"
+          ]
+        },
+        {
+          "relative_path": "检测报告/超声诊断仪检测报告.txt",
+          "truth": "test_report",
+          "category_id": "doc.product_test_report",
+          "category_name": "产品检测报告",
+          "mapped_group": "test_report",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "summary",
+            "document_type",
+            "domain",
+            "entities.organizations",
+            "entities.products",
+            "entities.models"
+          ]
+        },
+        {
+          "relative_path": "资质/医疗器械经营许可证.txt",
+          "truth": "qualification",
+          "category_id": "doc.medical_device_operating_license",
+          "category_name": "医疗器械经营许可证",
+          "mapped_group": "qualification",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "original_name",
+            "entities.organizations",
+            "entities.persons",
+            "business_purpose",
+            "dates.issue_date"
+          ]
+        },
+        {
+          "relative_path": "资质/营业执照.txt",
+          "truth": "qualification",
+          "category_id": "doc.business_license",
+          "category_name": "营业执照",
+          "mapped_group": "qualification",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "original_name",
+            "document_type",
+            "domain",
+            "relative_path",
+            "summary",
+            "business_purpose"
+          ]
+        },
+        {
+          "relative_path": "采购/招标公告.txt",
+          "truth": "procurement",
+          "category_id": "doc.procurement_announcement",
+          "category_name": "采购公告",
+          "mapped_group": "procurement",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "original_name",
+            "domain",
+            "relative_path",
+            "business_purpose",
+            "entities.organizations"
+          ]
+        },
+        {
+          "relative_path": "重复/设备采购合同副本.docx",
+          "truth": "contract",
+          "category_id": "doc.purchase_contract",
+          "category_name": "采购合同",
+          "mapped_group": "contract",
+          "correct": true,
+          "review_state": "USER_CONFIRMED",
+          "source": "RULE",
+          "review_reasons": [],
+          "evidence_refs": [
+            "title",
+            "s1",
+            "document_type",
+            "domain",
+            "identifiers.contract_number",
+            "s2",
+            "entities.organizations",
+            "s3"
+          ]
+        }
+      ]
+    }
+  },
+  "review": {
+    "queue_before": {
+      "items": 6
+    },
+    "batch_confirm": {
+      "task_id": "1c7e1d16b1d44d3b9a796d82f28c3bb2",
+      "confirmed": 10,
+      "noop_already_confirmed": 0,
+      "revision": 37
+    },
+    "explicit_resolutions": [
+      {
+        "relative_path": "合同/设备采购合同.docx",
+        "resolution": "set_category",
+        "category_id": "doc.purchase_contract",
+        "previous_category_id": "doc.purchase_contract",
+        "review_reasons": [
+          "NAME_COLLISION"
+        ]
+      },
+      {
+        "relative_path": "坏件/broken.docx",
+        "resolution": "skip",
+        "basis": null,
+        "file_status": "ERROR",
+        "review_reasons": [
+          "PARSE_FAILED"
+        ]
+      },
+      {
+        "relative_path": "归档/资料.zip",
+        "resolution": "skip",
+        "basis": "METADATA",
+        "file_status": "PROFILED",
+        "review_reasons": [
+          "仅有压缩包名称、文件类型和概要，没有内部文件清单、标题或正文，无法核验分类条件。",
+          "候选规则命中内容为泛化词，不能证明检测报告、会议纪要或采购公告属性。",
+          "压缩包内容可能包含多个异质文档，当前无法确定整体主类别或主要文档类型。",
+          "METADATA_ONLY_INFERENCE",
+          "NO_RELIABLE_CATEGORY"
+        ]
+      },
+      {
+        "relative_path": "旧版/legacy_zh.doc",
+        "resolution": "skip",
+        "basis": "METADATA",
+        "file_status": "PROFILED",
+        "review_reasons": [
+          "缺少可读取的正文、页面预览或内容提取结果。",
+          "现有元数据及通用文件名无法识别文档具体业务属性。",
+          "候选匹配未提供各纳入规则所需的实质内容，现有证据不足以确认或排除相应类别。",
+          "METADATA_ONLY_INFERENCE",
+          "NO_RELIABLE_CATEGORY"
+        ]
+      },
+      {
+        "relative_path": "未知/blob.xyz",
+        "resolution": "skip",
+        "basis": "METADATA",
+        "file_status": "PROFILED",
+        "review_reasons": [
+          "文件类型检测结果为 unknown，且没有可分析正文。",
+          "原始标题“blob.xyz”不包含可识别的文档类型或业务语义。",
+          "候选评分依赖通用词，未提供满足任一类别纳入规则的具体证据。",
+          "METADATA_ONLY_INFERENCE",
+          "LOW_EVIDENCE",
+          "NO_RELIABLE_CATEGORY"
+        ]
+      },
+      {
+        "relative_path": "重复/设备采购合同副本.docx",
+        "resolution": "set_category",
+        "category_id": "doc.purchase_contract",
+        "previous_category_id": "doc.purchase_contract",
+        "review_reasons": [
+          "NAME_COLLISION"
+        ]
+      }
+    ],
+    "final_by_review_state": {
+      "SKIPPED": 6,
+      "USER_CONFIRMED": 12
+    },
+    "audit_reviews": [
+      {
+        "id": "777e6ec1fe944da9b366d357bc6a4f64",
+        "action": "TAXONOMY_CONFIRM",
+        "subject_id": "0eaf5aebd1a64edba39790797d5d562b",
+        "actor": "local-user",
+        "revision": 3,
+        "timestamp": "2026-12-22T05:37:23+00:00"
+      },
+      {
+        "id": "e5b681666f82426aaef9b17147a9dbd6",
+        "action": "SET_CATEGORY",
+        "subject_id": "45f1d21e1a4340579670b1e2eed46785",
+        "actor": "local-user",
+        "revision": 6,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "b54ad01d3a9a4a2d964215e00ff270b1",
+        "action": "SKIP",
+        "subject_id": "6916c80424694a01b7eca58a450e12d6",
+        "actor": "local-user",
+        "revision": 7,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "42891449d12d438b8da40f6dc49b5537",
+        "action": "SKIP",
+        "subject_id": "57e442e179dc4de19e2090a22c314d9b",
+        "actor": "local-user",
+        "revision": 8,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "8fbe594f91d4425793cd441d1ecb1035",
+        "action": "SKIP",
+        "subject_id": "0e6d246c50364a878c99ebe7ad35174d",
+        "actor": "local-user",
+        "revision": 9,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "b0b409f5673c4a8491582f7693978786",
+        "action": "SKIP",
+        "subject_id": "b72dff5ec9ee462b89b565d939eceaed",
+        "actor": "local-user",
+        "revision": 10,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "dbeb541677fa4a49bd8cca22a374a9bb",
+        "action": "SKIP",
+        "subject_id": "85fb5a8eb6554a539a595252a348b233",
+        "actor": "local-user",
+        "revision": 11,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "8b8099f2311641a899feb364724cb2d0",
+        "action": "SKIP",
+        "subject_id": "acd305bcd45f4af7bda3350f5e07bacc",
+        "actor": "local-user",
+        "revision": 12,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "7984435aa23a4025ad8ff01d230f60dd",
+        "action": "SKIP",
+        "subject_id": "0f151edacddd4be48d5d1772b8d5646e",
+        "actor": "local-user",
+        "revision": 13,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "85ab7feb6c3c487381b1afabd98b26be",
+        "action": "SKIP",
+        "subject_id": "3a12b6cd48404aaea752b7493e8996e7",
+        "actor": "local-user",
+        "revision": 14,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "562bce23980947c8a35d2479d9a51f2d",
+        "action": "SKIP",
+        "subject_id": "ae5bfb7ca94b4ea38216b32df1f856ed",
+        "actor": "local-user",
+        "revision": 15,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "35401e2f83234c3299ee9a3c11ff66c0",
+        "action": "SKIP",
+        "subject_id": "868f7c293bf1446eb28f2bf12f8a0ab4",
+        "actor": "local-user",
+        "revision": 16,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "5b7e16fa217c4fe599934278cb48f51d",
+        "action": "SKIP",
+        "subject_id": "271e5e007fd54c7492e896fc04659927",
+        "actor": "local-user",
+        "revision": 17,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "9eafe64018f546d88c72a197bd36fa50",
+        "action": "SKIP",
+        "subject_id": "678150ded009457f9bac487730662a72",
+        "actor": "local-user",
+        "revision": 18,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "33e6301d93644d64910c79f32e4a086d",
+        "action": "SKIP",
+        "subject_id": "01cb3e4fa8d94396a41bd2766f791fb9",
+        "actor": "local-user",
+        "revision": 19,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "89facf834507454c99f8bd3b174ecfa8",
+        "action": "SKIP",
+        "subject_id": "9d4d0bcaea574f519527388baa815aa4",
+        "actor": "local-user",
+        "revision": 20,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "e6308f208fd743d78f3e0724e1c96591",
+        "action": "SKIP",
+        "subject_id": "b105b19ea18544f8b5c55e0c2cb742de",
+        "actor": "local-user",
+        "revision": 21,
+        "timestamp": "2026-12-22T05:40:07+00:00"
+      },
+      {
+        "id": "01ee04f90d9446f4ba62701661dcca15",
+        "action": "TAXONOMY_CONFIRM",
+        "subject_id": "cc4e95805ea94be6b0785b3fd528bdf7",
+        "actor": "local-user",
+        "revision": 23,
+        "timestamp": "2026-12-22T05:54:40+00:00"
+      },
+      {
+        "id": "f5658eafc6954d1bb5649ea79dacdb77",
+        "action": "CONFIRM",
+        "subject_id": "45f1d21e1a4340579670b1e2eed46785",
+        "actor": "local-user",
+        "revision": 26,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "93def955b2054781863ce68bbbb84cd7",
+        "action": "CONFIRM",
+        "subject_id": "6916c80424694a01b7eca58a450e12d6",
+        "actor": "local-user",
+        "revision": 26,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "0154316b64d444bfbbb0e553aeda52d4",
+        "action": "CONFIRM",
+        "subject_id": "57e442e179dc4de19e2090a22c314d9b",
+        "actor": "local-user",
+        "revision": 26,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "bcf4c6fbd0554cc6a27ffdab4c49d26f",
+        "action": "CONFIRM",
+        "subject_id": "b72dff5ec9ee462b89b565d939eceaed",
+        "actor": "local-user",
+        "revision": 26,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "8c977ff476cd4ff7aa034b2071a8456b",
+        "action": "CONFIRM",
+        "subject_id": "0f151edacddd4be48d5d1772b8d5646e",
+        "actor": "local-user",
+        "revision": 26,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "da6b7e9a66b74e8ebb1b96d00ab8aec6",
+        "action": "CONFIRM",
+        "subject_id": "868f7c293bf1446eb28f2bf12f8a0ab4",
+        "actor": "local-user",
+        "revision": 26,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "b37e9f4293764be18ee3b5830f6de3f2",
+        "action": "CONFIRM",
+        "subject_id": "271e5e007fd54c7492e896fc04659927",
+        "actor": "local-user",
+        "revision": 26,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "05ebe1a944e24b80a96c9ee93deb3a85",
+        "action": "CONFIRM",
+        "subject_id": "678150ded009457f9bac487730662a72",
+        "actor": "local-user",
+        "revision": 26,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "2e56c55023984512b6f4e3ba49e2eff3",
+        "action": "CONFIRM",
+        "subject_id": "01cb3e4fa8d94396a41bd2766f791fb9",
+        "actor": "local-user",
+        "revision": 26,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "ba5d004ad8584f24994410bbdc03a9a2",
+        "action": "CONFIRM",
+        "subject_id": "9d4d0bcaea574f519527388baa815aa4",
+        "actor": "local-user",
+        "revision": 26,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "61f4ce430f574f6ca6329017237e6e5f",
+        "action": "SET_CATEGORY",
+        "subject_id": "0e6d246c50364a878c99ebe7ad35174d",
+        "actor": "local-user",
+        "revision": 27,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "9e54eb8cb28f4499bd0f31c6453ea293",
+        "action": "SKIP",
+        "subject_id": "85fb5a8eb6554a539a595252a348b233",
+        "actor": "local-user",
+        "revision": 28,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "b44b82a5b3b0467da605aefc4f79d08b",
+        "action": "SKIP",
+        "subject_id": "acd305bcd45f4af7bda3350f5e07bacc",
+        "actor": "local-user",
+        "revision": 29,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "a310378cea0643179326b1aeb1c002ba",
+        "action": "SKIP",
+        "subject_id": "3a12b6cd48404aaea752b7493e8996e7",
+        "actor": "local-user",
+        "revision": 30,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "0a93eca67c1d4cd287d30849c495c507",
+        "action": "SKIP",
+        "subject_id": "ae5bfb7ca94b4ea38216b32df1f856ed",
+        "actor": "local-user",
+        "revision": 31,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "39e5be1cb3ce4c969b9c3bc89129dca6",
+        "action": "SET_CATEGORY",
+        "subject_id": "b105b19ea18544f8b5c55e0c2cb742de",
+        "actor": "local-user",
+        "revision": 32,
+        "timestamp": "2026-12-22T05:55:26+00:00"
+      },
+      {
+        "id": "6ba78b17a976470fbb8d87d6992a498a",
+        "action": "TAXONOMY_CONFIRM",
+        "subject_id": "76b26817648344ab84286262d59d3627",
+        "actor": "local-user",
+        "revision": 34,
+        "timestamp": "2026-12-22T06:11:24+00:00"
+      },
+      {
+        "id": "75ac193f0a4a452780dfc8527665b7c5",
+        "action": "CONFIRM",
+        "subject_id": "45f1d21e1a4340579670b1e2eed46785",
+        "actor": "local-user",
+        "revision": 37,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "a0287044ed6b45e0bf0db4fb80331c88",
+        "action": "CONFIRM",
+        "subject_id": "6916c80424694a01b7eca58a450e12d6",
+        "actor": "local-user",
+        "revision": 37,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "b5b692bd68c346a8b917b99e0e2ac2b6",
+        "action": "CONFIRM",
+        "subject_id": "57e442e179dc4de19e2090a22c314d9b",
+        "actor": "local-user",
+        "revision": 37,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "dfeae59b853c41a8a7b6d555e844faf6",
+        "action": "CONFIRM",
+        "subject_id": "b72dff5ec9ee462b89b565d939eceaed",
+        "actor": "local-user",
+        "revision": 37,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "e1c8abeede324ebcbc3440d1afff7dc0",
+        "action": "CONFIRM",
+        "subject_id": "0f151edacddd4be48d5d1772b8d5646e",
+        "actor": "local-user",
+        "revision": 37,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "ac9aae17f76543468b82e030daf88ecf",
+        "action": "CONFIRM",
+        "subject_id": "868f7c293bf1446eb28f2bf12f8a0ab4",
+        "actor": "local-user",
+        "revision": 37,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "e709d3277484493cb14d0024cea1d6fd",
+        "action": "CONFIRM",
+        "subject_id": "271e5e007fd54c7492e896fc04659927",
+        "actor": "local-user",
+        "revision": 37,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "df2c5c97d0cd494f9c318cc97af679dc",
+        "action": "CONFIRM",
+        "subject_id": "678150ded009457f9bac487730662a72",
+        "actor": "local-user",
+        "revision": 37,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "2babc00e131242b396c49893e31d5a3c",
+        "action": "CONFIRM",
+        "subject_id": "01cb3e4fa8d94396a41bd2766f791fb9",
+        "actor": "local-user",
+        "revision": 37,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "89762efaf016437a975670f71634ed00",
+        "action": "CONFIRM",
+        "subject_id": "9d4d0bcaea574f519527388baa815aa4",
+        "actor": "local-user",
+        "revision": 37,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "265a69b87f7b4feb9a09ccd8388b3af4",
+        "action": "SET_CATEGORY",
+        "subject_id": "0e6d246c50364a878c99ebe7ad35174d",
+        "actor": "local-user",
+        "revision": 38,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "0739084f4e7d414b93f118bf53f84edf",
+        "action": "SKIP",
+        "subject_id": "85fb5a8eb6554a539a595252a348b233",
+        "actor": "local-user",
+        "revision": 39,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "1729279d188948868ff7e4c2576b9b07",
+        "action": "SKIP",
+        "subject_id": "acd305bcd45f4af7bda3350f5e07bacc",
+        "actor": "local-user",
+        "revision": 40,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "237fe24b8e144af2a87f056d2b67f2b8",
+        "action": "SKIP",
+        "subject_id": "3a12b6cd48404aaea752b7493e8996e7",
+        "actor": "local-user",
+        "revision": 41,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "a9de8a5de319488caf50e2ac887876dd",
+        "action": "SKIP",
+        "subject_id": "ae5bfb7ca94b4ea38216b32df1f856ed",
+        "actor": "local-user",
+        "revision": 42,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      },
+      {
+        "id": "8db42d533efc421292acd48c9fbea3bd",
+        "action": "SET_CATEGORY",
+        "subject_id": "b105b19ea18544f8b5c55e0c2cb742de",
+        "actor": "local-user",
+        "revision": 43,
+        "timestamp": "2026-12-22T06:12:11+00:00"
+      }
+    ],
+    "accuracy_after_review": {
+      "denominator": 12,
+      "confirmed_correct_after_review": 12,
+      "accuracy_after_review_all_denominator": 1.0
+    }
+  },
+  "taxonomy": {
+    "id": "76b26817648344ab84286262d59d3627",
+    "task_id": "1c7e1d16b1d44d3b9a796d82f28c3bb2",
+    "version": 3,
+    "status": "DRAFT",
+    "primary_dimension": "文档类型",
+    "rationale": "默认以文档类型为一级维度，合并采购合同同义标签。会议纪要与采购公告仅由簇级标签提示存在，暂无单文件对应证据，代表留空；5个未画像簇成员、3个仅元数据孤立文件和3个不可用文件列入待复核。若改按产品、主体或采购阶段检索，可在补齐映射后重分。",
+    "input_digest": "0d26769462d14a244f876c87c68e9a4d8feea4ce02c5fc59a6f06402c6879fcb",
+    "validation": {
+      "errors": [],
+      "warnings": [],
+      "clustering": {
+        "method": "structured-cosine-average-v1",
+        "params": {
+          "threshold": 0.62,
+          "distance": "cosine",
+          "linkage": "average",
+          "max_items": 1500
+        },
+        "clusters": [
+          {
+            "cluster_id": "c01",
+            "size": 8,
+            "member_file_ids": [
+              "45f1d21e1a4340579670b1e2eed46785",
+              "6916c80424694a01b7eca58a450e12d6",
+              "57e442e179dc4de19e2090a22c314d9b",
+              "0e6d246c50364a878c99ebe7ad35174d",
+              "b72dff5ec9ee462b89b565d939eceaed",
+              "0f151edacddd4be48d5d1772b8d5646e",
+              "9d4d0bcaea574f519527388baa815aa4",
+              "b105b19ea18544f8b5c55e0c2cb742de"
+            ],
+            "representative_file_ids": [
+              "57e442e179dc4de19e2090a22c314d9b",
+              "b72dff5ec9ee462b89b565d939eceaed",
+              "0e6d246c50364a878c99ebe7ad35174d"
+            ],
+            "mean_distance": 0.4561,
+            "label_hints": {
+              "采购合同": 3,
+              "会议纪要": 2,
+              "公开招标公告": 1,
+              "维保服务合同": 1,
+              "设备采购合同": 1
+            }
+          },
+          {
+            "cluster_id": "c02",
+            "size": 2,
+            "member_file_ids": [
+              "868f7c293bf1446eb28f2bf12f8a0ab4",
+              "271e5e007fd54c7492e896fc04659927"
+            ],
+            "representative_file_ids": [
+              "271e5e007fd54c7492e896fc04659927",
+              "868f7c293bf1446eb28f2bf12f8a0ab4"
+            ],
+            "mean_distance": 0.3674,
+            "label_hints": {
+              "产品检测报告": 2
+            }
+          }
+        ],
+        "isolated": [
+          {
+            "file_id": "acd305bcd45f4af7bda3350f5e07bacc",
+            "relative_path": "归档/资料.zip",
+            "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+          },
+          {
+            "file_id": "3a12b6cd48404aaea752b7493e8996e7",
+            "relative_path": "旧版/legacy_zh.doc",
+            "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+          },
+          {
+            "file_id": "ae5bfb7ca94b4ea38216b32df1f856ed",
+            "relative_path": "未知/blob.xyz",
+            "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+          },
+          {
+            "file_id": "678150ded009457f9bac487730662a72",
+            "relative_path": "资质/医疗器械经营许可证.txt",
+            "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+          },
+          {
+            "file_id": "01cb3e4fa8d94396a41bd2766f791fb9",
+            "relative_path": "资质/营业执照.txt",
+            "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+          }
+        ],
+        "unclustered": [],
+        "coverage": {
+          "total": 15,
+          "in_clusters": 10,
+          "isolated": 5,
+          "unclustered": 0
+        }
+      },
+      "profiles_sent": 10,
+      "user_goal_sent": true
+    },
+    "model": "MiniMax-M3.1-Flash",
+    "prompt_version": "P02_taxonomy@85ed0b18c98d",
+    "schema_version": "04fc2540f81b",
+    "created_at": "2026-12-22T06:11:24+00:00",
+    "confirmed_at": null,
+    "taxonomy": {
+      "taxonomy_id": "76b26817648344ab84286262d59d3627",
+      "version": 3,
+      "primary_dimension": "文档类型",
+      "rationale": "默认以文档类型为一级维度，合并采购合同同义标签。会议纪要与采购公告仅由簇级标签提示存在，暂无单文件对应证据，代表留空；5个未画像簇成员、3个仅元数据孤立文件和3个不可用文件列入待复核。若改按产品、主体或采购阶段检索，可在补齐映射后重分。",
+      "categories": [
+        {
+          "category_id": "doc.purchase_contract",
+          "name": "采购合同",
+          "parent_id": null,
+          "definition": "约定采购方与供应方之间设备采购标的、数量、价格、交付及权利义务的合同文件。",
+          "include_rules": [
+            "标题或正文明确表明为采购合同",
+            "包含设备、数量、金额、交付或验收约定",
+            "采购合同与设备采购合同均归入此类"
+          ],
+          "exclude_rules": [
+            "仅描述采购事项但无合同关系",
+            "以维护保养服务为标的的合同",
+            "检测报告、会议纪要、公告或证照"
+          ],
+          "representative_file_ids": [
+            "b72dff5ec9ee462b89b565d939eceaed",
+            "0e6d246c50364a878c99ebe7ad35174d"
+          ]
+        },
+        {
+          "category_id": "doc.maintenance_contract",
+          "name": "维保服务合同",
+          "parent_id": null,
+          "definition": "约定医疗设备维护保养服务范围、期限、费用及双方履约责任的合同文件。",
+          "include_rules": [
+            "标题或正文明确为维保或维护服务合同",
+            "包含服务期限、保养范围或服务金额约定",
+            "主要标的为设备维护保养服务"
+          ],
+          "exclude_rules": [
+            "以设备买卖和货款为主要标的",
+            "单次维修工单或服务报价单",
+            "无合同关系的服务记录"
+          ],
+          "representative_file_ids": [
+            "57e442e179dc4de19e2090a22c314d9b"
+          ]
+        },
+        {
+          "category_id": "doc.meeting_minutes",
+          "name": "会议纪要",
+          "parent_id": null,
+          "definition": "记录采购项目讨论、决策、任务分工或议定事项的会议过程文件。",
+          "include_rules": [
+            "标题或正文明确为会议纪要或会议记录",
+            "包含议题、结论、待办或参会信息",
+            "以采购项目会议过程为主体"
+          ],
+          "exclude_rules": [
+            "仅有会议通知或议程而无纪要",
+            "合同、检测报告、采购公告或证照",
+            "无法确认内容属性的孤立文件"
+          ],
+          "representative_file_ids": []
+        },
+        {
+          "category_id": "doc.procurement_announcement",
+          "name": "采购公告",
+          "parent_id": null,
+          "definition": "公开发布采购范围、资格、程序、日期或结果等信息的公告类文件。",
+          "include_rules": [
+            "标题或正文明确为招标、采购或中标公告",
+            "包含采购需求、资格条件或程序安排",
+            "包含公告发布主体、日期或编号"
+          ],
+          "exclude_rules": [
+            "内部会议纪要或需求讨论记录",
+            "投标文件正文或供应商资质附件",
+            "合同、检测报告及企业证照"
+          ],
+          "representative_file_ids": []
+        },
+        {
+          "category_id": "doc.product_test_report",
+          "name": "产品检测报告",
+          "parent_id": null,
+          "definition": "记录医疗器械受检产品、检测项目、结果及合格结论的检测类文件。",
+          "include_rules": [
+            "标题或正文明确为检测报告",
+            "包含受检产品、型号、检测编号或日期",
+            "包含检测结果、性能数据或合格结论"
+          ],
+          "exclude_rules": [
+            "产品说明书、说明书附件或宣传页",
+            "注册证、许可证及其他企业证照",
+            "缺少检测结果且用途不明的文件"
+          ],
+          "representative_file_ids": [
+            "271e5e007fd54c7492e896fc04659927",
+            "868f7c293bf1446eb28f2bf12f8a0ab4"
+          ]
+        },
+        {
+          "category_id": "doc.business_license",
+          "name": "营业执照",
+          "parent_id": null,
+          "definition": "证明企业主体身份及登记信息的法定企业登记证照。",
+          "include_rules": [
+            "标题或正文明确为营业执照",
+            "包含企业名称、统一社会信用代码",
+            "包含法定代表人、注册资本或经营状态"
+          ],
+          "exclude_rules": [
+            "医疗器械经营许可证等专项许可",
+            "产品检测报告、采购合同或公告",
+            "不能识别企业主体信息的文件"
+          ],
+          "representative_file_ids": [
+            "01cb3e4fa8d94396a41bd2766f791fb9"
+          ]
+        },
+        {
+          "category_id": "doc.medical_device_operating_license",
+          "name": "医疗器械经营许可证",
+          "parent_id": null,
+          "definition": "证明企业具备医疗器械经营许可范围及有效期的专项资质证照。",
+          "include_rules": [
+            "标题或正文明确为医疗器械经营许可证",
+            "包含许可证编号、发证机关或日期",
+            "包含经营范围、有效期或监管信息"
+          ],
+          "exclude_rules": [
+            "营业执照、产品注册证或备案凭证",
+            "产品检测报告、采购合同或会议纪要",
+            "无法确认许可事项和有效期的文件"
+          ],
+          "representative_file_ids": [
+            "678150ded009457f9bac487730662a72"
+          ]
+        }
+      ],
+      "unresolved_file_ids": [
+        "45f1d21e1a4340579670b1e2eed46785",
+        "6916c80424694a01b7eca58a450e12d6",
+        "0f151edacddd4be48d5d1772b8d5646e",
+        "9d4d0bcaea574f519527388baa815aa4",
+        "b105b19ea18544f8b5c55e0c2cb742de",
+        "acd305bcd45f4af7bda3350f5e07bacc",
+        "3a12b6cd48404aaea752b7493e8996e7",
+        "ae5bfb7ca94b4ea38216b32df1f856ed",
+        "e51094b23db64a8e83493c6cdd79b99a",
+        "85fb5a8eb6554a539a595252a348b233",
+        "0dc4ceec8b0b4199a6bb5f4564fd41e3"
+      ]
+    }
+  },
+  "taxonomy_tree": [
+    "- 产品检测报告 (`doc.product_test_report`)",
+    "- 会议纪要 (`doc.meeting_minutes`)",
+    "- 医疗器械经营许可证 (`doc.medical_device_operating_license`)",
+    "- 维保服务合同 (`doc.maintenance_contract`)",
+    "- 营业执照 (`doc.business_license`)",
+    "- 采购公告 (`doc.procurement_announcement`)",
+    "- 采购合同 (`doc.purchase_contract`)"
+  ],
+  "naming": {
+    "policy": {
+      "version": 1,
+      "templates": {
+        "document": [
+          "date",
+          "document_type",
+          "title"
+        ],
+        "contract": [
+          "date",
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "test_report": [
+          "date",
+          "document_type",
+          "product_model"
+        ],
+        "qualification": [
+          "organization",
+          "document_type"
+        ],
+        "meeting_minutes": [
+          "date",
+          "document_type",
+          "title"
+        ],
+        "original": [
+          "original_name"
+        ]
+      },
+      "separator": "_",
+      "fallback_rules": {
+        "when_missing_field": "omit",
+        "when_no_fields": "original_name"
+      },
+      "limits": {
+        "max_component_length": 120,
+        "max_path_length": 240
+      }
+    },
+    "comparison": [
+      {
+        "source_rel": "Demo.app",
+        "original_name": "Demo.app",
+        "operation": "SKIP",
+        "skip_reason": "PACKAGE_DIRECTORY",
+        "review_state": "SKIPPED"
+      },
+      {
+        "source_rel": "会议纪要/周例会纪要.txt",
+        "original_name": "周例会纪要.txt",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "会议纪要",
+        "operation": "COPY",
+        "template": "meeting_minutes",
+        "fields_used": [
+          "date",
+          "document_type",
+          "title"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "target_rel": "会议纪要/2026-12-08_会议纪要_周例会纪要.txt",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "会议纪要/项目启动会纪要.txt",
+        "original_name": "项目启动会纪要.txt",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "会议纪要",
+        "operation": "COPY",
+        "template": "meeting_minutes",
+        "fields_used": [
+          "date",
+          "document_type",
+          "title"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "target_rel": "会议纪要/2026-12-01_会议纪要_项目启动会纪要.txt",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "合同/维保服务合同.txt",
+        "original_name": "维保服务合同.txt",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "维保服务合同",
+        "operation": "COPY",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "target_rel": "维保服务合同/维保服务合同_北京星河科技有限公司_HT-2026-002.txt",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "合同/设备采购合同.docx",
+        "original_name": "设备采购合同.docx",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "采购合同",
+        "operation": "COPY",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": true,
+        "renamed": false,
+        "target_rel": "采购合同/采购合同_北京星河科技有限公司_HT-2026-001.docx",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "合同/设备采购合同.pdf",
+        "original_name": "设备采购合同.pdf",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "采购合同",
+        "operation": "COPY",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "target_rel": "采购合同/设备采购合同_北京星河科技有限公司_HT-2026-001.pdf",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "坏件/broken.docx",
+        "original_name": "broken.docx",
+        "operation": "SKIP",
+        "skip_reason": "USER_SKIPPED",
+        "review_state": "SKIPPED"
+      },
+      {
+        "source_rel": "归档/资料.zip",
+        "original_name": "资料.zip",
+        "operation": "SKIP",
+        "skip_reason": "USER_SKIPPED",
+        "review_state": "SKIPPED"
+      },
+      {
+        "source_rel": "扫描件/扫描合同.pdf",
+        "original_name": "扫描合同.pdf",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "采购合同",
+        "operation": "COPY",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "target_rel": "采购合同/采购合同_HT-2026-001.pdf",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "旧版/legacy_zh.doc",
+        "original_name": "legacy_zh.doc",
+        "operation": "SKIP",
+        "skip_reason": "USER_SKIPPED",
+        "review_state": "SKIPPED"
+      },
+      {
+        "source_rel": "未知/blob.xyz",
+        "original_name": "blob.xyz",
+        "operation": "SKIP",
+        "skip_reason": "USER_SKIPPED",
+        "review_state": "SKIPPED"
+      },
+      {
+        "source_rel": "检测报告/监护仪检测报告.txt",
+        "original_name": "监护仪检测报告.txt",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "产品检测报告",
+        "operation": "COPY",
+        "template": "test_report",
+        "fields_used": [
+          "date",
+          "document_type",
+          "product_model"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "target_rel": "产品检测报告/2026-11-18_产品检测报告_PM-200.txt",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "检测报告/超声诊断仪检测报告.txt",
+        "original_name": "超声诊断仪检测报告.txt",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "产品检测报告",
+        "operation": "COPY",
+        "template": "test_report",
+        "fields_used": [
+          "date",
+          "document_type",
+          "product_model"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "target_rel": "产品检测报告/2026-11-05_产品检测报告_XH-9000.txt",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "资质/医疗器械经营许可证.txt",
+        "original_name": "医疗器械经营许可证.txt",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "医疗器械经营许可证",
+        "operation": "COPY",
+        "template": "qualification",
+        "fields_used": [
+          "organization",
+          "document_type"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "target_rel": "医疗器械经营许可证/上海明远医疗设备有限公司_医疗器械经营许可证.txt",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "资质/营业执照.txt",
+        "original_name": "营业执照.txt",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "营业执照",
+        "operation": "COPY",
+        "template": "qualification",
+        "fields_used": [
+          "organization",
+          "document_type"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "target_rel": "营业执照/北京星河科技有限公司_营业执照.txt",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "采购/招标公告.txt",
+        "original_name": "招标公告.txt",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "采购公告",
+        "operation": "COPY",
+        "template": "document",
+        "fields_used": [
+          "document_type",
+          "title"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "target_rel": "采购公告/公开招标公告_公开招标公告.txt",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "重复/设备采购合同副本.docx",
+        "original_name": "设备采购合同副本.docx",
+        "category_id": null,
+        "review_state": "USER_CONFIRMED",
+        "category_path": "采购合同",
+        "operation": "COPY",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": true,
+        "renamed": true,
+        "target_rel": "采购合同/采购合同_北京星河科技有限公司_HT-2026-001_02.docx",
+        "extension_preserved": true
+      },
+      {
+        "source_rel": "链接.txt",
+        "original_name": "链接.txt",
+        "operation": "SKIP",
+        "skip_reason": "SYMLINK",
+        "review_state": "SKIPPED"
+      }
+    ],
+    "issues": []
+  },
+  "plan_preview": {
+    "plan_id": "af6879d7363149f987bd98a2dca37e54",
+    "task_id": "1c7e1d16b1d44d3b9a796d82f28c3bb2",
+    "revision": 43,
+    "taxonomy_version": 3,
+    "naming_version": 1,
+    "source_root": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p2_20261222/tmp/dataset",
+    "target_root": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p2_20261222/tmp/dataset_organized",
+    "digest": "e00db0109e98ca45e64f19ea6895378b3a65f7a98b1a7849033c9369bb6ced65",
+    "validation_status": "DRAFT",
+    "files_total": 18,
+    "copy_count": 12,
+    "skip_count": 6,
+    "skip_by_reason": {
+      "PACKAGE_DIRECTORY": 1,
+      "USER_SKIPPED": 4,
+      "SYMLINK": 1
+    },
+    "bytes_to_copy": 111290,
+    "pending_review": 0,
+    "name_conflicts": 0,
+    "no_operation": false,
+    "has_failed_sources": true,
+    "outcome": "PARTIAL",
+    "conflicts": [],
+    "review_queue_file_ids": [],
+    "names": {
+      "01cb3e4fa8d94396a41bd2766f791fb9": {
+        "name": "北京星河科技有限公司_营业执照.txt",
+        "folder": "营业执照",
+        "template": "qualification",
+        "fields_used": [
+          "organization",
+          "document_type"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "0e6d246c50364a878c99ebe7ad35174d": {
+        "name": "采购合同_北京星河科技有限公司_HT-2026-001.docx",
+        "folder": "采购合同",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": true,
+        "renamed": false,
+        "conflict": false
+      },
+      "0f151edacddd4be48d5d1772b8d5646e": {
+        "name": "采购合同_HT-2026-001.pdf",
+        "folder": "采购合同",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "271e5e007fd54c7492e896fc04659927": {
+        "name": "2026-11-05_产品检测报告_XH-9000.txt",
+        "folder": "产品检测报告",
+        "template": "test_report",
+        "fields_used": [
+          "date",
+          "document_type",
+          "product_model"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "45f1d21e1a4340579670b1e2eed46785": {
+        "name": "2026-12-08_会议纪要_周例会纪要.txt",
+        "folder": "会议纪要",
+        "template": "meeting_minutes",
+        "fields_used": [
+          "date",
+          "document_type",
+          "title"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "57e442e179dc4de19e2090a22c314d9b": {
+        "name": "维保服务合同_北京星河科技有限公司_HT-2026-002.txt",
+        "folder": "维保服务合同",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "678150ded009457f9bac487730662a72": {
+        "name": "上海明远医疗设备有限公司_医疗器械经营许可证.txt",
+        "folder": "医疗器械经营许可证",
+        "template": "qualification",
+        "fields_used": [
+          "organization",
+          "document_type"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "6916c80424694a01b7eca58a450e12d6": {
+        "name": "2026-12-01_会议纪要_项目启动会纪要.txt",
+        "folder": "会议纪要",
+        "template": "meeting_minutes",
+        "fields_used": [
+          "date",
+          "document_type",
+          "title"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "868f7c293bf1446eb28f2bf12f8a0ab4": {
+        "name": "2026-11-18_产品检测报告_PM-200.txt",
+        "folder": "产品检测报告",
+        "template": "test_report",
+        "fields_used": [
+          "date",
+          "document_type",
+          "product_model"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "9d4d0bcaea574f519527388baa815aa4": {
+        "name": "公开招标公告_公开招标公告.txt",
+        "folder": "采购公告",
+        "template": "document",
+        "fields_used": [
+          "document_type",
+          "title"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "b105b19ea18544f8b5c55e0c2cb742de": {
+        "name": "采购合同_北京星河科技有限公司_HT-2026-001_02.docx",
+        "folder": "采购合同",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": true,
+        "renamed": true,
+        "conflict": false
+      },
+      "b72dff5ec9ee462b89b565d939eceaed": {
+        "name": "设备采购合同_北京星河科技有限公司_HT-2026-001.pdf",
+        "folder": "采购合同",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      }
+    },
+    "target_exists": false
+  },
+  "plan_entries": [
+    {
+      "file_id": "e51094b23db64a8e83493c6cdd79b99a",
+      "source_rel": "Demo.app",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 0,
+      "expected_sha256": null,
+      "skip_reason": "PACKAGE_DIRECTORY",
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "45f1d21e1a4340579670b1e2eed46785",
+      "source_rel": "会议纪要/周例会纪要.txt",
+      "operation": "COPY",
+      "target_rel": "会议纪要/2026-12-08_会议纪要_周例会纪要.txt",
+      "size": 207,
+      "expected_sha256": "51369c0e86ead42b69416786a7f62df975ecdc2e3fd1baf052b008d1e764137d",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "6916c80424694a01b7eca58a450e12d6",
+      "source_rel": "会议纪要/项目启动会纪要.txt",
+      "operation": "COPY",
+      "target_rel": "会议纪要/2026-12-01_会议纪要_项目启动会纪要.txt",
+      "size": 155,
+      "expected_sha256": "298542da14eedff554d0b2d5088a1b65b5ecb274e1086157b9589fedc7701f58",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "57e442e179dc4de19e2090a22c314d9b",
+      "source_rel": "合同/维保服务合同.txt",
+      "operation": "COPY",
+      "target_rel": "维保服务合同/维保服务合同_北京星河科技有限公司_HT-2026-002.txt",
+      "size": 279,
+      "expected_sha256": "214b5b9454b051118c4c30054e889484683ab52445c50b93d39a9689f4f122f3",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "0e6d246c50364a878c99ebe7ad35174d",
+      "source_rel": "合同/设备采购合同.docx",
+      "operation": "COPY",
+      "target_rel": "采购合同/采购合同_北京星河科技有限公司_HT-2026-001.docx",
+      "size": 36843,
+      "expected_sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "b72dff5ec9ee462b89b565d939eceaed",
+      "source_rel": "合同/设备采购合同.pdf",
+      "operation": "COPY",
+      "target_rel": "采购合同/设备采购合同_北京星河科技有限公司_HT-2026-001.pdf",
+      "size": 2671,
+      "expected_sha256": "3bb1cfa0c1b6fd421ca0f2f6ab9d10cc2e7a0f7eb0aedd68c47a72e507f759d1",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "85fb5a8eb6554a539a595252a348b233",
+      "source_rel": "坏件/broken.docx",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 18421,
+      "expected_sha256": "4c8bd5060a0140198de99c53e61a1793170014562c1831224db1c32312f3ea5d",
+      "skip_reason": "USER_SKIPPED",
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "acd305bcd45f4af7bda3350f5e07bacc",
+      "source_rel": "归档/资料.zip",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 179,
+      "expected_sha256": "7f62859a9596b3d55f2915d2e0e6ceca881fc3ac2e2e6738892ff9e4f974f949",
+      "skip_reason": "USER_SKIPPED",
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "0f151edacddd4be48d5d1772b8d5646e",
+      "source_rel": "扫描件/扫描合同.pdf",
+      "operation": "COPY",
+      "target_rel": "采购合同/采购合同_HT-2026-001.pdf",
+      "size": 33051,
+      "expected_sha256": "a69544b4e4f632ed403c72c9d4f5bacd7d94a539f02936d5c39aecb725d9d6e1",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "3a12b6cd48404aaea752b7493e8996e7",
+      "source_rel": "旧版/legacy_zh.doc",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 18432,
+      "expected_sha256": "32347db50e63f751aa91819b157d94155aa67940bfc2236636c0884d4a8a6d5a",
+      "skip_reason": "USER_SKIPPED",
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "ae5bfb7ca94b4ea38216b32df1f856ed",
+      "source_rel": "未知/blob.xyz",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 280,
+      "expected_sha256": "62ac44a9cfbc44e290501ff080e062e761b4542be4e0dd14beaffd84c3d0d951",
+      "skip_reason": "USER_SKIPPED",
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "868f7c293bf1446eb28f2bf12f8a0ab4",
+      "source_rel": "检测报告/监护仪检测报告.txt",
+      "operation": "COPY",
+      "target_rel": "产品检测报告/2026-11-18_产品检测报告_PM-200.txt",
+      "size": 202,
+      "expected_sha256": "83f19952a914cf4a94897ad677d47dfdfe2914dd59b58b7cced41085c3a398a8",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "271e5e007fd54c7492e896fc04659927",
+      "source_rel": "检测报告/超声诊断仪检测报告.txt",
+      "operation": "COPY",
+      "target_rel": "产品检测报告/2026-11-05_产品检测报告_XH-9000.txt",
+      "size": 215,
+      "expected_sha256": "980da8df5b2ecc6b7edb882af04ac39b7d891aeb7239feaa259674ffa2f42ffb",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "678150ded009457f9bac487730662a72",
+      "source_rel": "资质/医疗器械经营许可证.txt",
+      "operation": "COPY",
+      "target_rel": "医疗器械经营许可证/上海明远医疗设备有限公司_医疗器械经营许可证.txt",
+      "size": 310,
+      "expected_sha256": "af3b1ffa05f6a12e9bd9f4ed80a2716b263e64ccbe654a80c1f368905be4c0b3",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "01cb3e4fa8d94396a41bd2766f791fb9",
+      "source_rel": "资质/营业执照.txt",
+      "operation": "COPY",
+      "target_rel": "营业执照/北京星河科技有限公司_营业执照.txt",
+      "size": 267,
+      "expected_sha256": "01a2381bbe3e686d5fad6fcc18c5f452fba66a24f8472fa285b4ce6b64450b60",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "9d4d0bcaea574f519527388baa815aa4",
+      "source_rel": "采购/招标公告.txt",
+      "operation": "COPY",
+      "target_rel": "采购公告/公开招标公告_公开招标公告.txt",
+      "size": 247,
+      "expected_sha256": "95e0274d1ce78652a9d68e5648ac9d80bb90a3761846cb8f0f7f4bde2b698af7",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "b105b19ea18544f8b5c55e0c2cb742de",
+      "source_rel": "重复/设备采购合同副本.docx",
+      "operation": "COPY",
+      "target_rel": "采购合同/采购合同_北京星河科技有限公司_HT-2026-001_02.docx",
+      "size": 36843,
+      "expected_sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "0dc4ceec8b0b4199a6bb5f4564fd41e3",
+      "source_rel": "链接.txt",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 155,
+      "expected_sha256": null,
+      "skip_reason": "SYMLINK",
+      "category_id": null,
+      "review_state": null
+    }
+  ],
+  "decisions": [
+    {
+      "file_id": "e51094b23db64a8e83493c6cdd79b99a",
+      "relative_path": "Demo.app",
+      "original_name": "Demo.app",
+      "file_status": "SKIPPED",
+      "kind": "package_dir",
+      "category_id": null,
+      "review_state": "SKIPPED",
+      "needs_review": false,
+      "review_reasons": [
+        "NOT_CLASSIFIED:PACKAGE_DIRECTORY"
+      ],
+      "candidates": [],
+      "evidence_refs": [],
+      "rationale": "非普通文件或已排除/跳过，不参与分类。",
+      "source": "SYSTEM",
+      "server_fields": {
+        "kind": "package_dir",
+        "skip_reason": "PACKAGE_DIRECTORY"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "45f1d21e1a4340579670b1e2eed46785",
+      "relative_path": "会议纪要/周例会纪要.txt",
+      "original_name": "周例会纪要.txt",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.meeting_minutes",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.meeting_minutes",
+          "reason": "rule_score=0.258; matched=纪要,会议,议纪,购项"
+        },
+        {
+          "category_id": "doc.purchase_contract",
+          "reason": "rule_score=0.229; matched=采购,设备,备采"
+        },
+        {
+          "category_id": "doc.procurement_announcement",
+          "reason": "rule_score=0.112; matched=采购"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "s1",
+        "original_name",
+        "document_type",
+        "domain",
+        "business_purpose",
+        "topics",
+        "entities.organizations"
+      ],
+      "rationale": "结构化规则基线：类别「会议纪要」score=0.258，与次优差距=0.177，命中词=纪要,会议,议纪,购项。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.2584,
+              "matched": [
+                "纪要",
+                "会议",
+                "议纪",
+                "购项"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.2291,
+              "matched": [
+                "采购",
+                "设备",
+                "备采"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "会议",
+                "纪要",
+                "议纪"
+              ]
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.1122,
+              "matched": [
+                "采购"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "会议",
+                "纪要",
+                "议纪"
+              ]
+            },
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.0935,
+              "matched": [
+                "医疗",
+                "期的"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "会议",
+                "纪要",
+                "议纪"
+              ]
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.0811,
+              "matched": [
+                "设备",
+                "医疗",
+                "疗设"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0307,
+              "matched": [
+                "医疗",
+                "项目",
+                "录医",
+                "记录"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.1773
+        },
+        "confirmed_by": "batch"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "6916c80424694a01b7eca58a450e12d6",
+      "relative_path": "会议纪要/项目启动会纪要.txt",
+      "original_name": "项目启动会纪要.txt",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.meeting_minutes",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.meeting_minutes",
+          "reason": "rule_score=0.373; matched=会议,纪要,议纪,购项"
+        },
+        {
+          "category_id": "doc.purchase_contract",
+          "reason": "rule_score=0.228; matched=采购,设备,备采"
+        },
+        {
+          "category_id": "doc.procurement_announcement",
+          "reason": "rule_score=0.115; matched=采购,日期"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "original_name",
+        "document_type",
+        "s1",
+        "summary",
+        "domain",
+        "business_purpose",
+        "topics"
+      ],
+      "rationale": "结构化规则基线：类别「会议纪要」score=0.373，与次优差距=0.293，命中词=会议,纪要,议纪,购项。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.3734,
+              "matched": [
+                "会议",
+                "纪要",
+                "议纪",
+                "购项"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.2279,
+              "matched": [
+                "采购",
+                "设备",
+                "备采"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "会议",
+                "纪要",
+                "议纪"
+              ]
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.1145,
+              "matched": [
+                "采购",
+                "日期"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "会议",
+                "纪要",
+                "议纪"
+              ]
+            },
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.0939,
+              "matched": [
+                "医疗",
+                "为医",
+                "日期"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "会议",
+                "纪要",
+                "议纪"
+              ]
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.0807,
+              "matched": [
+                "设备",
+                "医疗",
+                "疗设"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0413,
+              "matched": [
+                "医疗",
+                "记录",
+                "项目",
+                "录医"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.2927
+        },
+        "confirmed_by": "batch"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "57e442e179dc4de19e2090a22c314d9b",
+      "relative_path": "合同/维保服务合同.txt",
+      "original_name": "维保服务合同.txt",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.maintenance_contract",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.maintenance_contract",
+          "reason": "rule_score=0.598; matched=服务,合同,务合,维保"
+        },
+        {
+          "category_id": "doc.purchase_contract",
+          "reason": "rule_score=0.193; matched=合同,设备,金额,之间"
+        },
+        {
+          "category_id": "doc.medical_device_operating_license",
+          "reason": "rule_score=0.061; matched=医疗,明确"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "s1",
+        "document_type",
+        "domain",
+        "business_purpose",
+        "entities.organizations",
+        "entities.products",
+        "dates.expiry_date"
+      ],
+      "rationale": "结构化规则基线：类别「维保服务合同」score=0.598，与次优差距=0.581，命中词=服务,合同,务合,维保。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.5975,
+              "matched": [
+                "服务",
+                "合同",
+                "务合",
+                "维保"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.1929,
+              "matched": [
+                "合同",
+                "设备",
+                "金额",
+                "之间"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "服务"
+              ]
+            },
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.0612,
+              "matched": [
+                "医疗",
+                "明确"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同"
+              ]
+            },
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0161,
+              "matched": [
+                "医疗",
+                "及合",
+                "明确"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.business_license",
+              "score": 0.0027,
+              "matched": [
+                "明确"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同"
+              ]
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.0024,
+              "matched": [
+                "明确"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同"
+              ]
+            }
+          ],
+          "margin": 0.5814
+        },
+        "confirmed_by": "batch"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "0e6d246c50364a878c99ebe7ad35174d",
+      "relative_path": "合同/设备采购合同.docx",
+      "original_name": "设备采购合同.docx",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.purchase_contract",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.purchase_contract",
+          "reason": "rule_score=0.549; matched=采购,合同,购合,设备"
+        },
+        {
+          "category_id": "doc.procurement_announcement",
+          "reason": "rule_score=0.203; matched=采购,明确"
+        },
+        {
+          "category_id": "doc.maintenance_contract",
+          "reason": "rule_score=0.178; matched=合同,设备,金额,医疗"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "s1",
+        "document_type",
+        "domain",
+        "business_purpose",
+        "s4",
+        "summary",
+        "s3"
+      ],
+      "rationale": "结构化规则基线：类别「采购合同」score=0.549，与次优差距=0.372，命中词=采购,合同,购合,设备。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.5495,
+              "matched": [
+                "采购",
+                "合同",
+                "购合",
+                "设备"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.2027,
+              "matched": [
+                "采购",
+                "明确"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同"
+              ]
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.1779,
+              "matched": [
+                "合同",
+                "设备",
+                "金额",
+                "医疗"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.0825,
+              "matched": [
+                "医疗",
+                "明确"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同",
+                "购合",
+                "采购"
+              ]
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.0762,
+              "matched": [
+                "采购",
+                "事项",
+                "明确"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同"
+              ]
+            },
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0302,
+              "matched": [
+                "型号",
+                "医疗",
+                "及合",
+                "明确"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.3716
+        },
+        "user_override": {
+          "category_id": "doc.purchase_contract",
+          "previous_category_id": "doc.purchase_contract",
+          "actor": "local-user"
+        },
+        "confirmed_by": "local-user"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "b72dff5ec9ee462b89b565d939eceaed",
+      "relative_path": "合同/设备采购合同.pdf",
+      "original_name": "设备采购合同.pdf",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.purchase_contract",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.purchase_contract",
+          "reason": "rule_score=0.551; matched=采购,合同,购合,设备"
+        },
+        {
+          "category_id": "doc.procurement_announcement",
+          "reason": "rule_score=0.190; matched=采购"
+        },
+        {
+          "category_id": "doc.maintenance_contract",
+          "reason": "rule_score=0.159; matched=合同,设备,金额,医疗"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "s1",
+        "document_type",
+        "identifiers.contract_number",
+        "s2",
+        "entities.organizations",
+        "s3",
+        "s4"
+      ],
+      "rationale": "结构化规则基线：类别「采购合同」score=0.551，与次优差距=0.392，命中词=采购,合同,购合,设备。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.5513,
+              "matched": [
+                "采购",
+                "合同",
+                "购合",
+                "设备"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.1897,
+              "matched": [
+                "采购"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同"
+              ]
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.1592,
+              "matched": [
+                "合同",
+                "设备",
+                "金额",
+                "医疗"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.0678,
+              "matched": [
+                "采购"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同"
+              ]
+            },
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.0367,
+              "matched": [
+                "医疗"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同",
+                "购合",
+                "采购"
+              ]
+            },
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0134,
+              "matched": [
+                "型号",
+                "医疗",
+                "及合"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.3921
+        },
+        "confirmed_by": "batch"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "85fb5a8eb6554a539a595252a348b233",
+      "relative_path": "坏件/broken.docx",
+      "original_name": "broken.docx",
+      "file_status": "ERROR",
+      "kind": "file",
+      "category_id": null,
+      "review_state": "SKIPPED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [],
+      "evidence_refs": [],
+      "rationale": "解析失败或缺少可用画像，无法自动归类，需人工选择类别或跳过。",
+      "source": "SYSTEM",
+      "server_fields": {
+        "error": "EXTRACT_FAILED:EXTRACTOR_ERROR:FileConversionException:File conversion failed after 1 attempts:\n - DocxConverter threw BadZipFile with message: File is not a zip file\n",
+        "user_skipped": true
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "acd305bcd45f4af7bda3350f5e07bacc",
+      "relative_path": "归档/资料.zip",
+      "original_name": "资料.zip",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": null,
+      "review_state": "SKIPPED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.product_test_report",
+          "reason": "纳入需能确认检测报告标题、受检产品、型号、检测编号或日期以及检测结果；现有证据仅表明对象为ZIP压缩包，无法验证任一纳入条件。"
+        },
+        {
+          "category_id": "doc.meeting_minutes",
+          "reason": "纳入需能确认会议纪要属性及议题、结论、待办或参会信息；当前没有内部文件清单或正文，候选评分中的泛化词不构成支持。"
+        },
+        {
+          "category_id": "doc.procurement_announcement",
+          "reason": "纳入需能确认公告属性及采购需求、资格条件、程序安排、发布主体或日期；现有元数据未体现这些特征。"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "document_type",
+        "summary"
+      ],
+      "rationale": "现有证据仅表明对象是名为“资料.zip”的ZIP压缩包，未提供内部文件清单或正文，无法核验任何候选类别的纳入条件。检测报告需具备受检产品和检测结果，会议纪要需具备议题与结论，采购公告需具备采购范围、程序及发布信息；当前均无 affirmative 证据。候选评分所依据的“文件、正文、数据”等泛化词不能证明具体文档属性，相关排除条件也无法据此确认。采购合同、维保服务合同、营业执照和医疗器械经营许可证同样缺少各自所需的合同关系、登记信息或许可信息。由于压缩包可能包含多个不同性质的文档，现有信息不足以确定主类别。",
+      "source": "MODEL",
+      "server_fields": {
+        "rule": {
+          "eligible": false,
+          "scores": [
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0194,
+              "matched": [
+                "文件",
+                "或正",
+                "数据",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.0167,
+              "matched": [
+                "文件",
+                "或正",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.0167,
+              "matched": [
+                "文件",
+                "或正",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.0138,
+              "matched": [
+                "文件",
+                "或正",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.0137,
+              "matched": [
+                "文件",
+                "或正",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.business_license",
+              "score": 0.0113,
+              "matched": [
+                "或正",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.0027
+        },
+        "user_skipped": true
+      },
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P03_classify@0b70b4b9efc0"
+    },
+    {
+      "file_id": "0f151edacddd4be48d5d1772b8d5646e",
+      "relative_path": "扫描件/扫描合同.pdf",
+      "original_name": "扫描合同.pdf",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.purchase_contract",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.purchase_contract",
+          "reason": "rule_score=0.599; matched=采购,合同,购合,设备"
+        },
+        {
+          "category_id": "doc.procurement_announcement",
+          "reason": "rule_score=0.234; matched=采购,主体,日期,编号"
+        },
+        {
+          "category_id": "doc.maintenance_contract",
+          "reason": "rule_score=0.154; matched=合同,设备,医疗,疗设"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "s1",
+        "document_type",
+        "domain",
+        "business_purpose",
+        "entities.projects",
+        "entities.products",
+        "entities.models"
+      ],
+      "rationale": "结构化规则基线：类别「采购合同」score=0.599，与次优差距=0.446，命中词=采购,合同,购合,设备。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.5993,
+              "matched": [
+                "采购",
+                "合同",
+                "购合",
+                "设备"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.2342,
+              "matched": [
+                "采购",
+                "主体",
+                "日期",
+                "编号"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同"
+              ]
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.1536,
+              "matched": [
+                "合同",
+                "设备",
+                "医疗",
+                "疗设"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.0854,
+              "matched": [
+                "采购",
+                "事项",
+                "主体"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同"
+              ]
+            },
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.0601,
+              "matched": [
+                "医疗",
+                "日期",
+                "编号"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同",
+                "购合",
+                "采购"
+              ]
+            },
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0165,
+              "matched": [
+                "医疗",
+                "型号",
+                "日期",
+                "编号"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.4457
+        },
+        "confirmed_by": "batch"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "3a12b6cd48404aaea752b7493e8996e7",
+      "relative_path": "旧版/legacy_zh.doc",
+      "original_name": "legacy_zh.doc",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": null,
+      "review_state": "SKIPPED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.product_test_report",
+          "reason": "现有匹配仅涉及“数据、文件、正文”等通用词，未发现检测报告标题、受检产品、型号、检测编号、检测结果或合格结论等纳入依据；同时存在“缺少检测结果且用途不明”的排除条件冲突。"
+        },
+        {
+          "category_id": "doc.meeting_minutes",
+          "reason": "未发现会议纪要或会议记录标识，也无议题、结论、待办或参会信息等纳入依据；文件内容属性无法确认，符合“无法确认内容属性的孤立文件”这一排除条件。"
+        },
+        {
+          "category_id": "doc.procurement_announcement",
+          "reason": "未发现采购、招标或中标公告标识，也没有采购需求、资格条件、程序安排、发布主体、日期或编号等纳入依据；通用词匹配不足以证明其属于公告类文件。"
+        }
+      ],
+      "evidence_refs": [
+        "evidence[0]",
+        "evidence[1]",
+        "evidence[2]"
+      ],
+      "rationale": "现有证据只能确认文件为旧版 Word .doc 格式，文件名及元数据不含可识别的业务类型信息，无法核实任何类别的标题或正文纳入条件。候选类别的规则得分主要来自“文件、正文、数据”等泛化词，不构成可靠分类证据，因此无法在采购合同、维保服务合同、会议纪要、采购公告、产品检测报告、营业执照或医疗器械经营许可证之间确定主类别，不强制选择。",
+      "source": "MODEL",
+      "server_fields": {
+        "rule": {
+          "eligible": false,
+          "scores": [
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0122,
+              "matched": [
+                "数据",
+                "文件",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.0086,
+              "matched": [
+                "文件",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.0085,
+              "matched": [
+                "文件",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.0071,
+              "matched": [
+                "文件",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.007,
+              "matched": [
+                "文件",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.business_license",
+              "score": 0.0058,
+              "matched": [
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.0036
+        },
+        "user_skipped": true
+      },
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P03_classify@0b70b4b9efc0"
+    },
+    {
+      "file_id": "ae5bfb7ca94b4ea38216b32df1f856ed",
+      "relative_path": "未知/blob.xyz",
+      "original_name": "blob.xyz",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": null,
+      "review_state": "SKIPPED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.product_test_report",
+          "reason": "候选评分最高，但标题及可用元数据均未表明其为检测报告，也没有受检产品、型号、检测编号、结果或合格结论等纳入证据；同时符合“缺少检测结果且用途不明的文件”这一排除条件。"
+        },
+        {
+          "category_id": "doc.procurement_announcement",
+          "reason": "未发现招标、采购或中标公告标识，也没有采购需求、资格条件、程序安排、发布主体、日期或编号等纳入证据；虽未直接命中排除项，但现有通用词匹配不足以支持归类。"
+        },
+        {
+          "category_id": "doc.meeting_minutes",
+          "reason": "未发现会议纪要或会议记录标识，也没有议题、结论、待办或参会信息；文件无法确认内容属性，直接符合“无法确认内容属性的孤立文件”这一排除条件。"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "document_type"
+      ],
+      "rationale": "现有证据仅显示标题为“blob.xyz”、文档类型为 unknown，且未提取到可分析正文。三个候选均缺少能够满足其纳入规则的具体证据。候选规则评分主要依赖“文件”“正文”“数据”等通用词，不能证明文档业务属性。采购公告候选没有直接命中排除规则，但纳入条件同样未得到证实；检测报告和会议纪要候选还分别与“缺少检测结果且用途不明”和“无法确认内容属性的孤立文件”的排除规则冲突。其余合同及证照类别也没有任何肯定性证据。因此目前无法可靠选择主类别。",
+      "source": "MODEL",
+      "server_fields": {
+        "rule": {
+          "eligible": false,
+          "scores": [
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.1502,
+              "matched": [
+                "文件",
+                "数据",
+                "检测",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.0408,
+              "matched": [
+                "文件",
+                "正文",
+                "结果"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.0318,
+              "matched": [
+                "文件",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.0263,
+              "matched": [
+                "文件",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.026,
+              "matched": [
+                "文件",
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.business_license",
+              "score": 0.0154,
+              "matched": [
+                "正文"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.1094
+        },
+        "user_skipped": true
+      },
+      "model": "MiniMax-M3.1-Flash",
+      "prompt_version": "P03_classify@0b70b4b9efc0"
+    },
+    {
+      "file_id": "868f7c293bf1446eb28f2bf12f8a0ab4",
+      "relative_path": "检测报告/监护仪检测报告.txt",
+      "original_name": "监护仪检测报告.txt",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.product_test_report",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.product_test_report",
+          "reason": "rule_score=0.664; matched=检测,产品,报告,测报"
+        },
+        {
+          "category_id": "doc.medical_device_operating_license",
+          "reason": "rule_score=0.106; matched=医疗,器械,疗器,日期"
+        },
+        {
+          "category_id": "doc.purchase_contract",
+          "reason": "rule_score=0.055; matched=设备,备采,采购,文件"
+        }
+      ],
+      "evidence_refs": [
+        "document_type",
+        "original_name",
+        "business_purpose",
+        "s1",
+        "relative_path",
+        "entities.organizations",
+        "entities.products",
+        "entities.models"
+      ],
+      "rationale": "结构化规则基线：类别「产品检测报告」score=0.664，与次优差距=0.620，命中词=检测,产品,报告,测报。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.6645,
+              "matched": [
+                "检测",
+                "产品",
+                "报告",
+                "测报"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.106,
+              "matched": [
+                "医疗",
+                "器械",
+                "疗器",
+                "日期"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "产品",
+                "品检",
+                "报告",
+                "检测"
+              ]
+            },
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.0553,
+              "matched": [
+                "设备",
+                "备采",
+                "采购",
+                "文件"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "报告",
+                "检测",
+                "测报"
+              ]
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.0441,
+              "matched": [
+                "设备",
+                "医疗",
+                "疗设",
+                "文件"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.0337,
+              "matched": [
+                "结论",
+                "信息",
+                "记录",
+                "购项"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "报告",
+                "检测",
+                "测报"
+              ]
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.0322,
+              "matched": [
+                "日期",
+                "编号",
+                "信息",
+                "采购"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "报告",
+                "检测",
+                "测报"
+              ]
+            }
+          ],
+          "margin": 0.6204
+        },
+        "confirmed_by": "batch"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "271e5e007fd54c7492e896fc04659927",
+      "relative_path": "检测报告/超声诊断仪检测报告.txt",
+      "original_name": "超声诊断仪检测报告.txt",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.product_test_report",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.product_test_report",
+          "reason": "rule_score=0.641; matched=检测,产品,报告,测报"
+        },
+        {
+          "category_id": "doc.medical_device_operating_license",
+          "reason": "rule_score=0.093; matched=医疗,器械,疗器,编号"
+        },
+        {
+          "category_id": "doc.purchase_contract",
+          "reason": "rule_score=0.045; matched=设备,备采,采购"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "s1",
+        "summary",
+        "document_type",
+        "domain",
+        "entities.organizations",
+        "entities.products",
+        "entities.models"
+      ],
+      "rationale": "结构化规则基线：类别「产品检测报告」score=0.641，与次优差距=0.610，命中词=检测,产品,报告,测报。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.6406,
+              "matched": [
+                "检测",
+                "产品",
+                "报告",
+                "测报"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.0931,
+              "matched": [
+                "医疗",
+                "器械",
+                "疗器",
+                "编号"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "产品",
+                "品检",
+                "报告",
+                "检测"
+              ]
+            },
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.045,
+              "matched": [
+                "设备",
+                "备采",
+                "采购"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "报告",
+                "检测",
+                "测报"
+              ]
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.0311,
+              "matched": [
+                "设备",
+                "医疗",
+                "疗设"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.0285,
+              "matched": [
+                "编号",
+                "结果",
+                "采购",
+                "信息"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "报告",
+                "检测",
+                "测报"
+              ]
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.0206,
+              "matched": [
+                "结论",
+                "采购",
+                "信息",
+                "记录"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "报告",
+                "检测",
+                "测报"
+              ]
+            }
+          ],
+          "margin": 0.6095
+        },
+        "confirmed_by": "batch"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "678150ded009457f9bac487730662a72",
+      "relative_path": "资质/医疗器械经营许可证.txt",
+      "original_name": "医疗器械经营许可证.txt",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.medical_device_operating_license",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.medical_device_operating_license",
+          "reason": "rule_score=0.761; matched=经营,许可,可证,医疗"
+        },
+        {
+          "category_id": "doc.product_test_report",
+          "reason": "rule_score=0.082; matched=医疗,器械,疗器,项目"
+        },
+        {
+          "category_id": "doc.business_license",
+          "reason": "rule_score=0.055; matched=企业,经营,证明,明企"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "s1",
+        "document_type",
+        "original_name",
+        "entities.organizations",
+        "entities.persons",
+        "business_purpose",
+        "dates.issue_date"
+      ],
+      "rationale": "结构化规则基线：类别「医疗器械经营许可证」score=0.761，与次优差距=0.721，命中词=经营,许可,可证,医疗。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.7615,
+              "matched": [
+                "经营",
+                "许可",
+                "可证",
+                "医疗"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0815,
+              "matched": [
+                "医疗",
+                "器械",
+                "疗器",
+                "项目"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "可证",
+                "许可"
+              ]
+            },
+            {
+              "category_id": "doc.business_license",
+              "score": 0.0547,
+              "matched": [
+                "企业",
+                "经营",
+                "证明",
+                "明企"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "医疗",
+                "可证",
+                "器械",
+                "械经"
+              ]
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.0403,
+              "matched": [
+                "设备",
+                "范围",
+                "医疗",
+                "疗设"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.0219,
+              "matched": [
+                "设备",
+                "采购"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.0144,
+              "matched": [
+                "范围",
+                "采购",
+                "日期",
+                "编号"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.7212
+        },
+        "confirmed_by": "batch"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "01cb3e4fa8d94396a41bd2766f791fb9",
+      "relative_path": "资质/营业执照.txt",
+      "original_name": "营业执照.txt",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.business_license",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.business_license",
+          "reason": "rule_score=0.524; matched=业执,执照,营业,企业"
+        },
+        {
+          "category_id": "doc.medical_device_operating_license",
+          "reason": "rule_score=0.035; matched=日期,企业,证照,质证"
+        },
+        {
+          "category_id": "doc.procurement_announcement",
+          "reason": "rule_score=0.029; matched=日期,主体,信息"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "s1",
+        "original_name",
+        "document_type",
+        "domain",
+        "relative_path",
+        "summary",
+        "business_purpose"
+      ],
+      "rationale": "结构化规则基线：类别「营业执照」score=0.524，与次优差距=0.495，命中词=业执,执照,营业,企业。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.business_license",
+              "score": 0.5241,
+              "matched": [
+                "业执",
+                "执照",
+                "营业",
+                "企业"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.0353,
+              "matched": [
+                "日期",
+                "企业",
+                "证照",
+                "质证"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "业执",
+                "执照",
+                "营业"
+              ]
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.0289,
+              "matched": [
+                "日期",
+                "主体",
+                "信息"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.024,
+              "matched": [
+                "主体",
+                "会信",
+                "信息"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0082,
+              "matched": [
+                "日期"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.0041,
+              "matched": [
+                "责任"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.4952
+        },
+        "confirmed_by": "batch"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "9d4d0bcaea574f519527388baa815aa4",
+      "relative_path": "采购/招标公告.txt",
+      "original_name": "招标公告.txt",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.procurement_announcement",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.procurement_announcement",
+          "reason": "rule_score=0.278; matched=采购,公告,招标,标公"
+        },
+        {
+          "category_id": "doc.purchase_contract",
+          "reason": "rule_score=0.198; matched=采购,设备,备采,金额"
+        },
+        {
+          "category_id": "doc.meeting_minutes",
+          "reason": "rule_score=0.062; matched=采购,购项,项目"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "s1",
+        "document_type",
+        "original_name",
+        "domain",
+        "relative_path",
+        "business_purpose",
+        "entities.organizations"
+      ],
+      "rationale": "结构化规则基线：类别「采购公告」score=0.278，与次优差距=0.232，命中词=采购,公告,招标,标公。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.2782,
+              "matched": [
+                "采购",
+                "公告",
+                "招标",
+                "标公"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.1983,
+              "matched": [
+                "采购",
+                "设备",
+                "备采",
+                "金额"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "公告"
+              ]
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.0617,
+              "matched": [
+                "采购",
+                "购项",
+                "项目"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "公告"
+              ]
+            },
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.0462,
+              "matched": [
+                "医疗"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.0455,
+              "matched": [
+                "设备",
+                "金额",
+                "医疗",
+                "疗设"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0131,
+              "matched": [
+                "医疗",
+                "项目"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.232
+        },
+        "confirmed_by": "batch"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "b105b19ea18544f8b5c55e0c2cb742de",
+      "relative_path": "重复/设备采购合同副本.docx",
+      "original_name": "设备采购合同副本.docx",
+      "file_status": "PROFILED",
+      "kind": "file",
+      "category_id": "doc.purchase_contract",
+      "review_state": "USER_CONFIRMED",
+      "needs_review": false,
+      "review_reasons": [],
+      "candidates": [
+        {
+          "category_id": "doc.purchase_contract",
+          "reason": "rule_score=0.503; matched=采购,合同,购合,设备"
+        },
+        {
+          "category_id": "doc.maintenance_contract",
+          "reason": "rule_score=0.179; matched=合同,设备,金额,医疗"
+        },
+        {
+          "category_id": "doc.procurement_announcement",
+          "reason": "rule_score=0.163; matched=采购,编号"
+        }
+      ],
+      "evidence_refs": [
+        "title",
+        "s1",
+        "document_type",
+        "domain",
+        "identifiers.contract_number",
+        "s2",
+        "entities.organizations",
+        "s3"
+      ],
+      "rationale": "结构化规则基线：类别「采购合同」score=0.503，与次优差距=0.324，命中词=采购,合同,购合,设备。",
+      "source": "RULE",
+      "server_fields": {
+        "rule": {
+          "eligible": true,
+          "scores": [
+            {
+              "category_id": "doc.purchase_contract",
+              "score": 0.5029,
+              "matched": [
+                "采购",
+                "合同",
+                "购合",
+                "设备"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.maintenance_contract",
+              "score": 0.1786,
+              "matched": [
+                "合同",
+                "设备",
+                "金额",
+                "医疗"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            },
+            {
+              "category_id": "doc.procurement_announcement",
+              "score": 0.163,
+              "matched": [
+                "采购",
+                "编号"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同"
+              ]
+            },
+            {
+              "category_id": "doc.medical_device_operating_license",
+              "score": 0.0741,
+              "matched": [
+                "医疗",
+                "编号"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同",
+                "购合",
+                "采购"
+              ]
+            },
+            {
+              "category_id": "doc.meeting_minutes",
+              "score": 0.0578,
+              "matched": [
+                "采购"
+              ],
+              "excluded": true,
+              "exclude_overlap": [
+                "合同"
+              ]
+            },
+            {
+              "category_id": "doc.product_test_report",
+              "score": 0.0232,
+              "matched": [
+                "型号",
+                "医疗",
+                "编号"
+              ],
+              "excluded": false,
+              "exclude_overlap": []
+            }
+          ],
+          "margin": 0.3243
+        },
+        "user_override": {
+          "category_id": "doc.purchase_contract",
+          "previous_category_id": "doc.purchase_contract",
+          "actor": "local-user"
+        },
+        "confirmed_by": "local-user"
+      },
+      "model": "",
+      "prompt_version": ""
+    },
+    {
+      "file_id": "0dc4ceec8b0b4199a6bb5f4564fd41e3",
+      "relative_path": "链接.txt",
+      "original_name": "链接.txt",
+      "file_status": "EXCLUDED",
+      "kind": "symlink",
+      "category_id": null,
+      "review_state": "SKIPPED",
+      "needs_review": false,
+      "review_reasons": [
+        "NOT_CLASSIFIED:SYMLINK"
+      ],
+      "candidates": [],
+      "evidence_refs": [],
+      "rationale": "非普通文件或已排除/跳过，不参与分类。",
+      "source": "SYSTEM",
+      "server_fields": {
+        "kind": "symlink",
+        "skip_reason": "SYMLINK"
+      },
+      "model": "",
+      "prompt_version": ""
+    }
+  ],
+  "embedding_ablation": {
+    "method_note": "truth = dev-set semantic group; evaluated on items placed in multi-item clusters; coverage reported separately",
+    "structured": {
+      "coverage": {
+        "total": 15,
+        "in_clusters": 10,
+        "isolated": 5,
+        "unclustered": 0
+      },
+      "clusters": [
+        {
+          "cluster_id": "c01",
+          "size": 8,
+          "members": [
+            "45f1d21e1a4340579670b1e2eed46785",
+            "6916c80424694a01b7eca58a450e12d6",
+            "57e442e179dc4de19e2090a22c314d9b",
+            "0e6d246c50364a878c99ebe7ad35174d",
+            "b72dff5ec9ee462b89b565d939eceaed",
+            "0f151edacddd4be48d5d1772b8d5646e",
+            "9d4d0bcaea574f519527388baa815aa4",
+            "b105b19ea18544f8b5c55e0c2cb742de"
+          ]
+        },
+        {
+          "cluster_id": "c02",
+          "size": 2,
+          "members": [
+            "868f7c293bf1446eb28f2bf12f8a0ab4",
+            "271e5e007fd54c7492e896fc04659927"
+          ]
+        }
+      ],
+      "isolated_count": 5,
+      "pairwise": {
+        "items": 10,
+        "tp": 12,
+        "fp": 17,
+        "fn": 0,
+        "pairwise_precision": 0.4138,
+        "pairwise_recall": 1.0,
+        "pairwise_f1": 0.5854
+      },
+      "purity": {
+        "items": 10,
+        "classified": 10,
+        "coverage": 1.0,
+        "correct_after_majority_mapping": 7,
+        "purity_accuracy_all": 0.7,
+        "purity_accuracy_classified": 0.7,
+        "category_to_truth_majority": {
+          "c01": "contract",
+          "c02": "test_report"
+        }
+      }
+    },
+    "local_hash_embedding": {
+      "coverage": {
+        "total": 15,
+        "in_clusters": 10,
+        "isolated": 5,
+        "unclustered": 0
+      },
+      "clusters": [
+        {
+          "cluster_id": "e02",
+          "size": 8,
+          "members": [
+            "57e442e179dc4de19e2090a22c314d9b",
+            "0e6d246c50364a878c99ebe7ad35174d",
+            "b72dff5ec9ee462b89b565d939eceaed",
+            "0f151edacddd4be48d5d1772b8d5646e",
+            "868f7c293bf1446eb28f2bf12f8a0ab4",
+            "271e5e007fd54c7492e896fc04659927",
+            "9d4d0bcaea574f519527388baa815aa4",
+            "b105b19ea18544f8b5c55e0c2cb742de"
+          ]
+        },
+        {
+          "cluster_id": "e01",
+          "size": 2,
+          "members": [
+            "45f1d21e1a4340579670b1e2eed46785",
+            "6916c80424694a01b7eca58a450e12d6"
+          ]
+        }
+      ],
+      "isolated_count": 5,
+      "pairwise": {
+        "items": 10,
+        "tp": 12,
+        "fp": 17,
+        "fn": 0,
+        "pairwise_precision": 0.4138,
+        "pairwise_recall": 1.0,
+        "pairwise_f1": 0.5854
+      },
+      "purity": {
+        "items": 10,
+        "classified": 10,
+        "coverage": 1.0,
+        "correct_after_majority_mapping": 7,
+        "purity_accuracy_all": 0.7,
+        "purity_accuracy_classified": 0.7,
+        "category_to_truth_majority": {
+          "e02": "contract",
+          "e01": "meeting_minutes"
+        }
+      }
+    },
+    "remote_embedding": {
+      "status": "NOT_RUN",
+      "reason": "EMBEDDING_DISABLED"
+    },
+    "decision": {
+      "embedding_enabled_default": false,
+      "remote_reason": "EMBEDDING_DISABLED",
+      "structured_pairwise_f1": 0.5854,
+      "local_hash_pairwise_f1": 0.5854,
+      "structured_purity_classified": 0.7,
+      "local_hash_purity_classified": 0.7,
+      "decision": "KEEP_EMBEDDING_DISABLED"
+    }
+  },
+  "error_analysis": {
+    "file_status": {
+      "Demo.app": {
+        "status": "SKIPPED",
+        "error": null,
+        "skip_reason": "PACKAGE_DIRECTORY"
+      },
+      "坏件/broken.docx": {
+        "status": "ERROR",
+        "error": "EXTRACT_FAILED:EXTRACTOR_ERROR:FileConversionException:File conversion failed after 1 attempts:\n - DocxConverter threw BadZipFile with message: File is not a zip file\n",
+        "skip_reason": null
+      },
+      "链接.txt": {
+        "status": "EXCLUDED",
+        "error": null,
+        "skip_reason": "SYMLINK"
+      }
+    },
+    "metadata_only_or_unknown_profiles": [
+      {
+        "relative_path": "归档/资料.zip",
+        "basis": "METADATA",
+        "extraction_method": "metadata",
+        "extraction_status": "METADATA_ONLY"
+      },
+      {
+        "relative_path": "旧版/legacy_zh.doc",
+        "basis": "METADATA",
+        "extraction_method": "metadata",
+        "extraction_status": "METADATA_ONLY"
+      },
+      {
+        "relative_path": "未知/blob.xyz",
+        "basis": "METADATA",
+        "extraction_method": "metadata",
+        "extraction_status": "UNKNOWN"
+      }
+    ],
+    "needs_review_before_resolution": [
+      {
+        "relative_path": "合同/设备采购合同.docx",
+        "review_reasons": [
+          "NAME_COLLISION"
+        ],
+        "category_id": "doc.purchase_contract"
+      },
+      {
+        "relative_path": "坏件/broken.docx",
+        "review_reasons": [
+          "PARSE_FAILED"
+        ],
+        "category_id": null
+      },
+      {
+        "relative_path": "归档/资料.zip",
+        "review_reasons": [
+          "仅有压缩包名称、文件类型和概要，没有内部文件清单、标题或正文，无法核验分类条件。",
+          "候选规则命中内容为泛化词，不能证明检测报告、会议纪要或采购公告属性。",
+          "压缩包内容可能包含多个异质文档，当前无法确定整体主类别或主要文档类型。",
+          "METADATA_ONLY_INFERENCE",
+          "NO_RELIABLE_CATEGORY"
+        ],
+        "category_id": null
+      },
+      {
+        "relative_path": "旧版/legacy_zh.doc",
+        "review_reasons": [
+          "缺少可读取的正文、页面预览或内容提取结果。",
+          "现有元数据及通用文件名无法识别文档具体业务属性。",
+          "候选匹配未提供各纳入规则所需的实质内容，现有证据不足以确认或排除相应类别。",
+          "METADATA_ONLY_INFERENCE",
+          "NO_RELIABLE_CATEGORY"
+        ],
+        "category_id": null
+      },
+      {
+        "relative_path": "未知/blob.xyz",
+        "review_reasons": [
+          "文件类型检测结果为 unknown，且没有可分析正文。",
+          "原始标题“blob.xyz”不包含可识别的文档类型或业务语义。",
+          "候选评分依赖通用词，未提供满足任一类别纳入规则的具体证据。",
+          "METADATA_ONLY_INFERENCE",
+          "LOW_EVIDENCE",
+          "NO_RELIABLE_CATEGORY"
+        ],
+        "category_id": null
+      },
+      {
+        "relative_path": "重复/设备采购合同副本.docx",
+        "review_reasons": [
+          "NAME_COLLISION"
+        ],
+        "category_id": "doc.purchase_contract"
+      }
+    ],
+    "model_failures": [],
+    "dropped_evidence_refs": [],
+    "rule_vs_model_disagreement": [
+      {
+        "relative_path": "归档/资料.zip",
+        "rule_category": "doc.product_test_report",
+        "rule_state": "NEEDS_REVIEW",
+        "model_category": null,
+        "model_state": "NEEDS_REVIEW"
+      },
+      {
+        "relative_path": "旧版/legacy_zh.doc",
+        "rule_category": "doc.product_test_report",
+        "rule_state": "NEEDS_REVIEW",
+        "model_category": null,
+        "model_state": "NEEDS_REVIEW"
+      },
+      {
+        "relative_path": "未知/blob.xyz",
+        "rule_category": "doc.product_test_report",
+        "rule_state": "NEEDS_REVIEW",
+        "model_category": null,
+        "model_state": "NEEDS_REVIEW"
+      }
+    ],
+    "llm_summary": {
+      "this_invocation": {
+        "since_utc": "2026-12-22T06:08:09+00:00",
+        "by_kind": {
+          "taxonomy": {
+            "calls": 1,
+            "ok": 1,
+            "failed": 0,
+            "prompt_tokens": 4460,
+            "completion_tokens": 4846,
+            "total_tokens": 9306,
+            "latency_s_total": 194.3,
+            "latency_s_max": 194.3
+          },
+          "classify_file": {
+            "calls": 3,
+            "ok": 3,
+            "failed": 0,
+            "prompt_tokens": 5976,
+            "completion_tokens": 4564,
+            "total_tokens": 10540,
+            "latency_s_total": 46.7,
+            "latency_s_max": 19.7
+          }
+        },
+        "errors": []
+      }
+    },
+    "taxonomy_generation_attempts_this_invocation": 1
+  },
+  "status": "PASS",
+  "summary": {
+    "analysis_ready": "PASS",
+    "taxonomy_contract": "PASS",
+    "taxonomy_confirm_idempotent": "PASS",
+    "labels_and_clusters_cover_all": "PASS",
+    "decision_contract_all_files": "PASS",
+    "review_batch_and_exceptions": "PASS",
+    "naming_and_plan_draft": "PASS",
+    "preview_read_only_no_side_effects": "PASS",
+    "embedding_gate_default_disabled": "PASS"
+  }
+}

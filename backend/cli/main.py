@@ -56,6 +56,50 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_pm = sub.add_parser("prompts", help="list versioned prompt resources")
     p_pm.add_argument("--json", action="store_true")
+
+    # ---- P2: taxonomy / classify / review / naming / plan (still analysis-only) ----
+    p_tx = sub.add_parser("taxonomy", help="generate, show, edit or confirm the taxonomy draft")
+    p_tx.add_argument("--task", required=True)
+    p_tx.add_argument("--generate", action="store_true", help="ask the P02 model for a new taxonomy draft")
+    p_tx.add_argument("--version", type=int, default=None, help="show a specific taxonomy version")
+    p_tx.add_argument("--edit", default=None, metavar="JSON_FILE", help="JSON edits (path or '-' for stdin)")
+    p_tx.add_argument("--confirm", type=int, default=None, metavar="VERSION", help="confirm a taxonomy version")
+    p_tx.add_argument("--expected-revision", type=int, default=None)
+    p_tx.add_argument("--json", action="store_true")
+
+    p_cl = sub.add_parser("classify", help="classify files under the confirmed taxonomy (rule baseline + P03 review)")
+    p_cl.add_argument("--task", required=True)
+    p_cl.add_argument("--no-model", action="store_true", help="rule baseline only; never calls the remote model")
+    p_cl.add_argument("--force", action="store_true", help="recompute even user-confirmed/skipped decisions")
+    p_cl.add_argument("--json", action="store_true")
+
+    p_rv = sub.add_parser("review", help="inspect the review queue, batch-confirm ordinary items or resolve exceptions")
+    p_rv.add_argument("--task", required=True)
+    p_rv.add_argument("--queue", action="store_true", help="list NEEDS_REVIEW items")
+    p_rv.add_argument("--confirm-all", action="store_true", help="batch confirm all PROPOSED ordinary items")
+    p_rv.add_argument("--file-id", action="append", default=None, help="file id to review (repeatable)")
+    p_rv.add_argument("--action", choices=["confirm", "set_category", "set-category", "skip"], default=None)
+    p_rv.add_argument("--category", default=None, help="category_id for set_category")
+    p_rv.add_argument("--name", default=None, help="optional target name override (single file)")
+    p_rv.add_argument("--expected-revision", type=int, default=None)
+    p_rv.add_argument("--json", action="store_true")
+
+    p_nm = sub.add_parser("naming", help="show or update the naming policy (templates are field whitelists)")
+    p_nm.add_argument("--task", required=True)
+    p_nm.add_argument("--show", action="store_true")
+    p_nm.add_argument("--set", default=None, metavar="JSON_FILE", help="policy JSON (path or '-' for stdin)")
+    p_nm.add_argument("--reset-default", action="store_true", help="create a new version with default templates")
+    p_nm.add_argument("--expected-revision", type=int, default=None)
+    p_nm.add_argument("--json", action="store_true")
+
+    p_pl = sub.add_parser("plan", help="build a frozen OperationPlan DRAFT and preview (never copies files)")
+    p_pl.add_argument("--task", required=True)
+    p_pl.add_argument("--target-root", default=None, help="suggested sibling target directory (must not exist)")
+    p_pl.add_argument("--json", action="store_true")
+
+    p_ps = sub.add_parser("plan-show", help="show a frozen plan snapshot and whether it is stale")
+    p_ps.add_argument("--plan-id", required=True)
+    p_ps.add_argument("--json", action="store_true")
     return parser
 
 
@@ -73,6 +117,230 @@ def _print_analyze_text(result: dict) -> None:
         f"llm: calls={llm['calls']} real={llm['real_calls']} cached={llm['cached_calls']} "
         f"failed={llm['failed_calls']} tokens={llm['total_tokens']}"
     )
+
+
+def _read_json_arg(value: str):
+    if value == "-":
+        return json.loads(sys.stdin.read())
+    with open(value, "r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _print_taxonomy_text(rec: dict) -> None:
+    tx = rec["taxonomy"]
+    print(f"taxonomy: {tx['taxonomy_id']}  version={tx['version']}  status={rec['status']}")
+    print(f"primary_dimension: {tx['primary_dimension']}  categories={len(tx['categories'])}  unresolved={len(tx['unresolved_file_ids'])}")
+    print(f"rationale: {tx['rationale']}")
+    for c in tx["categories"]:
+        parent = f" parent={c['parent_id']}" if c.get("parent_id") else ""
+        print(f"  - {c['category_id']}: {c['name']}{parent}  reps={len(c.get('representative_file_ids', []))}")
+
+
+def _print_plan_text(out: dict) -> None:
+    pv = out["preview"]
+    print(f"plan: {pv['plan_id']}  revision={pv['revision']}  status={pv['validation_status']}  digest={pv['digest']}")
+    print(f"source_root: {pv['source_root']}")
+    print(f"target_root: {pv['target_root']}  (exists={pv.get('target_exists')})")
+    print(
+        f"files={pv['files_total']} COPY={pv['copy_count']} SKIP={pv['skip_count']} "
+        f"bytes_to_copy={pv['bytes_to_copy']} outcome={pv['outcome']} no_operation={pv['no_operation']}"
+    )
+    if pv.get("skip_by_reason"):
+        print(f"skip_by_reason: {pv['skip_by_reason']}")
+    for c in pv.get("conflicts", []):
+        print(f"conflict: {c.get('type')} {c.get('file_id')} {c.get('message')}")
+    entries = pv.get("entries") or out.get("plan", {}).get("entries", [])
+    for e in entries:
+        if e["operation"] == "COPY":
+            print(f"  COPY {e['source_rel']} -> {e['target_rel']}")
+        else:
+            print(f"  SKIP {e['source_rel']} ({e.get('skip_reason')})")
+    print("note: this is a draft preview only; no target directory was created and nothing was copied.")
+
+
+def _handle_p2(args, cfg, store) -> int:
+    from backend.classification.classify import decision_counts, decisions_with_files
+    from backend.classification.errors import ClassificationError
+
+    cmd = args.command
+    if cmd == "plan-show":
+        from backend.planning.plan import plan_preview
+
+        pv = plan_preview(store, args.plan_id)
+        if args.json:
+            print(json.dumps(pv, ensure_ascii=False, indent=2))
+        else:
+            _print_plan_text({"plan": pv["frozen_plan"], "preview": pv})
+            print(f"stale={pv['stale']}  is_latest_plan={pv['is_latest_plan']}  task_revision_now={pv['task_revision_now']}")
+        return 0
+
+    task = store.get_task(args.task)
+    if task is None:
+        raise ClassificationError("TASK_NOT_FOUND", f"unknown task: {args.task}")
+
+    if cmd == "taxonomy":
+        from backend.classification.taxonomy import confirm_taxonomy, edit_taxonomy, generate_taxonomy
+
+        if args.generate:
+            res = generate_taxonomy(store, cfg, args.task)
+            if args.json:
+                print(json.dumps(res, ensure_ascii=False, indent=2))
+            else:
+                _print_taxonomy_text(res["taxonomy"])
+                print(f"revision: {res['revision']}  clusters={len(res['clusters'].get('clusters', []))}")
+            return 0
+        if args.edit is not None:
+            payload = _read_json_arg(args.edit)
+            if not isinstance(payload, dict):
+                raise ClassificationError("INVALID_REQUEST", "taxonomy edit payload must be a JSON object")
+            rev = args.expected_revision if args.expected_revision is not None else int(task["revision"])
+            res = edit_taxonomy(
+                store, cfg, args.task,
+                expected_revision=rev,
+                primary_dimension=payload.get("primary_dimension"),
+                rationale=payload.get("rationale"),
+                categories=payload.get("categories"),
+                unresolved_file_ids=payload.get("unresolved_file_ids"),
+            )
+            if args.json:
+                print(json.dumps(res, ensure_ascii=False, indent=2))
+            else:
+                _print_taxonomy_text(res["taxonomy"])
+                print(f"revision: {res['revision']}")
+            return 0
+        if args.confirm is not None:
+            rev = args.expected_revision if args.expected_revision is not None else int(task["revision"])
+            res = confirm_taxonomy(store, cfg, args.task, expected_revision=rev, version=args.confirm)
+            if args.json:
+                print(json.dumps(res, ensure_ascii=False, indent=2))
+            else:
+                _print_taxonomy_text(res["taxonomy"])
+                print(f"revision: {res['revision']}  already_confirmed={res['already_confirmed']}")
+            return 0
+        rec = store.get_taxonomy_version(args.task, args.version) if args.version is not None else store.latest_taxonomy(args.task)
+        if rec is None:
+            raise ClassificationError("TAXONOMY_NOT_FOUND", "no taxonomy version found for this task")
+        payload = {"record": rec, "decisions": decision_counts(store.list_decisions(args.task, rec["id"]))}
+        if args.json:
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+        else:
+            _print_taxonomy_text(rec)
+            print(f"decisions: {payload['decisions']}")
+        return 0
+
+    if cmd == "classify":
+        from backend.classification.classify import classify_task
+
+        res = classify_task(store, cfg, args.task, use_model=not args.no_model, force=args.force)
+        rows = decisions_with_files(store, args.task, res["taxonomy_id"])
+        payload = {**{k: v for k, v in res.items() if k != "names"}, "decisions": rows}
+        if args.json:
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+        else:
+            print(f"taxonomy: {res['taxonomy_id']} v{res['taxonomy_version']}  revision={res['revision']}")
+            print(f"counts: {res['counts']}")
+            print(f"run: {res['run']}")
+            for r in rows:
+                print(
+                    f"  {r['review_state']:<14} {r['relative_path']} -> {r['category_id']} "
+                    f"[{r['source']}] {','.join(r['review_reasons'])}"
+                )
+        return 0
+
+    if cmd == "review":
+        from backend.classification.review import batch_confirm, review_file, review_queue
+
+        if args.queue:
+            q = review_queue(store, args.task)
+            if args.json:
+                print(json.dumps({"count": len(q), "queue": q}, ensure_ascii=False, indent=2))
+            else:
+                print(f"needs_review: {len(q)}")
+                for r in q:
+                    print(f"  {r['file_id']}  {r['relative_path']}  reasons={r['review_reasons']}")
+            return 0
+        if args.confirm_all:
+            rows = decisions_with_files(store, args.task)
+            ids = [r["file_id"] for r in rows if r["review_state"] == "PROPOSED"]
+            if not ids:
+                payload = {"confirmed": 0, "noop_already_confirmed": 0, "revision": int(task["revision"]), "note": "no proposed items"}
+            else:
+                rev = args.expected_revision if args.expected_revision is not None else int(task["revision"])
+                payload = batch_confirm(store, cfg, args.task, ids, expected_revision=rev)
+            if args.json:
+                print(json.dumps(payload, ensure_ascii=False, indent=2))
+            else:
+                print(f"confirmed={payload['confirmed']} noop={payload.get('noop_already_confirmed', 0)} revision={payload['revision']}")
+            return 0
+        if args.file_id and args.action:
+            if args.name is not None and len(args.file_id) > 1:
+                raise ClassificationError("INVALID_REQUEST", "--name can only be used with a single --file-id")
+            results = []
+            rev = args.expected_revision if args.expected_revision is not None else int(store.get_task(args.task)["revision"])
+            for idx, fid in enumerate(args.file_id):
+                if idx > 0:
+                    rev = int(store.get_task(args.task)["revision"])
+                results.append(
+                    review_file(
+                        store, cfg, args.task, fid,
+                        expected_revision=rev,
+                        action=args.action,
+                        category_id=args.category,
+                        name=args.name,
+                    )
+                )
+            payload = {"results": results, "revision": results[-1]["revision"]}
+            if args.json:
+                print(json.dumps(payload, ensure_ascii=False, indent=2))
+            else:
+                for r in results:
+                    d = r["decision"]
+                    print(f"{r['file_id']}: {d['review_state']} category={d.get('category_id')} reasons={d['review_reasons']} rev={r['revision']}")
+            return 0
+        rows = decisions_with_files(store, args.task)
+        payload = {"counts": decision_counts(rows), "queue": [r for r in rows if r["review_state"] == "NEEDS_REVIEW"]}
+        if args.json:
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+        else:
+            print(f"counts: {payload['counts']}")
+            for r in payload["queue"]:
+                print(f"  待审 {r['relative_path']}  {r['review_reasons']}")
+        return 0
+
+    if cmd == "naming":
+        from backend.naming.policy import default_policy_dict, ensure_naming_policy, set_naming_policy
+
+        if args.set is not None or args.reset_default:
+            payload_in = default_policy_dict(cfg) if args.reset_default else _read_json_arg(args.set)
+            if not isinstance(payload_in, dict):
+                raise ClassificationError("INVALID_REQUEST", "naming policy payload must be a JSON object")
+            rev = args.expected_revision if args.expected_revision is not None else int(task["revision"])
+            res = set_naming_policy(store, cfg, args.task, expected_revision=rev, payload=payload_in)
+            if args.json:
+                print(json.dumps(res, ensure_ascii=False, indent=2))
+            else:
+                print(f"naming policy version {res['policy']['version']} saved; revision={res['revision']}")
+            return 0
+        pol = ensure_naming_policy(store, cfg, args.task)
+        if args.json:
+            print(json.dumps({"policy": pol}, ensure_ascii=False, indent=2))
+        else:
+            print(f"naming policy version {pol['version']}  separator={pol['separator']!r}  limits={pol['limits']}")
+            for k, fields in pol["templates"].items():
+                print(f"  {k}: {' + '.join(fields)}")
+        return 0
+
+    if cmd == "plan":
+        from backend.planning.plan import build_plan_draft
+
+        res = build_plan_draft(store, cfg, args.task, target_root=args.target_root)
+        if args.json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            _print_plan_text(res)
+        return 0
+
+    raise ClassificationError("INVALID_COMMAND", f"unknown command: {cmd}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -123,6 +391,23 @@ def main(argv: list[str] | None = None) -> int:
     cfg = load_config(args.config)
     store = Store(cfg.db_path)
     try:
+        if args.command in ("taxonomy", "classify", "review", "naming", "plan", "plan-show"):
+            from backend.classification.errors import ClassificationError
+            from backend.llm.provider import LLMError
+
+            try:
+                return _handle_p2(args, cfg, store)
+            except ClassificationError as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                if getattr(args, "json", False):
+                    print(json.dumps(exc.to_dict(), ensure_ascii=False))
+                return 2
+            except LLMError as exc:
+                print(f"error: {exc.code}: {exc}", file=sys.stderr)
+                if getattr(args, "json", False):
+                    print(json.dumps({"code": exc.code, "message": str(exc)}, ensure_ascii=False))
+                return 2
+
         if args.command == "analyze":
             from backend.pipeline.analyze import TaskError, analyze_task, create_task
 

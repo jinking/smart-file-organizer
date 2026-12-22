@@ -390,6 +390,373 @@ class Store:
         d["real_calls"] = d["calls"] - d["cached_calls"]
         return d
 
+    # ------------------------------------------------------------- P2 helpers
+    def bump_task_revision(self, task_id: str, phase: str | None = None) -> int:
+        """Increment the task revision for any change that affects the plan."""
+        now = utc_now()
+        if phase is not None:
+            self.conn.execute(
+                "UPDATE tasks SET revision = revision + 1, phase = ?, updated_at = ? WHERE id = ?",
+                (phase, now, task_id),
+            )
+        else:
+            self.conn.execute(
+                "UPDATE tasks SET revision = revision + 1, updated_at = ? WHERE id = ?", (now, task_id)
+            )
+        self.conn.commit()
+        row = self.conn.execute("SELECT revision FROM tasks WHERE id = ?", (task_id,)).fetchone()
+        return int(row["revision"]) if row else 0
+
+    def set_task_phase(self, task_id: str, phase: str) -> None:
+        self.conn.execute(
+            "UPDATE tasks SET phase = ?, updated_at = ? WHERE id = ?", (phase, utc_now(), task_id)
+        )
+        self.conn.commit()
+
+    # ------------------------------------------------------------- taxonomies
+    def save_taxonomy(
+        self,
+        *,
+        taxonomy_id: str,
+        task_id: str,
+        version: int,
+        status: str,
+        taxonomy: dict[str, Any],
+        input_digest: str = "",
+        validation: dict[str, Any] | None = None,
+        model: str = "",
+        prompt_version: str = "",
+        schema_version: str = "",
+    ) -> dict[str, Any]:
+        now = utc_now()
+        self.conn.execute(
+            """INSERT INTO taxonomies (id, task_id, version, status, primary_dimension, rationale,
+                                       taxonomy_json, input_digest, validation_json, model,
+                                       prompt_version, schema_version, created_at, confirmed_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                taxonomy_id,
+                task_id,
+                version,
+                status,
+                taxonomy.get("primary_dimension", ""),
+                taxonomy.get("rationale", ""),
+                json.dumps(taxonomy, ensure_ascii=False),
+                input_digest,
+                json.dumps(validation or {}, ensure_ascii=False),
+                model,
+                prompt_version,
+                schema_version,
+                now,
+                now if status == "CONFIRMED" else None,
+            ),
+        )
+        self.conn.commit()
+        return self.get_taxonomy(taxonomy_id)  # type: ignore[return-value]
+
+    def _taxonomy_row(self, row: Any) -> dict[str, Any] | None:
+        d = _row(row)
+        if d is None:
+            return None
+        return {
+            "id": d["id"],
+            "task_id": d["task_id"],
+            "version": d["version"],
+            "status": d["status"],
+            "primary_dimension": d["primary_dimension"],
+            "rationale": d["rationale"],
+            "taxonomy": json.loads(d["taxonomy_json"]),
+            "input_digest": d["input_digest"],
+            "validation": json.loads(d["validation_json"]),
+            "model": d["model"],
+            "prompt_version": d["prompt_version"],
+            "schema_version": d["schema_version"],
+            "created_at": d["created_at"],
+            "confirmed_at": d["confirmed_at"],
+        }
+
+    def get_taxonomy(self, taxonomy_id: str) -> dict[str, Any] | None:
+        row = self.conn.execute("SELECT * FROM taxonomies WHERE id = ?", (taxonomy_id,)).fetchone()
+        return self._taxonomy_row(row)
+
+    def get_taxonomy_version(self, task_id: str, version: int) -> dict[str, Any] | None:
+        row = self.conn.execute(
+            "SELECT * FROM taxonomies WHERE task_id = ? AND version = ?", (task_id, version)
+        ).fetchone()
+        return self._taxonomy_row(row)
+
+    def latest_taxonomy(self, task_id: str) -> dict[str, Any] | None:
+        row = self.conn.execute(
+            "SELECT * FROM taxonomies WHERE task_id = ? ORDER BY version DESC LIMIT 1", (task_id,)
+        ).fetchone()
+        return self._taxonomy_row(row)
+
+    def confirmed_taxonomy(self, task_id: str) -> dict[str, Any] | None:
+        latest = self.latest_taxonomy(task_id)
+        if latest is not None and latest["status"] == "CONFIRMED":
+            return latest
+        return None
+
+    def list_taxonomies(self, task_id: str) -> list[dict[str, Any]]:
+        rows = self.conn.execute(
+            "SELECT * FROM taxonomies WHERE task_id = ? ORDER BY version", (task_id,)
+        ).fetchall()
+        return [self._taxonomy_row(r) for r in rows]  # type: ignore[misc]
+
+    def supersede_taxonomies(self, task_id: str, *, keep_version: int | None = None) -> None:
+        sql = "UPDATE taxonomies SET status = 'SUPERSEDED' WHERE task_id = ? AND status != 'SUPERSEDED'"
+        params: list[Any] = [task_id]
+        if keep_version is not None:
+            sql += " AND version != ?"
+            params.append(keep_version)
+        self.conn.execute(sql, params)
+        self.conn.commit()
+
+    def confirm_taxonomy_row(self, taxonomy_id: str) -> None:
+        self.conn.execute(
+            "UPDATE taxonomies SET status = 'CONFIRMED', confirmed_at = ? WHERE id = ?",
+            (utc_now(), taxonomy_id),
+        )
+        self.conn.commit()
+
+    # --------------------------------------------------------------- decisions
+    def upsert_decision(self, decision: dict[str, Any]) -> None:
+        now = utc_now()
+        self.conn.execute(
+            """INSERT INTO decisions (id, task_id, taxonomy_id, taxonomy_version, file_id, category_id,
+                                       candidates_json, rationale, evidence_refs_json, needs_review,
+                                       review_reasons_json, review_state, source, server_fields_json,
+                                       model, prompt_version, created_at, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+               ON CONFLICT(taxonomy_id, file_id) DO UPDATE SET
+                 category_id=excluded.category_id,
+                 candidates_json=excluded.candidates_json,
+                 rationale=excluded.rationale,
+                 evidence_refs_json=excluded.evidence_refs_json,
+                 needs_review=excluded.needs_review,
+                 review_reasons_json=excluded.review_reasons_json,
+                 review_state=excluded.review_state,
+                 source=excluded.source,
+                 server_fields_json=excluded.server_fields_json,
+                 model=excluded.model,
+                 prompt_version=excluded.prompt_version,
+                 updated_at=excluded.updated_at""",
+            (
+                decision.get("id") or new_id(),
+                decision["task_id"],
+                decision["taxonomy_id"],
+                decision["taxonomy_version"],
+                decision["file_id"],
+                decision.get("category_id"),
+                json.dumps(decision.get("candidates", []), ensure_ascii=False),
+                decision.get("rationale", ""),
+                json.dumps(decision.get("evidence_refs", []), ensure_ascii=False),
+                1 if decision.get("needs_review") else 0,
+                json.dumps(decision.get("review_reasons", []), ensure_ascii=False),
+                decision.get("review_state", "NEEDS_REVIEW"),
+                decision.get("source", "RULE"),
+                json.dumps(decision.get("server_fields", {}), ensure_ascii=False),
+                decision.get("model", ""),
+                decision.get("prompt_version", ""),
+                now,
+                now,
+            ),
+        )
+        self.conn.commit()
+
+    def _decision_row(self, row: Any) -> dict[str, Any] | None:
+        d = _row(row)
+        if d is None:
+            return None
+        return {
+            "id": d["id"],
+            "task_id": d["task_id"],
+            "taxonomy_id": d["taxonomy_id"],
+            "taxonomy_version": d["taxonomy_version"],
+            "file_id": d["file_id"],
+            "category_id": d["category_id"],
+            "candidates": json.loads(d["candidates_json"]),
+            "rationale": d["rationale"],
+            "evidence_refs": json.loads(d["evidence_refs_json"]),
+            "needs_review": bool(d["needs_review"]),
+            "review_reasons": json.loads(d["review_reasons_json"]),
+            "review_state": d["review_state"],
+            "source": d["source"],
+            "server_fields": json.loads(d["server_fields_json"]),
+            "model": d["model"],
+            "prompt_version": d["prompt_version"],
+            "created_at": d["created_at"],
+            "updated_at": d["updated_at"],
+        }
+
+    def get_decision(self, taxonomy_id: str, file_id: str) -> dict[str, Any] | None:
+        row = self.conn.execute(
+            "SELECT * FROM decisions WHERE taxonomy_id = ? AND file_id = ?", (taxonomy_id, file_id)
+        ).fetchone()
+        return self._decision_row(row)
+
+    def list_decisions(self, task_id: str, taxonomy_id: str) -> list[dict[str, Any]]:
+        rows = self.conn.execute(
+            "SELECT * FROM decisions WHERE task_id = ? AND taxonomy_id = ? ORDER BY file_id",
+            (task_id, taxonomy_id),
+        ).fetchall()
+        return [self._decision_row(r) for r in rows]  # type: ignore[misc]
+
+    # ---------------------------------------------------------- naming policies
+    def _naming_row(self, row: Any) -> dict[str, Any] | None:
+        d = _row(row)
+        if d is None:
+            return None
+        return {
+            "id": d["id"],
+            "task_id": d["task_id"],
+            "version": d["version"],
+            "templates": json.loads(d["templates_json"]),
+            "separator": d["separator"],
+            "fallback_rules": json.loads(d["fallback_rules_json"]),
+            "limits": json.loads(d["limits_json"]),
+            "created_at": d["created_at"],
+        }
+
+    def save_naming_policy(self, policy: dict[str, Any]) -> dict[str, Any]:
+        self.conn.execute(
+            """INSERT INTO naming_policies (id, task_id, version, templates_json, separator,
+                                             fallback_rules_json, limits_json, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                policy.get("id") or new_id(),
+                policy["task_id"],
+                policy["version"],
+                json.dumps(policy["templates"], ensure_ascii=False),
+                policy["separator"],
+                json.dumps(policy.get("fallback_rules", {}), ensure_ascii=False),
+                json.dumps(policy.get("limits", {}), ensure_ascii=False),
+                utc_now(),
+            ),
+        )
+        self.conn.commit()
+        return self.get_naming_policy(policy["task_id"], policy["version"])  # type: ignore[return-value]
+
+    def get_naming_policy(self, task_id: str, version: int) -> dict[str, Any] | None:
+        row = self.conn.execute(
+            "SELECT * FROM naming_policies WHERE task_id = ? AND version = ?", (task_id, version)
+        ).fetchone()
+        return self._naming_row(row)
+
+    def latest_naming_policy(self, task_id: str) -> dict[str, Any] | None:
+        row = self.conn.execute(
+            "SELECT * FROM naming_policies WHERE task_id = ? ORDER BY version DESC LIMIT 1", (task_id,)
+        ).fetchone()
+        return self._naming_row(row)
+
+    # ------------------------------------------------------------------ reviews
+    def add_review(
+        self,
+        *,
+        task_id: str,
+        taxonomy_id: str | None,
+        subject_id: str,
+        action: str,
+        before: dict[str, Any],
+        after: dict[str, Any],
+        actor: str,
+        revision: int,
+    ) -> str:
+        review_id = new_id()
+        self.conn.execute(
+            """INSERT INTO reviews (id, task_id, taxonomy_id, subject_id, action, before_json,
+                                    after_json, actor, revision, timestamp)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                review_id,
+                task_id,
+                taxonomy_id,
+                subject_id,
+                action,
+                json.dumps(before, ensure_ascii=False),
+                json.dumps(after, ensure_ascii=False),
+                actor,
+                revision,
+                utc_now(),
+            ),
+        )
+        self.conn.commit()
+        return review_id
+
+    def list_reviews(self, task_id: str) -> list[dict[str, Any]]:
+        rows = self.conn.execute(
+            "SELECT * FROM reviews WHERE task_id = ? ORDER BY timestamp, rowid", (task_id,)
+        ).fetchall()
+        out = []
+        for r in rows:
+            d = dict(r)
+            out.append(
+                {
+                    "id": d["id"],
+                    "task_id": d["task_id"],
+                    "taxonomy_id": d["taxonomy_id"],
+                    "subject_id": d["subject_id"],
+                    "action": d["action"],
+                    "before": json.loads(d["before_json"]),
+                    "after": json.loads(d["after_json"]),
+                    "actor": d["actor"],
+                    "revision": d["revision"],
+                    "timestamp": d["timestamp"],
+                }
+            )
+        return out
+
+    # -------------------------------------------------------------------- plans
+    def insert_plan(self, plan: dict[str, Any]) -> None:
+        self.conn.execute(
+            """INSERT INTO plans (id, task_id, revision, taxonomy_version, naming_version,
+                                  plan_json, digest, validation_status, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                plan["plan_id"],
+                plan["task_id"],
+                plan["revision"],
+                plan["taxonomy_version"],
+                plan["naming_version"],
+                json.dumps(plan, ensure_ascii=False),
+                plan["digest"],
+                plan["validation_status"],
+                utc_now(),
+            ),
+        )
+        self.conn.commit()
+
+    def _plan_row(self, row: Any) -> dict[str, Any] | None:
+        d = _row(row)
+        if d is None:
+            return None
+        return {
+            "id": d["id"],
+            "task_id": d["task_id"],
+            "revision": d["revision"],
+            "taxonomy_version": d["taxonomy_version"],
+            "naming_version": d["naming_version"],
+            "plan": json.loads(d["plan_json"]),
+            "plan_json": d["plan_json"],
+            "digest": d["digest"],
+            "validation_status": d["validation_status"],
+            "created_at": d["created_at"],
+        }
+
+    def get_plan(self, plan_id: str) -> dict[str, Any] | None:
+        row = self.conn.execute("SELECT * FROM plans WHERE id = ?", (plan_id,)).fetchone()
+        return self._plan_row(row)
+
+    def list_plans(self, task_id: str) -> list[dict[str, Any]]:
+        rows = self.conn.execute(
+            "SELECT * FROM plans WHERE task_id = ? ORDER BY created_at, rowid", (task_id,)
+        ).fetchall()
+        return [self._plan_row(r) for r in rows]  # type: ignore[misc]
+
+    def latest_plan(self, task_id: str) -> dict[str, Any] | None:
+        rows = self.list_plans(task_id)
+        return rows[-1] if rows else None
+
     # ------------------------------------------------------------------ counts
     def task_counts(self, task_id: str) -> dict[str, Any]:
         files = self.list_files(task_id)

@@ -1,0 +1,24 @@
+[p2_verify] resuming existing REVIEW_READY task 1c7e1d16b1d44d3b9a796d82f28c3bb2
+[p2_verify] analysis state=REVIEW_READY by_status={'SKIPPED': 1, 'PROFILED': 15, 'ERROR': 1, 'EXCLUDED': 1}
+[p2_verify] generating taxonomy with real model...
+[p2_verify] taxonomy version=3 categories=7
+[p2_verify] classifying (rule-only run)...
+[p2_verify] classifying (model-assisted run)...
+[p2_verify] model classification counts={'decisions': 18, 'by_review_state': {'PROPOSED': 10, 'SKIPPED': 2, 'NEEDS_REVIEW': 6}, 'by_category': {'doc.business_license': 1, '_unassigned': 6, 'doc.purchase_contract': 4, 'doc.product_test_report': 2, 'doc.meeting_minutes': 2, 'doc.maintenance_contract': 1, 'doc.medical_device_operating_license': 1, 'doc.procurement_announcement': 1}, 'by_source': {'RULE': 12, 'SYSTEM': 3, 'MODEL': 3}, 'needs_review': 6, 'proposed': 10, 'user_confirmed': 0, 'skipped': 2}
+[p2_verify] building naming and plan draft preview...
+[p2_verify] evaluating clustering ablations (structured vs local hashing vs remote gate)...
+{
+  "status": "PASS",
+  "summary": {
+    "analysis_ready": "PASS",
+    "taxonomy_contract": "PASS",
+    "taxonomy_confirm_idempotent": "PASS",
+    "labels_and_clusters_cover_all": "PASS",
+    "decision_contract_all_files": "PASS",
+    "review_batch_and_exceptions": "PASS",
+    "naming_and_plan_draft": "PASS",
+    "preview_read_only_no_side_effects": "PASS",
+    "embedding_gate_default_disabled": "PASS"
+  },
+  "out_dir": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p2_20261222"
+}

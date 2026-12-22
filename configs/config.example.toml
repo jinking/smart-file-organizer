@@ -27,8 +27,10 @@ model = "MiniMax-M3.1-Flash"
 base_url = "https://api.minimaxi.com/v1"
 api_key_env = "MINIMAX_API_KEY"
 input_token_budget = 2500
-max_output_tokens = 8192
-timeout_s = 60.0
+# P2: taxonomy drafts (9-12 categories + reasoning) exceed 8192 completion tokens;
+# 16384 avoids truncated JSON. Taxonomy calls took 110-130 s, so timeout >= 180 s.
+max_output_tokens = 16384
+timeout_s = 180.0
 max_retries = 2
 
 [ocr_cloud]
@@ -38,3 +40,32 @@ token_env = "PADDLEOCR_API_TOKEN"
 timeout_s = 120.0
 poll_interval_s = 2.0
 max_poll_s = 300.0
+
+[classification]
+# P2: structured-feature rule baseline + candidate clustering. Thresholds are
+# experiment values calibrated on the dev set only (never the blind set).
+clustering_threshold = 0.62
+max_clustering_items = 1500
+max_taxonomy_depth = 3
+max_taxonomy_categories = 40
+max_candidates = 3
+rule_min_score = 0.15
+rule_margin = 0.12
+max_payload_profiles = 40
+summary_preview_chars = 180
+
+[embedding]
+# Remote embeddings are opt-in and additionally require the task consent scope
+# remote_embedding. P2 dev comparison kept this disabled (docs/09).
+enabled = false
+provider = "openai_compatible"
+model = ""
+base_url = ""
+api_key_env = "EMBEDDING_API_KEY"
+timeout_s = 30.0
+consent_scope = "remote_embedding"
+local_hash_dim = 256
+
+[naming]
+max_component_length = 120
+max_path_length = 240

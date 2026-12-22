@@ -137,3 +137,72 @@ PDF 文本充分性阈值（初始 100 有效字符 / 5% 乱码）、OCR 页预�
 - **缓存键**：`sha256(内容 SHA-256 + 实际类型 + 解析方法/状态/版本 + 发送内容摘要 + 采样策略 + 提示词版本 + Schema 版本 + 模型/端点/温度/输出预算 + 输入预算 + 隐私策略版本)`。`file_id` 不参与键；命中时服务端重新写入当前 `file_id`。内容相同但路径/名称不同 → 摘要不同 → 不命中。
 - **失败不伪造**：LLM 超时/限流/Schema 两次失败 → 文件 `ERROR` + `MODEL_FAILED:<code>` 并写入 `llm_calls`，不产生画像；OCR 不可用 → 降级 `METADATA_ONLY` 并保留 warning；损坏文档 → `FAILED`。
 - **提示词注入**：文件文本仅作为 JSON payload 的 data 字段发送，系统提示词固定并声明 payload 为不可信数据；模型输出经 Schema（`additionalProperties: false`）与证据校验后才能落库，无法生成 approval/路径/执行指令。
+
+---
+
+## 7. P2 全局分类、审核与命名（2026-12-22）
+
+> 详细验收记录见 [docs/09_P2_CLASSIFICATION.md](docs/09_P2_CLASSIFICATION.md)。
+
+### 7.1 代码模块
+
+| 模块 | 职责 |
+|---|---|
+| `backend/storage/migrations/002_p2.sql` | 新表 `taxonomies` / `decisions` / `naming_policies` / `reviews` / `plans` |
+| `backend/classification/normalize.py` | 标签归一化（同义词合并、保留原始值映射与变更数） |
+| `backend/classification/features.py`、`clustering.py`、`metrics.py` | 结构化特征向量、平均链接层次聚类（`structured-cosine-average-v1`）、pairwise/purity/覆盖指标 |
+| `backend/classification/embeddings.py` | 本地哈希 embedding（离线对照）与 OpenAI 兼容远程 embedding（默认禁用，需同意 + Key） |
+| `backend/classification/taxonomy.py` | P02 生成、Schema/业务校验与一次修复、服务端类别 ID、编辑/合并/拆分、版本与确认、乐观锁 |
+| `backend/classification/classify.py` | 规则基线（叶子类别 + include/exclude 打分 + margin）、P03 模型复核（仅元数据/弃权/冲突项）、证据引用规范化与复核标记、决策落库 |
+| `backend/classification/review.py` | 审核队列、普通项批量确认、异常显式 `set_category` / `skip` / `confirm`、重名处理、`reviews` 审计 |
+| `backend/naming/policy.py`、`naming.py` | 命名策略与确定性命名：字段白名单、缺失回退（不补造）、非法字符清理、扩展名保留、重名稳定 `_02` |
+| `backend/planning/plan.py` | OperationPlan 草稿、规范摘要、目标/冲突校验、`NO_OPERATION`/`PARTIAL`/`READY` 判定；只读 |
+| `scripts/p2_verify.py` | 合成开发集 + 真实模型验收（9 项检查，输出报告与对照物） |
+| `tests/p2/` | 51 项自动化测试（T-09—12、T-20） |
+
+### 7.2 CLI（分析/审核/预览，均不整理文件）
+
+```bash
+# 生成、查看、编辑、确认分类树（编辑文件为 JSON，路径或 '-' 读 stdin）
+.venv/bin/organizer taxonomy --task <task_id> --generate
+.venv/bin/organizer taxonomy --task <task_id> --version 3
+.venv/bin/organizer taxonomy --task <task_id> --edit edits.json --expected-revision <rev>
+.venv/bin/organizer taxonomy --task <task_id> --confirm 3 --expected-revision <rev>
+
+# 归类（默认规则基线 + 必要的 P03 复核；--no-model 只用规则，不发起远程调用）
+.venv/bin/organizer classify --task <task_id> [--no-model] [--force]
+
+# 审核：普通项批量确认；异常项逐项显式解决
+.venv/bin/organizer review --task <task_id> --queue
+.venv/bin/organizer review --task <task_id> --confirm-all --expected-revision <rev>
+.venv/bin/organizer review --task <task_id> --file-id <fid> --action set_category --category <cat_id>
+.venv/bin/organizer review --task <task_id> --file-id <fid> --action skip
+.venv/bin/organizer review --task <task_id> --file-id <fid> --action confirm --name "自定义文件名.ext"
+
+# 命名策略与计划草稿预览
+.venv/bin/organizer naming --task <task_id> --show
+.venv/bin/organizer naming --task <task_id> --set policy.json --expected-revision <rev>
+.venv/bin/organizer plan   --task <task_id> --target-root /path/to/new_dir
+.venv/bin/organizer plan-show --plan-id <plan_id>
+```
+
+默认模型参数：`max_output_tokens=16384`、`timeout_s=180.0`（`[llm]`）；分类/Embedding/命名参数见 `configs/config.example.toml` 的 `[classification]`、`[embedding]`、`[naming]`。
+
+### 7.3 关键实现决策
+
+- **两级分类**：规则基线直接对结构化画像打分（`rule_min_score=0.15`、`rule_margin=0.12`）；只有元数据类、规则弃权或冲突的文件才调用 P03 模型复核（受 `max_payload_profiles=40` 预算限制），其余不发起远程调用。
+- **容器类别不自动归类**：有子类别的节点不进入候选；`exclude_rules` 只比对声明的文档类型 token，忽略复述自身词表的排除词（如"排除不属于采购合同的…"），避免误报冲突。
+- **证据可追溯**：P03 的 `evidence_refs` 只接受画像证据字段名或 `evidence[i]`；模型写的描述性引用（`profile.evidence[title] (...): "quote"` 等）只有能解析到真实证据时才接受并规范化为字段名，否则丢弃并置 `NEEDS_REVIEW`。
+- **保守且不丢文件**：每个扫描对象都有决策（含 `.app` 包目录、符号链接、损坏件、元数据件）。普通项可批量确认；异常项必须显式解决；用户已确认的决策不被重新归类覆盖（除非 `--force`）。
+- **Taxonomy 版本化**：每次生成/编辑一条新版本，确认幂等；未确认分类树不允许归类。
+- **Embedding 默认禁用**：开发集上 structured 与 local_hash 指标持平（pairwise F1 0.5854、purity 0.7），远程 Embedding 未运行且无收益证据，决策 `KEEP_EMBEDDING_DISABLED`。
+- **计划只读预览**：`plan` 仅产出 `DRAFT` 快照与摘要 `digest`，检查目标目录不存在但不创建；不复制/修改/删除源文件；`outcome` 区分 `NO_OPERATION` / `PARTIAL` / `READY`。
+- **P2 调整的模型预算**：`max_output_tokens` 8192→16384、`timeout_s` 60→180（P1 的 8192/60s 实测会截断 taxonomy JSON 并触发超时），提示词 `P02_taxonomy`、`P03_classify` 同步增加长度与证据引用规则（版本已变化）。
+
+### 7.4 验收证据
+
+`artifacts/acceptance/p2_20261222/`：`p2_report.json`、`p2_report.md`、`taxonomy.json`、`decisions.json`、`naming_comparison.json`、`plan_preview.json`、`dataset_manifest.json`、`test_results_default.txt`；运行日志 `artifacts/acceptance/p2_20261222_live.log`。
+
+- 全量默认测试：`.venv/bin/python -m pytest -q` → **133 passed, 4 deselected**（`tests/p2` 51 项）。
+- 真实验收脚本：`.venv/bin/python scripts/p2_verify.py --run-id p2_20261222 --provider live --resume` → 9/9 检查 PASS（合成开发集 18 对象，真实 MiniMax-M3.1-Flash）。
+- 本次真实调用：taxonomy 1 次（9,306 tokens，194.3s）+ classify_file 3 次（10,540 tokens，46.7s），0 失败。

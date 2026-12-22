@@ -39,8 +39,11 @@ class LLMConfig:
     base_url: str = "https://api.minimaxi.com/v1"
     api_key_env: str = "MINIMAX_API_KEY"
     input_token_budget: int = 2500
-    max_output_tokens: int = 8192
-    timeout_s: float = 60.0
+    # P2 finding: taxonomy drafts with 9-12 categories + reasoning reached ~7k
+    # completion tokens; 8192 was truncated mid-JSON on real runs, so raise it.
+    max_output_tokens: int = 16384
+    # Taxonomy/classification calls on 15 profiles took 110-130 s end to end.
+    timeout_s: float = 180.0
     max_retries: int = 2
 
 
@@ -55,12 +58,50 @@ class OCRCloudConfig:
 
 
 @dataclass
+class ClassificationConfig:
+    # Structured-feature baseline first; thresholds are experiment values (docs/06).
+    clustering_threshold: float = 0.62
+    max_clustering_items: int = 1500
+    max_taxonomy_depth: int = 3
+    max_taxonomy_categories: int = 40
+    max_candidates: int = 3
+    rule_min_score: float = 0.15
+    rule_margin: float = 0.12
+    max_payload_profiles: int = 40
+    summary_preview_chars: int = 180
+
+
+@dataclass
+class EmbeddingConfig:
+    # Optional remote embedding is opt-in: requires enabled=true, a configured
+    # model and explicit remote_embedding consent. Disabled by default (P2 dev
+    # comparison did not justify enabling it; see docs/09).
+    enabled: bool = False
+    provider: str = "openai_compatible"
+    model: str = ""
+    base_url: str = ""
+    api_key_env: str = "EMBEDDING_API_KEY"
+    timeout_s: float = 30.0
+    consent_scope: str = "remote_embedding"
+    local_hash_dim: int = 256
+
+
+@dataclass
+class NamingConfig:
+    max_component_length: int = 120
+    max_path_length: int = 240
+
+
+@dataclass
 class AppConfig:
     data_dir: Path = field(default_factory=default_data_dir)
     credentials_path: Path = field(default_factory=default_credentials_path)
     extraction: ExtractionConfig = field(default_factory=ExtractionConfig)
     llm: LLMConfig = field(default_factory=LLMConfig)
     ocr_cloud: OCRCloudConfig = field(default_factory=OCRCloudConfig)
+    classification: ClassificationConfig = field(default_factory=ClassificationConfig)
+    embedding: EmbeddingConfig = field(default_factory=EmbeddingConfig)
+    naming: NamingConfig = field(default_factory=NamingConfig)
 
     @property
     def db_path(self) -> Path:
@@ -93,6 +134,12 @@ def load_config(path: str | Path | None = None) -> AppConfig:
             _apply_table(cfg.llm, raw["llm"])
         if "ocr_cloud" in raw:
             _apply_table(cfg.ocr_cloud, raw["ocr_cloud"])
+        if "classification" in raw:
+            _apply_table(cfg.classification, raw["classification"])
+        if "embedding" in raw:
+            _apply_table(cfg.embedding, raw["embedding"])
+        if "naming" in raw:
+            _apply_table(cfg.naming, raw["naming"])
     env_data = os.environ.get("ORGANIZER_DATA_DIR")
     if env_data:
         cfg.data_dir = Path(os.path.expanduser(env_data))

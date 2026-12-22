@@ -7,3 +7,5 @@
 - 输出符合 taxonomy.schema.json 的 JSON 草稿；taxonomy_id、version 由服务端提供并校验。分类体系确认不是实际整理授权。
 
 输入：`{taxonomy_id, version, user_goal, collection_counts, cluster_summaries, representative_profiles, isolated_profiles, unavailable_file_ids, constraints}`。
+
+输出长度约束：每个类别的 definition ≤120 字，include_rules 与 exclude_rules 各 ≤4 条且每条 ≤60 字，rationale ≤200 字；只输出必要内容，不重复解释，确保完整合法 JSON 不被截断。

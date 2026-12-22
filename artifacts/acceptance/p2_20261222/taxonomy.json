@@ -1,0 +1,269 @@
+{
+  "id": "76b26817648344ab84286262d59d3627",
+  "task_id": "1c7e1d16b1d44d3b9a796d82f28c3bb2",
+  "version": 3,
+  "status": "DRAFT",
+  "primary_dimension": "文档类型",
+  "rationale": "默认以文档类型为一级维度，合并采购合同同义标签。会议纪要与采购公告仅由簇级标签提示存在，暂无单文件对应证据，代表留空；5个未画像簇成员、3个仅元数据孤立文件和3个不可用文件列入待复核。若改按产品、主体或采购阶段检索，可在补齐映射后重分。",
+  "input_digest": "0d26769462d14a244f876c87c68e9a4d8feea4ce02c5fc59a6f06402c6879fcb",
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "clustering": {
+      "method": "structured-cosine-average-v1",
+      "params": {
+        "threshold": 0.62,
+        "distance": "cosine",
+        "linkage": "average",
+        "max_items": 1500
+      },
+      "clusters": [
+        {
+          "cluster_id": "c01",
+          "size": 8,
+          "member_file_ids": [
+            "45f1d21e1a4340579670b1e2eed46785",
+            "6916c80424694a01b7eca58a450e12d6",
+            "57e442e179dc4de19e2090a22c314d9b",
+            "0e6d246c50364a878c99ebe7ad35174d",
+            "b72dff5ec9ee462b89b565d939eceaed",
+            "0f151edacddd4be48d5d1772b8d5646e",
+            "9d4d0bcaea574f519527388baa815aa4",
+            "b105b19ea18544f8b5c55e0c2cb742de"
+          ],
+          "representative_file_ids": [
+            "57e442e179dc4de19e2090a22c314d9b",
+            "b72dff5ec9ee462b89b565d939eceaed",
+            "0e6d246c50364a878c99ebe7ad35174d"
+          ],
+          "mean_distance": 0.4561,
+          "label_hints": {
+            "采购合同": 3,
+            "会议纪要": 2,
+            "公开招标公告": 1,
+            "维保服务合同": 1,
+            "设备采购合同": 1
+          }
+        },
+        {
+          "cluster_id": "c02",
+          "size": 2,
+          "member_file_ids": [
+            "868f7c293bf1446eb28f2bf12f8a0ab4",
+            "271e5e007fd54c7492e896fc04659927"
+          ],
+          "representative_file_ids": [
+            "271e5e007fd54c7492e896fc04659927",
+            "868f7c293bf1446eb28f2bf12f8a0ab4"
+          ],
+          "mean_distance": 0.3674,
+          "label_hints": {
+            "产品检测报告": 2
+          }
+        }
+      ],
+      "isolated": [
+        {
+          "file_id": "acd305bcd45f4af7bda3350f5e07bacc",
+          "relative_path": "归档/资料.zip",
+          "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+        },
+        {
+          "file_id": "3a12b6cd48404aaea752b7493e8996e7",
+          "relative_path": "旧版/legacy_zh.doc",
+          "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+        },
+        {
+          "file_id": "ae5bfb7ca94b4ea38216b32df1f856ed",
+          "relative_path": "未知/blob.xyz",
+          "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+        },
+        {
+          "file_id": "678150ded009457f9bac487730662a72",
+          "relative_path": "资质/医疗器械经营许可证.txt",
+          "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+        },
+        {
+          "file_id": "01cb3e4fa8d94396a41bd2766f791fb9",
+          "relative_path": "资质/营业执照.txt",
+          "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+        }
+      ],
+      "unclustered": [],
+      "coverage": {
+        "total": 15,
+        "in_clusters": 10,
+        "isolated": 5,
+        "unclustered": 0
+      }
+    },
+    "profiles_sent": 10,
+    "user_goal_sent": true
+  },
+  "model": "MiniMax-M3.1-Flash",
+  "prompt_version": "P02_taxonomy@85ed0b18c98d",
+  "schema_version": "04fc2540f81b",
+  "created_at": "2026-12-22T06:11:24+00:00",
+  "confirmed_at": null,
+  "taxonomy": {
+    "taxonomy_id": "76b26817648344ab84286262d59d3627",
+    "version": 3,
+    "primary_dimension": "文档类型",
+    "rationale": "默认以文档类型为一级维度，合并采购合同同义标签。会议纪要与采购公告仅由簇级标签提示存在，暂无单文件对应证据，代表留空；5个未画像簇成员、3个仅元数据孤立文件和3个不可用文件列入待复核。若改按产品、主体或采购阶段检索，可在补齐映射后重分。",
+    "categories": [
+      {
+        "category_id": "doc.purchase_contract",
+        "name": "采购合同",
+        "parent_id": null,
+        "definition": "约定采购方与供应方之间设备采购标的、数量、价格、交付及权利义务的合同文件。",
+        "include_rules": [
+          "标题或正文明确表明为采购合同",
+          "包含设备、数量、金额、交付或验收约定",
+          "采购合同与设备采购合同均归入此类"
+        ],
+        "exclude_rules": [
+          "仅描述采购事项但无合同关系",
+          "以维护保养服务为标的的合同",
+          "检测报告、会议纪要、公告或证照"
+        ],
+        "representative_file_ids": [
+          "b72dff5ec9ee462b89b565d939eceaed",
+          "0e6d246c50364a878c99ebe7ad35174d"
+        ]
+      },
+      {
+        "category_id": "doc.maintenance_contract",
+        "name": "维保服务合同",
+        "parent_id": null,
+        "definition": "约定医疗设备维护保养服务范围、期限、费用及双方履约责任的合同文件。",
+        "include_rules": [
+          "标题或正文明确为维保或维护服务合同",
+          "包含服务期限、保养范围或服务金额约定",
+          "主要标的为设备维护保养服务"
+        ],
+        "exclude_rules": [
+          "以设备买卖和货款为主要标的",
+          "单次维修工单或服务报价单",
+          "无合同关系的服务记录"
+        ],
+        "representative_file_ids": [
+          "57e442e179dc4de19e2090a22c314d9b"
+        ]
+      },
+      {
+        "category_id": "doc.meeting_minutes",
+        "name": "会议纪要",
+        "parent_id": null,
+        "definition": "记录采购项目讨论、决策、任务分工或议定事项的会议过程文件。",
+        "include_rules": [
+          "标题或正文明确为会议纪要或会议记录",
+          "包含议题、结论、待办或参会信息",
+          "以采购项目会议过程为主体"
+        ],
+        "exclude_rules": [
+          "仅有会议通知或议程而无纪要",
+          "合同、检测报告、采购公告或证照",
+          "无法确认内容属性的孤立文件"
+        ],
+        "representative_file_ids": []
+      },
+      {
+        "category_id": "doc.procurement_announcement",
+        "name": "采购公告",
+        "parent_id": null,
+        "definition": "公开发布采购范围、资格、程序、日期或结果等信息的公告类文件。",
+        "include_rules": [
+          "标题或正文明确为招标、采购或中标公告",
+          "包含采购需求、资格条件或程序安排",
+          "包含公告发布主体、日期或编号"
+        ],
+        "exclude_rules": [
+          "内部会议纪要或需求讨论记录",
+          "投标文件正文或供应商资质附件",
+          "合同、检测报告及企业证照"
+        ],
+        "representative_file_ids": []
+      },
+      {
+        "category_id": "doc.product_test_report",
+        "name": "产品检测报告",
+        "parent_id": null,
+        "definition": "记录医疗器械受检产品、检测项目、结果及合格结论的检测类文件。",
+        "include_rules": [
+          "标题或正文明确为检测报告",
+          "包含受检产品、型号、检测编号或日期",
+          "包含检测结果、性能数据或合格结论"
+        ],
+        "exclude_rules": [
+          "产品说明书、说明书附件或宣传页",
+          "注册证、许可证及其他企业证照",
+          "缺少检测结果且用途不明的文件"
+        ],
+        "representative_file_ids": [
+          "271e5e007fd54c7492e896fc04659927",
+          "868f7c293bf1446eb28f2bf12f8a0ab4"
+        ]
+      },
+      {
+        "category_id": "doc.business_license",
+        "name": "营业执照",
+        "parent_id": null,
+        "definition": "证明企业主体身份及登记信息的法定企业登记证照。",
+        "include_rules": [
+          "标题或正文明确为营业执照",
+          "包含企业名称、统一社会信用代码",
+          "包含法定代表人、注册资本或经营状态"
+        ],
+        "exclude_rules": [
+          "医疗器械经营许可证等专项许可",
+          "产品检测报告、采购合同或公告",
+          "不能识别企业主体信息的文件"
+        ],
+        "representative_file_ids": [
+          "01cb3e4fa8d94396a41bd2766f791fb9"
+        ]
+      },
+      {
+        "category_id": "doc.medical_device_operating_license",
+        "name": "医疗器械经营许可证",
+        "parent_id": null,
+        "definition": "证明企业具备医疗器械经营许可范围及有效期的专项资质证照。",
+        "include_rules": [
+          "标题或正文明确为医疗器械经营许可证",
+          "包含许可证编号、发证机关或日期",
+          "包含经营范围、有效期或监管信息"
+        ],
+        "exclude_rules": [
+          "营业执照、产品注册证或备案凭证",
+          "产品检测报告、采购合同或会议纪要",
+          "无法确认许可事项和有效期的文件"
+        ],
+        "representative_file_ids": [
+          "678150ded009457f9bac487730662a72"
+        ]
+      }
+    ],
+    "unresolved_file_ids": [
+      "45f1d21e1a4340579670b1e2eed46785",
+      "6916c80424694a01b7eca58a450e12d6",
+      "0f151edacddd4be48d5d1772b8d5646e",
+      "9d4d0bcaea574f519527388baa815aa4",
+      "b105b19ea18544f8b5c55e0c2cb742de",
+      "acd305bcd45f4af7bda3350f5e07bacc",
+      "3a12b6cd48404aaea752b7493e8996e7",
+      "ae5bfb7ca94b4ea38216b32df1f856ed",
+      "e51094b23db64a8e83493c6cdd79b99a",
+      "85fb5a8eb6554a539a595252a348b233",
+      "0dc4ceec8b0b4199a6bb5f4564fd41e3"
+    ]
+  },
+  "tree": [
+    "- 产品检测报告 (`doc.product_test_report`)",
+    "- 会议纪要 (`doc.meeting_minutes`)",
+    "- 医疗器械经营许可证 (`doc.medical_device_operating_license`)",
+    "- 维保服务合同 (`doc.maintenance_contract`)",
+    "- 营业执照 (`doc.business_license`)",
+    "- 采购公告 (`doc.procurement_announcement`)",
+    "- 采购合同 (`doc.purchase_contract`)"
+  ]
+}

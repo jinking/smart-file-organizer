@@ -1,0 +1,408 @@
+{
+  "preview": {
+    "plan_id": "af6879d7363149f987bd98a2dca37e54",
+    "task_id": "1c7e1d16b1d44d3b9a796d82f28c3bb2",
+    "revision": 43,
+    "taxonomy_version": 3,
+    "naming_version": 1,
+    "source_root": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p2_20261222/tmp/dataset",
+    "target_root": "/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1/artifacts/acceptance/p2_20261222/tmp/dataset_organized",
+    "digest": "e00db0109e98ca45e64f19ea6895378b3a65f7a98b1a7849033c9369bb6ced65",
+    "validation_status": "DRAFT",
+    "files_total": 18,
+    "copy_count": 12,
+    "skip_count": 6,
+    "skip_by_reason": {
+      "PACKAGE_DIRECTORY": 1,
+      "USER_SKIPPED": 4,
+      "SYMLINK": 1
+    },
+    "bytes_to_copy": 111290,
+    "pending_review": 0,
+    "name_conflicts": 0,
+    "no_operation": false,
+    "has_failed_sources": true,
+    "outcome": "PARTIAL",
+    "conflicts": [],
+    "review_queue_file_ids": [],
+    "names": {
+      "01cb3e4fa8d94396a41bd2766f791fb9": {
+        "name": "北京星河科技有限公司_营业执照.txt",
+        "folder": "营业执照",
+        "template": "qualification",
+        "fields_used": [
+          "organization",
+          "document_type"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "0e6d246c50364a878c99ebe7ad35174d": {
+        "name": "采购合同_北京星河科技有限公司_HT-2026-001.docx",
+        "folder": "采购合同",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": true,
+        "renamed": false,
+        "conflict": false
+      },
+      "0f151edacddd4be48d5d1772b8d5646e": {
+        "name": "采购合同_HT-2026-001.pdf",
+        "folder": "采购合同",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "271e5e007fd54c7492e896fc04659927": {
+        "name": "2026-11-05_产品检测报告_XH-9000.txt",
+        "folder": "产品检测报告",
+        "template": "test_report",
+        "fields_used": [
+          "date",
+          "document_type",
+          "product_model"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "45f1d21e1a4340579670b1e2eed46785": {
+        "name": "2026-12-08_会议纪要_周例会纪要.txt",
+        "folder": "会议纪要",
+        "template": "meeting_minutes",
+        "fields_used": [
+          "date",
+          "document_type",
+          "title"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "57e442e179dc4de19e2090a22c314d9b": {
+        "name": "维保服务合同_北京星河科技有限公司_HT-2026-002.txt",
+        "folder": "维保服务合同",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "678150ded009457f9bac487730662a72": {
+        "name": "上海明远医疗设备有限公司_医疗器械经营许可证.txt",
+        "folder": "医疗器械经营许可证",
+        "template": "qualification",
+        "fields_used": [
+          "organization",
+          "document_type"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "6916c80424694a01b7eca58a450e12d6": {
+        "name": "2026-12-01_会议纪要_项目启动会纪要.txt",
+        "folder": "会议纪要",
+        "template": "meeting_minutes",
+        "fields_used": [
+          "date",
+          "document_type",
+          "title"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "868f7c293bf1446eb28f2bf12f8a0ab4": {
+        "name": "2026-11-18_产品检测报告_PM-200.txt",
+        "folder": "产品检测报告",
+        "template": "test_report",
+        "fields_used": [
+          "date",
+          "document_type",
+          "product_model"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "9d4d0bcaea574f519527388baa815aa4": {
+        "name": "公开招标公告_公开招标公告.txt",
+        "folder": "采购公告",
+        "template": "document",
+        "fields_used": [
+          "document_type",
+          "title"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      },
+      "b105b19ea18544f8b5c55e0c2cb742de": {
+        "name": "采购合同_北京星河科技有限公司_HT-2026-001_02.docx",
+        "folder": "采购合同",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": true,
+        "renamed": true,
+        "conflict": false
+      },
+      "b72dff5ec9ee462b89b565d939eceaed": {
+        "name": "设备采购合同_北京星河科技有限公司_HT-2026-001.pdf",
+        "folder": "采购合同",
+        "template": "contract",
+        "fields_used": [
+          "document_type",
+          "organization",
+          "document_number"
+        ],
+        "fallback": false,
+        "override": false,
+        "collision": false,
+        "renamed": false,
+        "conflict": false
+      }
+    },
+    "target_exists": false
+  },
+  "entries": [
+    {
+      "file_id": "e51094b23db64a8e83493c6cdd79b99a",
+      "source_rel": "Demo.app",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 0,
+      "expected_sha256": null,
+      "skip_reason": "PACKAGE_DIRECTORY",
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "45f1d21e1a4340579670b1e2eed46785",
+      "source_rel": "会议纪要/周例会纪要.txt",
+      "operation": "COPY",
+      "target_rel": "会议纪要/2026-12-08_会议纪要_周例会纪要.txt",
+      "size": 207,
+      "expected_sha256": "51369c0e86ead42b69416786a7f62df975ecdc2e3fd1baf052b008d1e764137d",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "6916c80424694a01b7eca58a450e12d6",
+      "source_rel": "会议纪要/项目启动会纪要.txt",
+      "operation": "COPY",
+      "target_rel": "会议纪要/2026-12-01_会议纪要_项目启动会纪要.txt",
+      "size": 155,
+      "expected_sha256": "298542da14eedff554d0b2d5088a1b65b5ecb274e1086157b9589fedc7701f58",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "57e442e179dc4de19e2090a22c314d9b",
+      "source_rel": "合同/维保服务合同.txt",
+      "operation": "COPY",
+      "target_rel": "维保服务合同/维保服务合同_北京星河科技有限公司_HT-2026-002.txt",
+      "size": 279,
+      "expected_sha256": "214b5b9454b051118c4c30054e889484683ab52445c50b93d39a9689f4f122f3",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "0e6d246c50364a878c99ebe7ad35174d",
+      "source_rel": "合同/设备采购合同.docx",
+      "operation": "COPY",
+      "target_rel": "采购合同/采购合同_北京星河科技有限公司_HT-2026-001.docx",
+      "size": 36843,
+      "expected_sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "b72dff5ec9ee462b89b565d939eceaed",
+      "source_rel": "合同/设备采购合同.pdf",
+      "operation": "COPY",
+      "target_rel": "采购合同/设备采购合同_北京星河科技有限公司_HT-2026-001.pdf",
+      "size": 2671,
+      "expected_sha256": "3bb1cfa0c1b6fd421ca0f2f6ab9d10cc2e7a0f7eb0aedd68c47a72e507f759d1",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "85fb5a8eb6554a539a595252a348b233",
+      "source_rel": "坏件/broken.docx",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 18421,
+      "expected_sha256": "4c8bd5060a0140198de99c53e61a1793170014562c1831224db1c32312f3ea5d",
+      "skip_reason": "USER_SKIPPED",
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "acd305bcd45f4af7bda3350f5e07bacc",
+      "source_rel": "归档/资料.zip",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 179,
+      "expected_sha256": "7f62859a9596b3d55f2915d2e0e6ceca881fc3ac2e2e6738892ff9e4f974f949",
+      "skip_reason": "USER_SKIPPED",
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "0f151edacddd4be48d5d1772b8d5646e",
+      "source_rel": "扫描件/扫描合同.pdf",
+      "operation": "COPY",
+      "target_rel": "采购合同/采购合同_HT-2026-001.pdf",
+      "size": 33051,
+      "expected_sha256": "a69544b4e4f632ed403c72c9d4f5bacd7d94a539f02936d5c39aecb725d9d6e1",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "3a12b6cd48404aaea752b7493e8996e7",
+      "source_rel": "旧版/legacy_zh.doc",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 18432,
+      "expected_sha256": "32347db50e63f751aa91819b157d94155aa67940bfc2236636c0884d4a8a6d5a",
+      "skip_reason": "USER_SKIPPED",
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "ae5bfb7ca94b4ea38216b32df1f856ed",
+      "source_rel": "未知/blob.xyz",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 280,
+      "expected_sha256": "62ac44a9cfbc44e290501ff080e062e761b4542be4e0dd14beaffd84c3d0d951",
+      "skip_reason": "USER_SKIPPED",
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "868f7c293bf1446eb28f2bf12f8a0ab4",
+      "source_rel": "检测报告/监护仪检测报告.txt",
+      "operation": "COPY",
+      "target_rel": "产品检测报告/2026-11-18_产品检测报告_PM-200.txt",
+      "size": 202,
+      "expected_sha256": "83f19952a914cf4a94897ad677d47dfdfe2914dd59b58b7cced41085c3a398a8",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "271e5e007fd54c7492e896fc04659927",
+      "source_rel": "检测报告/超声诊断仪检测报告.txt",
+      "operation": "COPY",
+      "target_rel": "产品检测报告/2026-11-05_产品检测报告_XH-9000.txt",
+      "size": 215,
+      "expected_sha256": "980da8df5b2ecc6b7edb882af04ac39b7d891aeb7239feaa259674ffa2f42ffb",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "678150ded009457f9bac487730662a72",
+      "source_rel": "资质/医疗器械经营许可证.txt",
+      "operation": "COPY",
+      "target_rel": "医疗器械经营许可证/上海明远医疗设备有限公司_医疗器械经营许可证.txt",
+      "size": 310,
+      "expected_sha256": "af3b1ffa05f6a12e9bd9f4ed80a2716b263e64ccbe654a80c1f368905be4c0b3",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "01cb3e4fa8d94396a41bd2766f791fb9",
+      "source_rel": "资质/营业执照.txt",
+      "operation": "COPY",
+      "target_rel": "营业执照/北京星河科技有限公司_营业执照.txt",
+      "size": 267,
+      "expected_sha256": "01a2381bbe3e686d5fad6fcc18c5f452fba66a24f8472fa285b4ce6b64450b60",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "9d4d0bcaea574f519527388baa815aa4",
+      "source_rel": "采购/招标公告.txt",
+      "operation": "COPY",
+      "target_rel": "采购公告/公开招标公告_公开招标公告.txt",
+      "size": 247,
+      "expected_sha256": "95e0274d1ce78652a9d68e5648ac9d80bb90a3761846cb8f0f7f4bde2b698af7",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "b105b19ea18544f8b5c55e0c2cb742de",
+      "source_rel": "重复/设备采购合同副本.docx",
+      "operation": "COPY",
+      "target_rel": "采购合同/采购合同_北京星河科技有限公司_HT-2026-001_02.docx",
+      "size": 36843,
+      "expected_sha256": "27bae4bd30f38f1dee8bca1bc5eeaf817423e2db2e27062860b8746a6ebe6bbf",
+      "skip_reason": null,
+      "category_id": null,
+      "review_state": null
+    },
+    {
+      "file_id": "0dc4ceec8b0b4199a6bb5f4564fd41e3",
+      "source_rel": "链接.txt",
+      "operation": "SKIP",
+      "target_rel": null,
+      "size": 155,
+      "expected_sha256": null,
+      "skip_reason": "SYMLINK",
+      "category_id": null,
+      "review_state": null
+    }
+  ]
+}
