@@ -1,0 +1,2634 @@
+{
+ "split": "blind",
+ "task_id": "4aaa5928780645de82aa035f35cf6697",
+ "plan_id": "f9c3694a6be5443a8c13cbac22988c2f",
+ "plan_revision": 12,
+ "plan_digest": "7a2b306f05b6763043ed078e35ab2d62b87e3d6b1847b1d4510d1628f7e098b8",
+ "review": {
+  "pre_review_states": {
+   "PROPOSED": 94,
+   "NEEDS_REVIEW": 7
+  },
+  "proposed_batch_confirmed": 94,
+  "needs_review_set_category": 7,
+  "needs_review_set_category_changed": 0,
+  "needs_review_skipped_metadata_or_failed": 0,
+  "needs_review_skipped_no_category": 0,
+  "actions": [
+   {
+    "file_id": "1008317ce47e46ddb8ef5ba15f9ad585",
+    "action": "set_category",
+    "previous_category": "cat_code_technical",
+    "category_id": "cat_code_technical",
+    "category_name": "代码与技术文档",
+    "basis": "existing_decision_category"
+   },
+   {
+    "file_id": "5143a67c5909459da7a37a4898233334",
+    "action": "set_category",
+    "previous_category": "cat_code_technical",
+    "category_id": "cat_code_technical",
+    "category_name": "代码与技术文档",
+    "basis": "existing_decision_category"
+   },
+   {
+    "file_id": "4579493359144d15b1cc9bbf9974e502",
+    "action": "set_category",
+    "previous_category": "cat_code_technical",
+    "category_id": "cat_code_technical",
+    "category_name": "代码与技术文档",
+    "basis": "existing_decision_category"
+   },
+   {
+    "file_id": "a8acd7c9a126425abbae0b789944dddc",
+    "action": "set_category",
+    "previous_category": "cat_teaching_exam",
+    "category_id": "cat_teaching_exam",
+    "category_name": "教学与考试资料",
+    "basis": "existing_decision_category"
+   },
+   {
+    "file_id": "198c77216bc14f02a4725611e0e89842",
+    "action": "set_category",
+    "previous_category": "cat_teaching_exam",
+    "category_id": "cat_teaching_exam",
+    "category_name": "教学与考试资料",
+    "basis": "existing_decision_category"
+   },
+   {
+    "file_id": "62e155042fae42129c94160a11082880",
+    "action": "set_category",
+    "previous_category": "cat_images",
+    "category_id": "cat_images",
+    "category_name": "图片素材",
+    "basis": "existing_decision_category"
+   },
+   {
+    "file_id": "e2ea165066384a2c8ce6f03d4b4fa1b6",
+    "action": "set_category",
+    "previous_category": "cat_images",
+    "category_id": "cat_images",
+    "category_name": "图片素材",
+    "basis": "existing_decision_category"
+   }
+  ],
+  "batch_result": {
+   "updated": null
+  },
+  "post_review_states": {
+   "USER_CONFIRMED": 101
+  },
+  "review_complete": true,
+  "review_records_total": 102
+ },
+ "preconfirm": {
+  "source_before_files": 101,
+  "source_preconfirm_files": 101,
+  "source_changed": [],
+  "target_existed_before_approval": false
+ },
+ "claim": {
+  "execution_id": "ed5f083d7edc4186b2392a557b302b84",
+  "state": "QUEUED",
+  "counts": {
+   "files_total": 101,
+   "copy_count": 101,
+   "skip_count": 0,
+   "bytes_planned": 101990813
+  },
+  "approval": {
+   "id": "7e508a973b634084aa440f97fa6f0c44",
+   "session_id": "0lpwF0yT76MHeN523U6EAzji9CQBUvbp",
+   "actor": "local-user",
+   "channel": "fixed_ui",
+   "confirmed_at": "2026-12-23T04:48:54+00:00",
+   "consumed_at": "2026-12-23T04:48:54+00:00",
+   "consumed_by_execution_id": "ed5f083d7edc4186b2392a557b302b84"
+  }
+ },
+ "report": {
+  "execution_id": "ed5f083d7edc4186b2392a557b302b84",
+  "state": "COMPLETED",
+  "outcome": "ALL_COPY",
+  "error": null,
+  "counts": {
+   "files_total": 101,
+   "copy_planned": 101,
+   "skip_total": 0,
+   "verified": 101,
+   "failed": 0,
+   "not_run": 0,
+   "recovery_required": 0,
+   "cleaned": 0,
+   "in_flight": 0,
+   "closed": true,
+   "skip_by_reason": {}
+  },
+  "item_states": {
+   "VERIFIED": 101
+  },
+  "bytes_planned": 101990813,
+  "bytes_written": 101990813,
+  "source_integrity": {
+   "scope": "planned COPY source files re-hashed after the run",
+   "checked": 101,
+   "all_unchanged": true,
+   "files": [
+    {
+     "file_id": "cef374aa163145ed80972cf2b459f54d",
+     "source_rel": "b0001.jpg",
+     "ok": true,
+     "sha256": "12d0290177dfeb8a7e3732c05959108692d516381951447427cf269c57991b4c",
+     "size": 82512
+    },
+    {
+     "file_id": "b591c015ac284d898ed931094c247c80",
+     "source_rel": "b0002.docx",
+     "ok": true,
+     "sha256": "8fb1660e4fa328e6787abd58b51d33de1d8ab6876658f7cf0257faf212b1f67c",
+     "size": 137680
+    },
+    {
+     "file_id": "2a7f820d9ffa4f02901b132a418d39de",
+     "source_rel": "b0003.pdf",
+     "ok": true,
+     "sha256": "dda67a7454ebf85e671e15f370817141a5c74ed9b7dcd2496f3bfc04ed711338",
+     "size": 1732001
+    },
+    {
+     "file_id": "76fb5c7462144769a3c07af1ac488252",
+     "source_rel": "b0004.pdf",
+     "ok": true,
+     "sha256": "41319cac3d438aba615fa369caf1c60e13d3e4ed4f3eef47b24ec1009d1d6497",
+     "size": 929590
+    },
+    {
+     "file_id": "d6076e3340df40f88bf22ea8f6143e23",
+     "source_rel": "b0005.pdf",
+     "ok": true,
+     "sha256": "0c80a93ca2e1709117988050eff58ae336aa9c2ca5362da2a7ce0354a2033ca0",
+     "size": 1948725
+    },
+    {
+     "file_id": "92b4a0e0608c48748a776574e452827c",
+     "source_rel": "b0006.pdf",
+     "ok": true,
+     "sha256": "3414fb8285e06b6a6edaffaaaa47d0b7b2d18f1038c0e87b3047098d08a0a256",
+     "size": 2073352
+    },
+    {
+     "file_id": "fc99e747e26b4ddb91310ab01be28948",
+     "source_rel": "b0007.pdf",
+     "ok": true,
+     "sha256": "74e3e86e92b8db2f0a436be5181c7145b8df6b1b031973ee45cf1194be0bd411",
+     "size": 2004870
+    },
+    {
+     "file_id": "0fbf8de8c0e64512864547e391a06534",
+     "source_rel": "b0008.pdf",
+     "ok": true,
+     "sha256": "3192777fec05ac1b4fc3423d272c46f618c78133eef0be7c9c5b735e08942162",
+     "size": 2524721
+    },
+    {
+     "file_id": "c630dccf827b44fca273a7339524fa96",
+     "source_rel": "b0009.pdf",
+     "ok": true,
+     "sha256": "5c615935f49edff6e2b26f85903b20f77bd24472aa762ecc3f654c3ff0f17402",
+     "size": 500220
+    },
+    {
+     "file_id": "6922ac2127a44a36956d9fec277e0c47",
+     "source_rel": "b0010.pdf",
+     "ok": true,
+     "sha256": "4da12fece483f302d7611f859a00af4886b222d6c48a791b640b777504f2a974",
+     "size": 3969912
+    },
+    {
+     "file_id": "74d3fca21bf4413bb44f188e938be842",
+     "source_rel": "b0011.pdf",
+     "ok": true,
+     "sha256": "eb1d6412cc5ce420b803ed0e3a7dd94bb2c19fce9dfb1a246c94d849d2d5416b",
+     "size": 3743221
+    },
+    {
+     "file_id": "b857b33d24ec4b1abef6ce41cc9b70ba",
+     "source_rel": "b0012.pdf",
+     "ok": true,
+     "sha256": "d01a489f070bcf01b6e834362ffcb73dc4b4afb28529d1c78d1b76f019856130",
+     "size": 2293046
+    },
+    {
+     "file_id": "3b4e4d0647564bbaac804d4d24278d6c",
+     "source_rel": "b0013.pdf",
+     "ok": true,
+     "sha256": "789ded4652f3bf0250b4c9d1205622976c80254c1ae9bb0e0d70d1d7ccfb0cc0",
+     "size": 1926667
+    },
+    {
+     "file_id": "7c742ec69f0c41de9095173966a6d9f6",
+     "source_rel": "b0014.pdf",
+     "ok": true,
+     "sha256": "ac2ad132a4b0ef2e018e72e50d15d911b2557b30728f6f3b66843e685a895105",
+     "size": 1657175
+    },
+    {
+     "file_id": "0522487a1a644dee9d89d59052c1b313",
+     "source_rel": "b0015.pdf",
+     "ok": true,
+     "sha256": "8594d43aca26c131e7573c802ff1c458543cbe14d4b4c93727703c53291b65bd",
+     "size": 1757230
+    },
+    {
+     "file_id": "07788559af1d47e087ad42fc81a9c101",
+     "source_rel": "b0016.pdf",
+     "ok": true,
+     "sha256": "deda34418b2ec4b7c52d18f49811709121ae10cb1850f85ffb16e7f07a8f85be",
+     "size": 2084638
+    },
+    {
+     "file_id": "ffaadbcc259f43fd80534e88bf319267",
+     "source_rel": "b0017.pdf",
+     "ok": true,
+     "sha256": "67d97b4a96e4a0b833993e73cd36d74b4742d0be466be4e63ebeb2156983b950",
+     "size": 1502096
+    },
+    {
+     "file_id": "29194ccdfdb94594943f934340192214",
+     "source_rel": "b0018.pdf",
+     "ok": true,
+     "sha256": "b89c3a0bd040dd0826925e9bcb9317b54292f2ce621eb76108c9d30d22d5d572",
+     "size": 1247608
+    },
+    {
+     "file_id": "214c883f50f94f6597b8d3877c158a44",
+     "source_rel": "b0019.docx",
+     "ok": true,
+     "sha256": "f93080f163b3bf3fc973872f51841458b84bab8970c145809dea96356282660a",
+     "size": 3133095
+    },
+    {
+     "file_id": "11cdfba356314ef08197ac45e67a7e92",
+     "source_rel": "b0020.docx",
+     "ok": true,
+     "sha256": "e8eb9806464eb21f9280bf204c1e2ddfd9621041c3543dd54daf59ebaeb2545f",
+     "size": 1568605
+    },
+    {
+     "file_id": "2d25f99854b14af8819b0599a01b7859",
+     "source_rel": "b0021.docx",
+     "ok": true,
+     "sha256": "0e3cc2790f6cb9957700357bca73b16c18c3637edd4d0e0293e0f5d972f6936d",
+     "size": 181697
+    },
+    {
+     "file_id": "69b65944a16d438f9648a8ee0c27e042",
+     "source_rel": "b0022.epub",
+     "ok": true,
+     "sha256": "e5dbd5340fd861e0b418e163ee7462b7c035633bd89367af4b97762d4c1bf87a",
+     "size": 3466219
+    },
+    {
+     "file_id": "043fa082e2e34d36872e345394e2097f",
+     "source_rel": "b0023.pdf",
+     "ok": true,
+     "sha256": "281c2ae82b75d82b10cc6e2d57117840153a8df8d85358004d502462e66a372a",
+     "size": 415043
+    },
+    {
+     "file_id": "091b075eea1f43fca918df8cad75438f",
+     "source_rel": "b0024.pdf",
+     "ok": true,
+     "sha256": "b315362db3ce971c878673a39cb8377d7f1822bb792066e660a3066392407a8b",
+     "size": 529440
+    },
+    {
+     "file_id": "49482a2dac7b44a58040cb720169daef",
+     "source_rel": "b0025.md",
+     "ok": true,
+     "sha256": "d7df73680b2cddef017726118e2da284144adf236f735287be1095c00ae07ba3",
+     "size": 2852
+    },
+    {
+     "file_id": "a1afcc65ede7460984cebbe7d4df341a",
+     "source_rel": "b0026.md",
+     "ok": true,
+     "sha256": "4ceafaa0d93924ab00a99277c574344bc1139ae3151463005f79e8be5b286565",
+     "size": 7275
+    },
+    {
+     "file_id": "5829f118f4d841df956c3cebbec9860f",
+     "source_rel": "b0027.png",
+     "ok": true,
+     "sha256": "8c4470c903eb0f841aec68dcee4ef555d04b6ebeab39e509e2a9653ae31111fc",
+     "size": 91950
+    },
+    {
+     "file_id": "891a2d5a58e049beaff979f49c14d57a",
+     "source_rel": "b0028.png",
+     "ok": true,
+     "sha256": "a2b2f9f170a9e6e0b0350398123c8adc53e8f316029488e65d495345b693df5c",
+     "size": 110375
+    },
+    {
+     "file_id": "1008317ce47e46ddb8ef5ba15f9ad585",
+     "source_rel": "b0029.json",
+     "ok": true,
+     "sha256": "a12fcef8331d8ee613de5532c383f58405e13e2d22376444fc2780e823143a5d",
+     "size": 1325
+    },
+    {
+     "file_id": "5143a67c5909459da7a37a4898233334",
+     "source_rel": "b0030.json",
+     "ok": true,
+     "sha256": "9f193c37eb4c7640b04a7051165de11f79f8a2fd867d665f727a8d3603aeae39",
+     "size": 968
+    },
+    {
+     "file_id": "4579493359144d15b1cc9bbf9974e502",
+     "source_rel": "b0031.json",
+     "ok": true,
+     "sha256": "f3506c5db8587c4c3627de022f721c3c8dfb445aa280dab69881b595cda278c9",
+     "size": 5067
+    },
+    {
+     "file_id": "dc42531e077144fb9d5df22d8c60a662",
+     "source_rel": "b0032.md",
+     "ok": true,
+     "sha256": "38f9a2f6d93805c8370514615af948d322719d6da2b626c0fb06304e4007aa2a",
+     "size": 2287
+    },
+    {
+     "file_id": "40b30d40097741ec8c31bb69e572129f",
+     "source_rel": "b0033.md",
+     "ok": true,
+     "sha256": "36d2fde5e3cd27fd9681645e66ddfe687e89e410ba13666630382c6d8b07940f",
+     "size": 3707
+    },
+    {
+     "file_id": "8701c590b81344bfbe3f1815c427c8bf",
+     "source_rel": "b0034.pdf",
+     "ok": true,
+     "sha256": "76d7d1d06e29f50cd353745e3f895cbb91e11eba47f9c14fa8e2b6e386d3c360",
+     "size": 295845
+    },
+    {
+     "file_id": "a1eb342f96024dc4845419b6d422f966",
+     "source_rel": "b0035.zip",
+     "ok": true,
+     "sha256": "907319b42c87056999a36f48a6c7cfd41dc73e58dbb3f439eff718ad385973f2",
+     "size": 2848798
+    },
+    {
+     "file_id": "f40f202d136a462baf4956e643054a48",
+     "source_rel": "b0036.js",
+     "ok": true,
+     "sha256": "c9e175c9778e3ae63d5b04bb7ebd675492cea656a44ae93d3607172740d9cbfc",
+     "size": 22490
+    },
+    {
+     "file_id": "ec49cf2cdb974e00ad9321dc20ff1654",
+     "source_rel": "b0037.zip",
+     "ok": true,
+     "sha256": "e80b037502b58507c655ea437394ebc38ae3eb32da27051e2ba00eda7d9800a7",
+     "size": 68375
+    },
+    {
+     "file_id": "1131ec668e924c25a380551c87006249",
+     "source_rel": "b0038.zip",
+     "ok": true,
+     "sha256": "cdb4fed3952ca74b456205b23ecd72bbb3a1369d8378d1032eeceefd7aa1e388",
+     "size": 844167
+    },
+    {
+     "file_id": "b2e64df89a3849ceb2c1510267faa5f1",
+     "source_rel": "b0039.yaml",
+     "ok": true,
+     "sha256": "0813c5b670a15b6d2a487f9146fea7cc250495713b70407296c6439ef45fb811",
+     "size": 1125
+    },
+    {
+     "file_id": "c0b03b33b6fc4614a9e3c3fdc1881eeb",
+     "source_rel": "b0040.md",
+     "ok": true,
+     "sha256": "95cf0d95a4fc0bb64d7393a9433ec05ddd7aabf1dca48309a9dc1a09e2c89d5b",
+     "size": 3504
+    },
+    {
+     "file_id": "e00c93ea25b249318f6bbbdd8092c20c",
+     "source_rel": "b0041.md",
+     "ok": true,
+     "sha256": "71b45ee48743232b44ce8515cdca8e8964c05a1ec910c2c12d359c27f0037dad",
+     "size": 25613
+    },
+    {
+     "file_id": "a7a5803ad4e3413eaa65d6491dab6cee",
+     "source_rel": "b0042.toml",
+     "ok": true,
+     "sha256": "bc97f342dca893d0d3fa0f43ba9acd27eae39dcc550efd624b758f663510cda5",
+     "size": 892
+    },
+    {
+     "file_id": "707c0c03c8854034b43ee78424d0cb89",
+     "source_rel": "b0043.py",
+     "ok": true,
+     "sha256": "a3b0ab8eccbbca8d6665fbe1256fab8ed7a9c3fb44e9687a54f170abea5009d9",
+     "size": 2246
+    },
+    {
+     "file_id": "27b583d1d45e4993a05149767c664225",
+     "source_rel": "b0044.py",
+     "ok": true,
+     "sha256": "98c8248ec7e65b4c08d0519f01480a976ca541085387eb5191c63bb02a28fc0a",
+     "size": 3980
+    },
+    {
+     "file_id": "cac643c7646f4fe79d655eccd43bbad4",
+     "source_rel": "b0045.md",
+     "ok": true,
+     "sha256": "6943e980d86c77ba01962b7d64966223719890fa26dda1c63d671571a0787c65",
+     "size": 25674
+    },
+    {
+     "file_id": "46e904d3ada1494ab1a2c45ecba36e37",
+     "source_rel": "b0046.pdf",
+     "ok": true,
+     "sha256": "915c83af62875a28a98cee9deb25bbc36447fa021d7143499d65e75267df73b9",
+     "size": 2503769
+    },
+    {
+     "file_id": "cf7f5fbb418d42f09449dbc1325465df",
+     "source_rel": "b0047.pdf",
+     "ok": true,
+     "sha256": "6d76f62aecdd4bdc1181e62f81f38523636192e6fd59b80d7c94adfab531c309",
+     "size": 739268
+    },
+    {
+     "file_id": "67af4541612d4b2ca9141588c8b607cb",
+     "source_rel": "b0048.py",
+     "ok": true,
+     "sha256": "abc119ce9e63053fae7ef1cab7ca826c628bddc6c2fdea952c3bba1e984b4e59",
+     "size": 4403
+    },
+    {
+     "file_id": "80cd5d2b8b6e49f584e0e484bbe42043",
+     "source_rel": "b0049.py",
+     "ok": true,
+     "sha256": "9485899308cdb889b38b147418867df8dd8177e12f8151990000349cd42a6007",
+     "size": 20880
+    },
+    {
+     "file_id": "bf08b425edfd40ceb57245218f8f3126",
+     "source_rel": "b0050.pdf",
+     "ok": true,
+     "sha256": "ca5968560015c94a1b5b7447a89979a389fc1452ef1d1e97d39b4775a4b80bc9",
+     "size": 4323340
+    },
+    {
+     "file_id": "99694d50c7d04433b41b1f4f94e2f2c3",
+     "source_rel": "b0051.zip",
+     "ok": true,
+     "sha256": "e8b31cd9edbd11885fbb898d09fea602e800009fa11eab547c2e51ba987ff15d",
+     "size": 44981
+    },
+    {
+     "file_id": "4217dcafe8dd46d0994ee5fab52b6707",
+     "source_rel": "b0052.zip",
+     "ok": true,
+     "sha256": "c2de6e8e1e307b2c564c7a96bc128e20877839b87c4e12edad147c753a88b353",
+     "size": 13911
+    },
+    {
+     "file_id": "d63cb3bd7c12487c9b256df775199e3b",
+     "source_rel": "b0053.zip",
+     "ok": true,
+     "sha256": "92143153c2d641aedf3e172de84876ee6d9a7a88aa36252c14752a4d222c1c55",
+     "size": 19826
+    },
+    {
+     "file_id": "f65e5dd89d974e228d3588e4c0791549",
+     "source_rel": "b0054.js",
+     "ok": true,
+     "sha256": "726cb4bb551391121dac47c65333864ae36a2cdb8a2f27ac5a26ac766b034529",
+     "size": 3278
+    },
+    {
+     "file_id": "dbb36dcf15b748e0943af5bb4a6f8d6f",
+     "source_rel": "b0055.js",
+     "ok": true,
+     "sha256": "13cfa521ca54d56c74e2502a18a5b17ce5faa7e60e115e347d18df8289882659",
+     "size": 4412
+    },
+    {
+     "file_id": "bd9b1ef1fd2d44a8a0ec25136934a5de",
+     "source_rel": "b0056.js",
+     "ok": true,
+     "sha256": "0207d014db14f81df175746820ede9a684d8e5272f4e274f0a29c1a8bc5dbef7",
+     "size": 2260
+    },
+    {
+     "file_id": "419c826ddd694a78981e7170143107d0",
+     "source_rel": "b0057.md",
+     "ok": true,
+     "sha256": "1a1eadb7f2d4c7ccf6b6cc5efb970c1f28c1242cf3e5538455a4fc26962464d1",
+     "size": 2822
+    },
+    {
+     "file_id": "0cbe6135f16b4faaa9bc90d7e375850d",
+     "source_rel": "b0058.js",
+     "ok": true,
+     "sha256": "22bad593d954d48c897ff4ce4a709d2b5c8bbd918598515ab98be5df1710b080",
+     "size": 18562
+    },
+    {
+     "file_id": "550d2dbef183444a907febb97b1369c6",
+     "source_rel": "b0059.py",
+     "ok": true,
+     "sha256": "144e301dd512a36bca78983f23d35d722c5fbafe7141e190c8d95d5e3b6180e7",
+     "size": 25874
+    },
+    {
+     "file_id": "2e67a91326134423990222119d958196",
+     "source_rel": "b0060.py",
+     "ok": true,
+     "sha256": "f89d2acfb2b3b1c20d346e4279814ca06abe02134a30ebcde4aac111879fa5b7",
+     "size": 1495
+    },
+    {
+     "file_id": "7d3e3a0c26264bc2b997d753a9f19d39",
+     "source_rel": "b0061.py",
+     "ok": true,
+     "sha256": "a0694b4a98a32cf48fa1625d66fd8f71fd121afd24634a2991b3783a70db8433",
+     "size": 6506
+    },
+    {
+     "file_id": "66006c04c49f4cf6939e03d615224e88",
+     "source_rel": "b0062.py",
+     "ok": true,
+     "sha256": "8af4a17156f9f4543f2af5727af573003e7acb6bdd93c0c3c4760911063352a6",
+     "size": 3480
+    },
+    {
+     "file_id": "d043e84ec5bd48e5ae63235005bd73e2",
+     "source_rel": "b0063.py",
+     "ok": true,
+     "sha256": "1e6a7ecd5f6f8c02729fc4f869ddbb1cd1d6663cfe5b167e0060d363a7e9cf2b",
+     "size": 3380
+    },
+    {
+     "file_id": "cb58c402611c4a6f830c4241dffeaa73",
+     "source_rel": "b0064.pdf",
+     "ok": true,
+     "sha256": "33dfbae606892a2df55967006b30297694fb84483ebe08df79438c8381fca409",
+     "size": 1986841
+    },
+    {
+     "file_id": "a8acd7c9a126425abbae0b789944dddc",
+     "source_rel": "b0065.pdf",
+     "ok": true,
+     "sha256": "a29296fd0ff6c46ba7664462d79ba115fab5a4d3538c7c6a851c6664a11f10ce",
+     "size": 1698032
+    },
+    {
+     "file_id": "198c77216bc14f02a4725611e0e89842",
+     "source_rel": "b0066.pdf",
+     "ok": true,
+     "sha256": "646249c070b9dcac0e98cf2924bc3aea9e46a1ff841e698fcbd6908bee7e79a3",
+     "size": 1797249
+    },
+    {
+     "file_id": "e6bcee68eb054ae0b0792ffaa05d0982",
+     "source_rel": "b0067.pdf",
+     "ok": true,
+     "sha256": "bd608a54430f80b99de1f8a4f5427d582f38f7833f37325c7f30f3efb6b63750",
+     "size": 1755218
+    },
+    {
+     "file_id": "ed91fa37a94a43b3ba32565b9d86e64c",
+     "source_rel": "b0068.jpg",
+     "ok": true,
+     "sha256": "dfe49e7bf73ad15c2a04b1efb6fddaf020af13a2a940b92e688b0bc3d38882ae",
+     "size": 612149
+    },
+    {
+     "file_id": "a3cdd9823a764c578a45513f2bdca6f1",
+     "source_rel": "b0069.jpg",
+     "ok": true,
+     "sha256": "97b0c627adf067512381532ab6d2a863c177ef858f1e01d22da00e3eabe7a298",
+     "size": 205282
+    },
+    {
+     "file_id": "4a9ba3dc99e24c2d89fbc7574090c1c3",
+     "source_rel": "b0070.pdf",
+     "ok": true,
+     "sha256": "0cc48af9f1b3a823356f4807567be05fc7b51c85f48912bb67d9bd386c60ff3b",
+     "size": 2390377
+    },
+    {
+     "file_id": "eb5211cc0b6f4accab7a8772d5471a4b",
+     "source_rel": "b0071.pdf",
+     "ok": true,
+     "sha256": "8d636c20ca3dc8d9dc42d0cebe2a6975452cae00e881d696d930171ad97fe3f2",
+     "size": 2577484
+    },
+    {
+     "file_id": "8252c9b9b1b949ff8d1de6f26603beb2",
+     "source_rel": "b0072.pdf",
+     "ok": true,
+     "sha256": "c7fa42bb15c38d7aa0e09fb09c61da7ea7fb43df8b723ae8fb8fd31944cc7776",
+     "size": 1946716
+    },
+    {
+     "file_id": "b1c4416b7bd5414ba646d7d3571bdc5b",
+     "source_rel": "b0073.pdf",
+     "ok": true,
+     "sha256": "19c76071c2daa853f9151ba31c7881bebe2645d38db05db89777906259ec1cf6",
+     "size": 2658636
+    },
+    {
+     "file_id": "dab31689ca1e4476b0d490a60e4c3cf4",
+     "source_rel": "b0074.docx",
+     "ok": true,
+     "sha256": "7b19315234de6b244abbc25ba57b6a7444bbbc0d79d9dc652bf4acb7b4f55463",
+     "size": 177385
+    },
+    {
+     "file_id": "1fcf8a6eefae4fbcb2f0b7a721ffc951",
+     "source_rel": "b0075.png",
+     "ok": true,
+     "sha256": "2441cf1b08262046d8c5b805c2160751541aad87b8301dbb7a944decfe69433a",
+     "size": 354613
+    },
+    {
+     "file_id": "a52bb2d480c64ffe9335ce3c572942b0",
+     "source_rel": "b0076.png",
+     "ok": true,
+     "sha256": "296a552035fadbc8b8f238c9868d184c52dcb030e8bef9c0fbda3699798e74e6",
+     "size": 347683
+    },
+    {
+     "file_id": "fbcd80eddb5b46fab8d575c74b6b5497",
+     "source_rel": "b0077.png",
+     "ok": true,
+     "sha256": "4ccddef16bd1e96f6c2a908e3efdff44a6ef7db006c6c7a38663a90a011bd609",
+     "size": 277154
+    },
+    {
+     "file_id": "9e20197bfe8341428e76d85c65b665bb",
+     "source_rel": "b0078.md",
+     "ok": true,
+     "sha256": "0e7e56d8fc71bcdf20d06c06fb8071c785185abb11d02cf2e745284da06671ed",
+     "size": 14252
+    },
+    {
+     "file_id": "62e155042fae42129c94160a11082880",
+     "source_rel": "b0079.png",
+     "ok": true,
+     "sha256": "26dff384182a126f8b7dcde2c8345876cb03ce900485fbf235c7ca02c8338c7f",
+     "size": 370571
+    },
+    {
+     "file_id": "e2ea165066384a2c8ce6f03d4b4fa1b6",
+     "source_rel": "b0080.png",
+     "ok": true,
+     "sha256": "0a3057ebb92aa19181c301eed7da4fdd3698e625e783b34bdb8ee21d039dd304",
+     "size": 393674
+    },
+    {
+     "file_id": "47adf7d7058548098e5cc256412b9e68",
+     "source_rel": "b0081.png",
+     "ok": true,
+     "sha256": "8e273e48e2caac4817f48b908816ba5f4e9f01a74a8ea83e0395f1d427925045",
+     "size": 345531
+    },
+    {
+     "file_id": "1cda84cc006c4c1881bfd12257074d11",
+     "source_rel": "b0082.docx",
+     "ok": true,
+     "sha256": "1bb9454fa7cfb8e15d058c0a6eaeaca83701564db6417fa9e6043e4e47903791",
+     "size": 412352
+    },
+    {
+     "file_id": "b707a57dcc5a49bf9672b8b469b119fd",
+     "source_rel": "b0083.pdf",
+     "ok": true,
+     "sha256": "cc8181e86937385a76217a7d36bd23dc277b010f9a27d16d57d6df389768fa91",
+     "size": 4343515
+    },
+    {
+     "file_id": "4636928e682d4d6baa6d41d318acf45b",
+     "source_rel": "b0084.pdf",
+     "ok": true,
+     "sha256": "2877de51e1a4f7c799c60615b00b2521757d8d60bc06b4992c373c298ec16b13",
+     "size": 5784110
+    },
+    {
+     "file_id": "d9caa3fbe38e4005a4e68d862440416f",
+     "source_rel": "b0085.pdf",
+     "ok": true,
+     "sha256": "efaa199a656f30734be04624f0ac7c3ce0c836e091d58d92b2414f5c93904cc2",
+     "size": 2557482
+    },
+    {
+     "file_id": "1eb7a0eb285f4686b329b397ca413427",
+     "source_rel": "b0086.pdf",
+     "ok": true,
+     "sha256": "d84786ca7cabf1e694374a1bae70dc212cfa29b9daa1e6c3399df145d08ceea6",
+     "size": 5344657
+    },
+    {
+     "file_id": "1c28e71c8cdc4d05a85eb79b852b9cac",
+     "source_rel": "b0087.md",
+     "ok": true,
+     "sha256": "d711546cd3c82a0073057504da240e749f87f26bd9317d6ff4c845a7119e9ddb",
+     "size": 21210
+    },
+    {
+     "file_id": "b39c23253e684f58bf38cc782b5f7383",
+     "source_rel": "b0088.docx",
+     "ok": true,
+     "sha256": "7ca9887cfc322f18b2764352da53c492ef7fc6d185d8a727cc3f67538861e6a6",
+     "size": 165507
+    },
+    {
+     "file_id": "085624392b044f6582df729a71ded7a6",
+     "source_rel": "b0089.md",
+     "ok": true,
+     "sha256": "63cb321fe0d9c76e06c2fe5c1bbcbda8959c05610b9c16a416c1920f3895e08c",
+     "size": 15979
+    },
+    {
+     "file_id": "07176ff04ff74312833a263b5809dc42",
+     "source_rel": "b0090.pdf",
+     "ok": true,
+     "sha256": "543a136eb6c4df4a3f2a0189b87f8b3548b888fca90cc3ee41362317d9fb109d",
+     "size": 757090
+    },
+    {
+     "file_id": "389f60a5617f4d5e8f282a8ff23059e2",
+     "source_rel": "b0091.pdf",
+     "ok": true,
+     "sha256": "34a51c1952aa039a3ea346f00722c110e62da43e8da9a3f9467066b5606812f1",
+     "size": 669528
+    },
+    {
+     "file_id": "e42230b91c964153a53ae025d3db61a0",
+     "source_rel": "b0092.pdf",
+     "ok": true,
+     "sha256": "683935664e0265b912ca3e397f74a11d1be44f6911cb72e83a20893dfe36f398",
+     "size": 3171672
+    },
+    {
+     "file_id": "84630a45655c48c1a1afaf6b3e9f2264",
+     "source_rel": "b0093.pdf",
+     "ok": true,
+     "sha256": "8f67c30d7249817c82146eb911370e6e95080d5b9af0765c07611ab225181b0e",
+     "size": 2320948
+    },
+    {
+     "file_id": "4fad37585e504a3ba224029dad34f9f6",
+     "source_rel": "b0094.md",
+     "ok": true,
+     "sha256": "7c0a6810edca4a5b0e60230611b7bb3d6be76ccb6cc6aa99dbbfe9306d6a481d",
+     "size": 14321
+    },
+    {
+     "file_id": "ff793ed503b145d7a7cf49730ab9b511",
+     "source_rel": "b0095.md",
+     "ok": true,
+     "sha256": "2ee32a05ca4fc270677230a4d7b3871c79c703e697dd4f135791f37e2ed7b672",
+     "size": 3572
+    },
+    {
+     "file_id": "05787ff7063742699eff8afd9f7d3618",
+     "source_rel": "b0096.md",
+     "ok": true,
+     "sha256": "9b1d15ceedb7706f43e56f68e430aaa84bb094da2c17c54e844bbb8a61df684f",
+     "size": 15793
+    },
+    {
+     "file_id": "028f98b68d8e4909a73465adfa33d179",
+     "source_rel": "b0097.md",
+     "ok": true,
+     "sha256": "980bce658a408bac785ddecfdfcccfd6334336959c1372b5f35ffcf498ac37a1",
+     "size": 14061
+    },
+    {
+     "file_id": "1250570e72a04cdbaf1a4cea3b5e9e5e",
+     "source_rel": "b0098.md",
+     "ok": true,
+     "sha256": "05739b7ca49517ba4b5b5b6f72d41e850825e382755863bc0e6e8a2371be5561",
+     "size": 12831
+    },
+    {
+     "file_id": "f87aedfd46bb40558b3840ae031fd3c7",
+     "source_rel": "b0099.pdf",
+     "ok": true,
+     "sha256": "9b1d1a9f682468382bc613a1d3f975cbfcfc4d3f9a3f00b7fbfe6efea8255ee3",
+     "size": 2016384
+    },
+    {
+     "file_id": "e27ede3fb8414151b0e78d142f87c0bb",
+     "source_rel": "b0100.pdf",
+     "ok": true,
+     "sha256": "85095ea5ca4ab9ff6fdf32aef5a092dcdcfb44f04a0e9aa0f7c76b3bf0637ca3",
+     "size": 719894
+    },
+    {
+     "file_id": "eb3acf4686d64036aeb0d50999829105",
+     "source_rel": "b0101.docx",
+     "ok": true,
+     "sha256": "c861b761c5e23962f74d0ee8185b1deda8b37aff9511327a26c99484985fd476",
+     "size": 200735
+    }
+   ],
+   "note": "verifiable evidence only; cannot rule out external processes outside this process"
+  },
+  "output_integrity": {
+   "checked": 101,
+   "all_verified": true,
+   "files": [
+    {
+     "file_id": "cef374aa163145ed80972cf2b459f54d",
+     "target_rel": "图片素材/<redacted>.jpg",
+     "ok": true,
+     "sha256": "12d0290177dfeb8a7e3732c05959108692d516381951447427cf269c57991b4c",
+     "status": "ok"
+    },
+    {
+     "file_id": "b591c015ac284d898ed931094c247c80",
+     "target_rel": "招投标文件/<redacted>.docx",
+     "ok": true,
+     "sha256": "8fb1660e4fa328e6787abd58b51d33de1d8ab6876658f7cf0257faf212b1f67c",
+     "status": "ok"
+    },
+    {
+     "file_id": "2a7f820d9ffa4f02901b132a418d39de",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "dda67a7454ebf85e671e15f370817141a5c74ed9b7dcd2496f3bfc04ed711338",
+     "status": "ok"
+    },
+    {
+     "file_id": "76fb5c7462144769a3c07af1ac488252",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "41319cac3d438aba615fa369caf1c60e13d3e4ed4f3eef47b24ec1009d1d6497",
+     "status": "ok"
+    },
+    {
+     "file_id": "d6076e3340df40f88bf22ea8f6143e23",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "0c80a93ca2e1709117988050eff58ae336aa9c2ca5362da2a7ce0354a2033ca0",
+     "status": "ok"
+    },
+    {
+     "file_id": "92b4a0e0608c48748a776574e452827c",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "3414fb8285e06b6a6edaffaaaa47d0b7b2d18f1038c0e87b3047098d08a0a256",
+     "status": "ok"
+    },
+    {
+     "file_id": "fc99e747e26b4ddb91310ab01be28948",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "74e3e86e92b8db2f0a436be5181c7145b8df6b1b031973ee45cf1194be0bd411",
+     "status": "ok"
+    },
+    {
+     "file_id": "0fbf8de8c0e64512864547e391a06534",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "3192777fec05ac1b4fc3423d272c46f618c78133eef0be7c9c5b735e08942162",
+     "status": "ok"
+    },
+    {
+     "file_id": "c630dccf827b44fca273a7339524fa96",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "5c615935f49edff6e2b26f85903b20f77bd24472aa762ecc3f654c3ff0f17402",
+     "status": "ok"
+    },
+    {
+     "file_id": "6922ac2127a44a36956d9fec277e0c47",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "4da12fece483f302d7611f859a00af4886b222d6c48a791b640b777504f2a974",
+     "status": "ok"
+    },
+    {
+     "file_id": "74d3fca21bf4413bb44f188e938be842",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "eb1d6412cc5ce420b803ed0e3a7dd94bb2c19fce9dfb1a246c94d849d2d5416b",
+     "status": "ok"
+    },
+    {
+     "file_id": "b857b33d24ec4b1abef6ce41cc9b70ba",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "d01a489f070bcf01b6e834362ffcb73dc4b4afb28529d1c78d1b76f019856130",
+     "status": "ok"
+    },
+    {
+     "file_id": "3b4e4d0647564bbaac804d4d24278d6c",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "789ded4652f3bf0250b4c9d1205622976c80254c1ae9bb0e0d70d1d7ccfb0cc0",
+     "status": "ok"
+    },
+    {
+     "file_id": "7c742ec69f0c41de9095173966a6d9f6",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "ac2ad132a4b0ef2e018e72e50d15d911b2557b30728f6f3b66843e685a895105",
+     "status": "ok"
+    },
+    {
+     "file_id": "0522487a1a644dee9d89d59052c1b313",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "8594d43aca26c131e7573c802ff1c458543cbe14d4b4c93727703c53291b65bd",
+     "status": "ok"
+    },
+    {
+     "file_id": "07788559af1d47e087ad42fc81a9c101",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "deda34418b2ec4b7c52d18f49811709121ae10cb1850f85ffb16e7f07a8f85be",
+     "status": "ok"
+    },
+    {
+     "file_id": "ffaadbcc259f43fd80534e88bf319267",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "67d97b4a96e4a0b833993e73cd36d74b4742d0be466be4e63ebeb2156983b950",
+     "status": "ok"
+    },
+    {
+     "file_id": "29194ccdfdb94594943f934340192214",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "b89c3a0bd040dd0826925e9bcb9317b54292f2ce621eb76108c9d30d22d5d572",
+     "status": "ok"
+    },
+    {
+     "file_id": "214c883f50f94f6597b8d3877c158a44",
+     "target_rel": "教学与考试资料/<redacted>.docx",
+     "ok": true,
+     "sha256": "f93080f163b3bf3fc973872f51841458b84bab8970c145809dea96356282660a",
+     "status": "ok"
+    },
+    {
+     "file_id": "11cdfba356314ef08197ac45e67a7e92",
+     "target_rel": "教学与考试资料/<redacted>.docx",
+     "ok": true,
+     "sha256": "e8eb9806464eb21f9280bf204c1e2ddfd9621041c3543dd54daf59ebaeb2545f",
+     "status": "ok"
+    },
+    {
+     "file_id": "2d25f99854b14af8819b0599a01b7859",
+     "target_rel": "招投标文件/<redacted>.docx",
+     "ok": true,
+     "sha256": "0e3cc2790f6cb9957700357bca73b16c18c3637edd4d0e0293e0f5d972f6936d",
+     "status": "ok"
+    },
+    {
+     "file_id": "69b65944a16d438f9648a8ee0c27e042",
+     "target_rel": "电子书/<redacted>.epub",
+     "ok": true,
+     "sha256": "e5dbd5340fd861e0b418e163ee7462b7c035633bd89367af4b97762d4c1bf87a",
+     "status": "ok"
+    },
+    {
+     "file_id": "043fa082e2e34d36872e345394e2097f",
+     "target_rel": "学习笔记与教程/<redacted>.pdf",
+     "ok": true,
+     "sha256": "281c2ae82b75d82b10cc6e2d57117840153a8df8d85358004d502462e66a372a",
+     "status": "ok"
+    },
+    {
+     "file_id": "091b075eea1f43fca918df8cad75438f",
+     "target_rel": "学习笔记与教程/<redacted>.pdf",
+     "ok": true,
+     "sha256": "b315362db3ce971c878673a39cb8377d7f1822bb792066e660a3066392407a8b",
+     "status": "ok"
+    },
+    {
+     "file_id": "49482a2dac7b44a58040cb720169daef",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "d7df73680b2cddef017726118e2da284144adf236f735287be1095c00ae07ba3",
+     "status": "ok"
+    },
+    {
+     "file_id": "a1afcc65ede7460984cebbe7d4df341a",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "4ceafaa0d93924ab00a99277c574344bc1139ae3151463005f79e8be5b286565",
+     "status": "ok"
+    },
+    {
+     "file_id": "5829f118f4d841df956c3cebbec9860f",
+     "target_rel": "图片素材/<redacted>.png",
+     "ok": true,
+     "sha256": "8c4470c903eb0f841aec68dcee4ef555d04b6ebeab39e509e2a9653ae31111fc",
+     "status": "ok"
+    },
+    {
+     "file_id": "891a2d5a58e049beaff979f49c14d57a",
+     "target_rel": "图片素材/<redacted>.png",
+     "ok": true,
+     "sha256": "a2b2f9f170a9e6e0b0350398123c8adc53e8f316029488e65d495345b693df5c",
+     "status": "ok"
+    },
+    {
+     "file_id": "1008317ce47e46ddb8ef5ba15f9ad585",
+     "target_rel": "代码与技术文档/<redacted>.json",
+     "ok": true,
+     "sha256": "a12fcef8331d8ee613de5532c383f58405e13e2d22376444fc2780e823143a5d",
+     "status": "ok"
+    },
+    {
+     "file_id": "5143a67c5909459da7a37a4898233334",
+     "target_rel": "代码与技术文档/<redacted>.json",
+     "ok": true,
+     "sha256": "9f193c37eb4c7640b04a7051165de11f79f8a2fd867d665f727a8d3603aeae39",
+     "status": "ok"
+    },
+    {
+     "file_id": "4579493359144d15b1cc9bbf9974e502",
+     "target_rel": "代码与技术文档/<redacted>.json",
+     "ok": true,
+     "sha256": "f3506c5db8587c4c3627de022f721c3c8dfb445aa280dab69881b595cda278c9",
+     "status": "ok"
+    },
+    {
+     "file_id": "dc42531e077144fb9d5df22d8c60a662",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "38f9a2f6d93805c8370514615af948d322719d6da2b626c0fb06304e4007aa2a",
+     "status": "ok"
+    },
+    {
+     "file_id": "40b30d40097741ec8c31bb69e572129f",
+     "target_rel": "研究报告/<redacted>.md",
+     "ok": true,
+     "sha256": "36d2fde5e3cd27fd9681645e66ddfe687e89e410ba13666630382c6d8b07940f",
+     "status": "ok"
+    },
+    {
+     "file_id": "8701c590b81344bfbe3f1815c427c8bf",
+     "target_rel": "学习笔记与教程/<redacted>.pdf",
+     "ok": true,
+     "sha256": "76d7d1d06e29f50cd353745e3f895cbb91e11eba47f9c14fa8e2b6e386d3c360",
+     "status": "ok"
+    },
+    {
+     "file_id": "a1eb342f96024dc4845419b6d422f966",
+     "target_rel": "压缩包/<redacted>.zip",
+     "ok": true,
+     "sha256": "907319b42c87056999a36f48a6c7cfd41dc73e58dbb3f439eff718ad385973f2",
+     "status": "ok"
+    },
+    {
+     "file_id": "f40f202d136a462baf4956e643054a48",
+     "target_rel": "代码与技术文档/<redacted>.js",
+     "ok": true,
+     "sha256": "c9e175c9778e3ae63d5b04bb7ebd675492cea656a44ae93d3607172740d9cbfc",
+     "status": "ok"
+    },
+    {
+     "file_id": "ec49cf2cdb974e00ad9321dc20ff1654",
+     "target_rel": "压缩包/<redacted>.zip",
+     "ok": true,
+     "sha256": "e80b037502b58507c655ea437394ebc38ae3eb32da27051e2ba00eda7d9800a7",
+     "status": "ok"
+    },
+    {
+     "file_id": "1131ec668e924c25a380551c87006249",
+     "target_rel": "压缩包/<redacted>.zip",
+     "ok": true,
+     "sha256": "cdb4fed3952ca74b456205b23ecd72bbb3a1369d8378d1032eeceefd7aa1e388",
+     "status": "ok"
+    },
+    {
+     "file_id": "b2e64df89a3849ceb2c1510267faa5f1",
+     "target_rel": "代码与技术文档/<redacted>.yaml",
+     "ok": true,
+     "sha256": "0813c5b670a15b6d2a487f9146fea7cc250495713b70407296c6439ef45fb811",
+     "status": "ok"
+    },
+    {
+     "file_id": "c0b03b33b6fc4614a9e3c3fdc1881eeb",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "95cf0d95a4fc0bb64d7393a9433ec05ddd7aabf1dca48309a9dc1a09e2c89d5b",
+     "status": "ok"
+    },
+    {
+     "file_id": "e00c93ea25b249318f6bbbdd8092c20c",
+     "target_rel": "研究报告/<redacted>.md",
+     "ok": true,
+     "sha256": "71b45ee48743232b44ce8515cdca8e8964c05a1ec910c2c12d359c27f0037dad",
+     "status": "ok"
+    },
+    {
+     "file_id": "a7a5803ad4e3413eaa65d6491dab6cee",
+     "target_rel": "代码与技术文档/<redacted>.toml",
+     "ok": true,
+     "sha256": "bc97f342dca893d0d3fa0f43ba9acd27eae39dcc550efd624b758f663510cda5",
+     "status": "ok"
+    },
+    {
+     "file_id": "707c0c03c8854034b43ee78424d0cb89",
+     "target_rel": "代码与技术文档/<redacted>.py",
+     "ok": true,
+     "sha256": "a3b0ab8eccbbca8d6665fbe1256fab8ed7a9c3fb44e9687a54f170abea5009d9",
+     "status": "ok"
+    },
+    {
+     "file_id": "27b583d1d45e4993a05149767c664225",
+     "target_rel": "代码与技术文档/<redacted>.py",
+     "ok": true,
+     "sha256": "98c8248ec7e65b4c08d0519f01480a976ca541085387eb5191c63bb02a28fc0a",
+     "status": "ok"
+    },
+    {
+     "file_id": "cac643c7646f4fe79d655eccd43bbad4",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "6943e980d86c77ba01962b7d64966223719890fa26dda1c63d671571a0787c65",
+     "status": "ok"
+    },
+    {
+     "file_id": "46e904d3ada1494ab1a2c45ecba36e37",
+     "target_rel": "学习笔记与教程/<redacted>.pdf",
+     "ok": true,
+     "sha256": "915c83af62875a28a98cee9deb25bbc36447fa021d7143499d65e75267df73b9",
+     "status": "ok"
+    },
+    {
+     "file_id": "cf7f5fbb418d42f09449dbc1325465df",
+     "target_rel": "研究报告/<redacted>.pdf",
+     "ok": true,
+     "sha256": "6d76f62aecdd4bdc1181e62f81f38523636192e6fd59b80d7c94adfab531c309",
+     "status": "ok"
+    },
+    {
+     "file_id": "67af4541612d4b2ca9141588c8b607cb",
+     "target_rel": "代码与技术文档/<redacted>.py",
+     "ok": true,
+     "sha256": "abc119ce9e63053fae7ef1cab7ca826c628bddc6c2fdea952c3bba1e984b4e59",
+     "status": "ok"
+    },
+    {
+     "file_id": "80cd5d2b8b6e49f584e0e484bbe42043",
+     "target_rel": "代码与技术文档/<redacted>.py",
+     "ok": true,
+     "sha256": "9485899308cdb889b38b147418867df8dd8177e12f8151990000349cd42a6007",
+     "status": "ok"
+    },
+    {
+     "file_id": "bf08b425edfd40ceb57245218f8f3126",
+     "target_rel": "研究报告/<redacted>.pdf",
+     "ok": true,
+     "sha256": "ca5968560015c94a1b5b7447a89979a389fc1452ef1d1e97d39b4775a4b80bc9",
+     "status": "ok"
+    },
+    {
+     "file_id": "99694d50c7d04433b41b1f4f94e2f2c3",
+     "target_rel": "压缩包/<redacted>.zip",
+     "ok": true,
+     "sha256": "e8b31cd9edbd11885fbb898d09fea602e800009fa11eab547c2e51ba987ff15d",
+     "status": "ok"
+    },
+    {
+     "file_id": "4217dcafe8dd46d0994ee5fab52b6707",
+     "target_rel": "压缩包/<redacted>.zip",
+     "ok": true,
+     "sha256": "c2de6e8e1e307b2c564c7a96bc128e20877839b87c4e12edad147c753a88b353",
+     "status": "ok"
+    },
+    {
+     "file_id": "d63cb3bd7c12487c9b256df775199e3b",
+     "target_rel": "压缩包/<redacted>.zip",
+     "ok": true,
+     "sha256": "92143153c2d641aedf3e172de84876ee6d9a7a88aa36252c14752a4d222c1c55",
+     "status": "ok"
+    },
+    {
+     "file_id": "f65e5dd89d974e228d3588e4c0791549",
+     "target_rel": "代码与技术文档/<redacted>.js",
+     "ok": true,
+     "sha256": "726cb4bb551391121dac47c65333864ae36a2cdb8a2f27ac5a26ac766b034529",
+     "status": "ok"
+    },
+    {
+     "file_id": "dbb36dcf15b748e0943af5bb4a6f8d6f",
+     "target_rel": "代码与技术文档/<redacted>.js",
+     "ok": true,
+     "sha256": "13cfa521ca54d56c74e2502a18a5b17ce5faa7e60e115e347d18df8289882659",
+     "status": "ok"
+    },
+    {
+     "file_id": "bd9b1ef1fd2d44a8a0ec25136934a5de",
+     "target_rel": "代码与技术文档/<redacted>.js",
+     "ok": true,
+     "sha256": "0207d014db14f81df175746820ede9a684d8e5272f4e274f0a29c1a8bc5dbef7",
+     "status": "ok"
+    },
+    {
+     "file_id": "419c826ddd694a78981e7170143107d0",
+     "target_rel": "代码与技术文档/<redacted>.md",
+     "ok": true,
+     "sha256": "1a1eadb7f2d4c7ccf6b6cc5efb970c1f28c1242cf3e5538455a4fc26962464d1",
+     "status": "ok"
+    },
+    {
+     "file_id": "0cbe6135f16b4faaa9bc90d7e375850d",
+     "target_rel": "代码与技术文档/<redacted>.js",
+     "ok": true,
+     "sha256": "22bad593d954d48c897ff4ce4a709d2b5c8bbd918598515ab98be5df1710b080",
+     "status": "ok"
+    },
+    {
+     "file_id": "550d2dbef183444a907febb97b1369c6",
+     "target_rel": "代码与技术文档/<redacted>.py",
+     "ok": true,
+     "sha256": "144e301dd512a36bca78983f23d35d722c5fbafe7141e190c8d95d5e3b6180e7",
+     "status": "ok"
+    },
+    {
+     "file_id": "2e67a91326134423990222119d958196",
+     "target_rel": "代码与技术文档/<redacted>.py",
+     "ok": true,
+     "sha256": "f89d2acfb2b3b1c20d346e4279814ca06abe02134a30ebcde4aac111879fa5b7",
+     "status": "ok"
+    },
+    {
+     "file_id": "7d3e3a0c26264bc2b997d753a9f19d39",
+     "target_rel": "代码与技术文档/<redacted>.py",
+     "ok": true,
+     "sha256": "a0694b4a98a32cf48fa1625d66fd8f71fd121afd24634a2991b3783a70db8433",
+     "status": "ok"
+    },
+    {
+     "file_id": "66006c04c49f4cf6939e03d615224e88",
+     "target_rel": "代码与技术文档/<redacted>.py",
+     "ok": true,
+     "sha256": "8af4a17156f9f4543f2af5727af573003e7acb6bdd93c0c3c4760911063352a6",
+     "status": "ok"
+    },
+    {
+     "file_id": "d043e84ec5bd48e5ae63235005bd73e2",
+     "target_rel": "代码与技术文档/<redacted>.py",
+     "ok": true,
+     "sha256": "1e6a7ecd5f6f8c02729fc4f869ddbb1cd1d6663cfe5b167e0060d363a7e9cf2b",
+     "status": "ok"
+    },
+    {
+     "file_id": "cb58c402611c4a6f830c4241dffeaa73",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "33dfbae606892a2df55967006b30297694fb84483ebe08df79438c8381fca409",
+     "status": "ok"
+    },
+    {
+     "file_id": "a8acd7c9a126425abbae0b789944dddc",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "a29296fd0ff6c46ba7664462d79ba115fab5a4d3538c7c6a851c6664a11f10ce",
+     "status": "ok"
+    },
+    {
+     "file_id": "198c77216bc14f02a4725611e0e89842",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "646249c070b9dcac0e98cf2924bc3aea9e46a1ff841e698fcbd6908bee7e79a3",
+     "status": "ok"
+    },
+    {
+     "file_id": "e6bcee68eb054ae0b0792ffaa05d0982",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "bd608a54430f80b99de1f8a4f5427d582f38f7833f37325c7f30f3efb6b63750",
+     "status": "ok"
+    },
+    {
+     "file_id": "ed91fa37a94a43b3ba32565b9d86e64c",
+     "target_rel": "图片素材/<redacted>.jpg",
+     "ok": true,
+     "sha256": "dfe49e7bf73ad15c2a04b1efb6fddaf020af13a2a940b92e688b0bc3d38882ae",
+     "status": "ok"
+    },
+    {
+     "file_id": "a3cdd9823a764c578a45513f2bdca6f1",
+     "target_rel": "图片素材/<redacted>.jpg",
+     "ok": true,
+     "sha256": "97b0c627adf067512381532ab6d2a863c177ef858f1e01d22da00e3eabe7a298",
+     "status": "ok"
+    },
+    {
+     "file_id": "4a9ba3dc99e24c2d89fbc7574090c1c3",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "0cc48af9f1b3a823356f4807567be05fc7b51c85f48912bb67d9bd386c60ff3b",
+     "status": "ok"
+    },
+    {
+     "file_id": "eb5211cc0b6f4accab7a8772d5471a4b",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "8d636c20ca3dc8d9dc42d0cebe2a6975452cae00e881d696d930171ad97fe3f2",
+     "status": "ok"
+    },
+    {
+     "file_id": "8252c9b9b1b949ff8d1de6f26603beb2",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "c7fa42bb15c38d7aa0e09fb09c61da7ea7fb43df8b723ae8fb8fd31944cc7776",
+     "status": "ok"
+    },
+    {
+     "file_id": "b1c4416b7bd5414ba646d7d3571bdc5b",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "19c76071c2daa853f9151ba31c7881bebe2645d38db05db89777906259ec1cf6",
+     "status": "ok"
+    },
+    {
+     "file_id": "dab31689ca1e4476b0d490a60e4c3cf4",
+     "target_rel": "招投标文件/<redacted>.docx",
+     "ok": true,
+     "sha256": "7b19315234de6b244abbc25ba57b6a7444bbbc0d79d9dc652bf4acb7b4f55463",
+     "status": "ok"
+    },
+    {
+     "file_id": "1fcf8a6eefae4fbcb2f0b7a721ffc951",
+     "target_rel": "图片素材/<redacted>.png",
+     "ok": true,
+     "sha256": "2441cf1b08262046d8c5b805c2160751541aad87b8301dbb7a944decfe69433a",
+     "status": "ok"
+    },
+    {
+     "file_id": "a52bb2d480c64ffe9335ce3c572942b0",
+     "target_rel": "图片素材/<redacted>.png",
+     "ok": true,
+     "sha256": "296a552035fadbc8b8f238c9868d184c52dcb030e8bef9c0fbda3699798e74e6",
+     "status": "ok"
+    },
+    {
+     "file_id": "fbcd80eddb5b46fab8d575c74b6b5497",
+     "target_rel": "图片素材/<redacted>.png",
+     "ok": true,
+     "sha256": "4ccddef16bd1e96f6c2a908e3efdff44a6ef7db006c6c7a38663a90a011bd609",
+     "status": "ok"
+    },
+    {
+     "file_id": "9e20197bfe8341428e76d85c65b665bb",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "0e7e56d8fc71bcdf20d06c06fb8071c785185abb11d02cf2e745284da06671ed",
+     "status": "ok"
+    },
+    {
+     "file_id": "62e155042fae42129c94160a11082880",
+     "target_rel": "图片素材/<redacted>.png",
+     "ok": true,
+     "sha256": "26dff384182a126f8b7dcde2c8345876cb03ce900485fbf235c7ca02c8338c7f",
+     "status": "ok"
+    },
+    {
+     "file_id": "e2ea165066384a2c8ce6f03d4b4fa1b6",
+     "target_rel": "图片素材/<redacted>.png",
+     "ok": true,
+     "sha256": "0a3057ebb92aa19181c301eed7da4fdd3698e625e783b34bdb8ee21d039dd304",
+     "status": "ok"
+    },
+    {
+     "file_id": "47adf7d7058548098e5cc256412b9e68",
+     "target_rel": "图片素材/<redacted>.png",
+     "ok": true,
+     "sha256": "8e273e48e2caac4817f48b908816ba5f4e9f01a74a8ea83e0395f1d427925045",
+     "status": "ok"
+    },
+    {
+     "file_id": "1cda84cc006c4c1881bfd12257074d11",
+     "target_rel": "招投标文件/<redacted>.docx",
+     "ok": true,
+     "sha256": "1bb9454fa7cfb8e15d058c0a6eaeaca83701564db6417fa9e6043e4e47903791",
+     "status": "ok"
+    },
+    {
+     "file_id": "b707a57dcc5a49bf9672b8b469b119fd",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "cc8181e86937385a76217a7d36bd23dc277b010f9a27d16d57d6df389768fa91",
+     "status": "ok"
+    },
+    {
+     "file_id": "4636928e682d4d6baa6d41d318acf45b",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "2877de51e1a4f7c799c60615b00b2521757d8d60bc06b4992c373c298ec16b13",
+     "status": "ok"
+    },
+    {
+     "file_id": "d9caa3fbe38e4005a4e68d862440416f",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "efaa199a656f30734be04624f0ac7c3ce0c836e091d58d92b2414f5c93904cc2",
+     "status": "ok"
+    },
+    {
+     "file_id": "1eb7a0eb285f4686b329b397ca413427",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "d84786ca7cabf1e694374a1bae70dc212cfa29b9daa1e6c3399df145d08ceea6",
+     "status": "ok"
+    },
+    {
+     "file_id": "1c28e71c8cdc4d05a85eb79b852b9cac",
+     "target_rel": "教学与考试资料/<redacted>.md",
+     "ok": true,
+     "sha256": "d711546cd3c82a0073057504da240e749f87f26bd9317d6ff4c845a7119e9ddb",
+     "status": "ok"
+    },
+    {
+     "file_id": "b39c23253e684f58bf38cc782b5f7383",
+     "target_rel": "招投标文件/<redacted>.docx",
+     "ok": true,
+     "sha256": "7ca9887cfc322f18b2764352da53c492ef7fc6d185d8a727cc3f67538861e6a6",
+     "status": "ok"
+    },
+    {
+     "file_id": "085624392b044f6582df729a71ded7a6",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "63cb321fe0d9c76e06c2fe5c1bbcbda8959c05610b9c16a416c1920f3895e08c",
+     "status": "ok"
+    },
+    {
+     "file_id": "07176ff04ff74312833a263b5809dc42",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "543a136eb6c4df4a3f2a0189b87f8b3548b888fca90cc3ee41362317d9fb109d",
+     "status": "ok"
+    },
+    {
+     "file_id": "389f60a5617f4d5e8f282a8ff23059e2",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "34a51c1952aa039a3ea346f00722c110e62da43e8da9a3f9467066b5606812f1",
+     "status": "ok"
+    },
+    {
+     "file_id": "e42230b91c964153a53ae025d3db61a0",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "683935664e0265b912ca3e397f74a11d1be44f6911cb72e83a20893dfe36f398",
+     "status": "ok"
+    },
+    {
+     "file_id": "84630a45655c48c1a1afaf6b3e9f2264",
+     "target_rel": "教学与考试资料/<redacted>.pdf",
+     "ok": true,
+     "sha256": "8f67c30d7249817c82146eb911370e6e95080d5b9af0765c07611ab225181b0e",
+     "status": "ok"
+    },
+    {
+     "file_id": "4fad37585e504a3ba224029dad34f9f6",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "7c0a6810edca4a5b0e60230611b7bb3d6be76ccb6cc6aa99dbbfe9306d6a481d",
+     "status": "ok"
+    },
+    {
+     "file_id": "ff793ed503b145d7a7cf49730ab9b511",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "2ee32a05ca4fc270677230a4d7b3871c79c703e697dd4f135791f37e2ed7b672",
+     "status": "ok"
+    },
+    {
+     "file_id": "05787ff7063742699eff8afd9f7d3618",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "9b1d15ceedb7706f43e56f68e430aaa84bb094da2c17c54e844bbb8a61df684f",
+     "status": "ok"
+    },
+    {
+     "file_id": "028f98b68d8e4909a73465adfa33d179",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "980bce658a408bac785ddecfdfcccfd6334336959c1372b5f35ffcf498ac37a1",
+     "status": "ok"
+    },
+    {
+     "file_id": "1250570e72a04cdbaf1a4cea3b5e9e5e",
+     "target_rel": "学习笔记与教程/<redacted>.md",
+     "ok": true,
+     "sha256": "05739b7ca49517ba4b5b5b6f72d41e850825e382755863bc0e6e8a2371be5561",
+     "status": "ok"
+    },
+    {
+     "file_id": "f87aedfd46bb40558b3840ae031fd3c7",
+     "target_rel": "合同协议/<redacted>.pdf",
+     "ok": true,
+     "sha256": "9b1d1a9f682468382bc613a1d3f975cbfcfc4d3f9a3f00b7fbfe6efea8255ee3",
+     "status": "ok"
+    },
+    {
+     "file_id": "e27ede3fb8414151b0e78d142f87c0bb",
+     "target_rel": "学习笔记与教程/<redacted>.pdf",
+     "ok": true,
+     "sha256": "85095ea5ca4ab9ff6fdf32aef5a092dcdcfb44f04a0e9aa0f7c76b3bf0637ca3",
+     "status": "ok"
+    },
+    {
+     "file_id": "eb3acf4686d64036aeb0d50999829105",
+     "target_rel": "招投标文件/<redacted>.docx",
+     "ok": true,
+     "sha256": "c861b761c5e23962f74d0ee8185b1deda8b37aff9511327a26c99484985fd476",
+     "status": "ok"
+    }
+   ]
+  },
+  "approval": {
+   "id": "7e508a973b634084aa440f97fa6f0c44",
+   "session_id": "0lpwF0yT76MHeN523U6EAzji9CQBUvbp",
+   "actor": "local-user",
+   "channel": "fixed_ui",
+   "confirmed_at": "2026-12-23T04:48:54+00:00",
+   "consumed_at": "2026-12-23T04:48:54+00:00",
+   "consumed_by_execution_id": "ed5f083d7edc4186b2392a557b302b84"
+  },
+  "started_at": "2026-12-23T04:48:54+00:00",
+  "finished_at": "2026-12-23T04:48:56+00:00",
+  "duration_s": 2.0
+ },
+ "plan_summary": {
+  "files_total": 101,
+  "copy_count": 101,
+  "skip_count": 0,
+  "skip_by_reason": {},
+  "outcome": "ALL_COPY",
+  "target_exists": false,
+  "source_root_rel": "tmp/dataset/blind",
+  "target_root_rel": "tmp/targets/blind_run1",
+  "entries": [
+   {
+    "file_id": "cef374aa163145ed80972cf2b459f54d",
+    "operation": "COPY",
+    "source_rel": "b0001.jpg",
+    "target_rel": "图片素材/<redacted>.jpg",
+    "target_rel_sha256_12": "146ff410e8bb",
+    "expected_sha256": "12d0290177dfeb8a7e3732c05959108692d516381951447427cf269c57991b4c",
+    "size": 82512,
+    "skip_reason": null
+   },
+   {
+    "file_id": "b591c015ac284d898ed931094c247c80",
+    "operation": "COPY",
+    "source_rel": "b0002.docx",
+    "target_rel": "招投标文件/<redacted>.docx",
+    "target_rel_sha256_12": "d1d4bb616073",
+    "expected_sha256": "8fb1660e4fa328e6787abd58b51d33de1d8ab6876658f7cf0257faf212b1f67c",
+    "size": 137680,
+    "skip_reason": null
+   },
+   {
+    "file_id": "2a7f820d9ffa4f02901b132a418d39de",
+    "operation": "COPY",
+    "source_rel": "b0003.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "cdcc8ac6f77d",
+    "expected_sha256": "dda67a7454ebf85e671e15f370817141a5c74ed9b7dcd2496f3bfc04ed711338",
+    "size": 1732001,
+    "skip_reason": null
+   },
+   {
+    "file_id": "76fb5c7462144769a3c07af1ac488252",
+    "operation": "COPY",
+    "source_rel": "b0004.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "1275393630a1",
+    "expected_sha256": "41319cac3d438aba615fa369caf1c60e13d3e4ed4f3eef47b24ec1009d1d6497",
+    "size": 929590,
+    "skip_reason": null
+   },
+   {
+    "file_id": "d6076e3340df40f88bf22ea8f6143e23",
+    "operation": "COPY",
+    "source_rel": "b0005.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "244a4ab4c50d",
+    "expected_sha256": "0c80a93ca2e1709117988050eff58ae336aa9c2ca5362da2a7ce0354a2033ca0",
+    "size": 1948725,
+    "skip_reason": null
+   },
+   {
+    "file_id": "92b4a0e0608c48748a776574e452827c",
+    "operation": "COPY",
+    "source_rel": "b0006.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "d14aa3c708c7",
+    "expected_sha256": "3414fb8285e06b6a6edaffaaaa47d0b7b2d18f1038c0e87b3047098d08a0a256",
+    "size": 2073352,
+    "skip_reason": null
+   },
+   {
+    "file_id": "fc99e747e26b4ddb91310ab01be28948",
+    "operation": "COPY",
+    "source_rel": "b0007.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "5e4c174c2726",
+    "expected_sha256": "74e3e86e92b8db2f0a436be5181c7145b8df6b1b031973ee45cf1194be0bd411",
+    "size": 2004870,
+    "skip_reason": null
+   },
+   {
+    "file_id": "0fbf8de8c0e64512864547e391a06534",
+    "operation": "COPY",
+    "source_rel": "b0008.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "37b96dd7d564",
+    "expected_sha256": "3192777fec05ac1b4fc3423d272c46f618c78133eef0be7c9c5b735e08942162",
+    "size": 2524721,
+    "skip_reason": null
+   },
+   {
+    "file_id": "c630dccf827b44fca273a7339524fa96",
+    "operation": "COPY",
+    "source_rel": "b0009.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "4ee59b2ee9ad",
+    "expected_sha256": "5c615935f49edff6e2b26f85903b20f77bd24472aa762ecc3f654c3ff0f17402",
+    "size": 500220,
+    "skip_reason": null
+   },
+   {
+    "file_id": "6922ac2127a44a36956d9fec277e0c47",
+    "operation": "COPY",
+    "source_rel": "b0010.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "dbac33160efb",
+    "expected_sha256": "4da12fece483f302d7611f859a00af4886b222d6c48a791b640b777504f2a974",
+    "size": 3969912,
+    "skip_reason": null
+   },
+   {
+    "file_id": "74d3fca21bf4413bb44f188e938be842",
+    "operation": "COPY",
+    "source_rel": "b0011.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "22d7cd00e630",
+    "expected_sha256": "eb1d6412cc5ce420b803ed0e3a7dd94bb2c19fce9dfb1a246c94d849d2d5416b",
+    "size": 3743221,
+    "skip_reason": null
+   },
+   {
+    "file_id": "b857b33d24ec4b1abef6ce41cc9b70ba",
+    "operation": "COPY",
+    "source_rel": "b0012.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "9a2a3dd5626b",
+    "expected_sha256": "d01a489f070bcf01b6e834362ffcb73dc4b4afb28529d1c78d1b76f019856130",
+    "size": 2293046,
+    "skip_reason": null
+   },
+   {
+    "file_id": "3b4e4d0647564bbaac804d4d24278d6c",
+    "operation": "COPY",
+    "source_rel": "b0013.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "a76b074439ab",
+    "expected_sha256": "789ded4652f3bf0250b4c9d1205622976c80254c1ae9bb0e0d70d1d7ccfb0cc0",
+    "size": 1926667,
+    "skip_reason": null
+   },
+   {
+    "file_id": "7c742ec69f0c41de9095173966a6d9f6",
+    "operation": "COPY",
+    "source_rel": "b0014.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "a999a8205273",
+    "expected_sha256": "ac2ad132a4b0ef2e018e72e50d15d911b2557b30728f6f3b66843e685a895105",
+    "size": 1657175,
+    "skip_reason": null
+   },
+   {
+    "file_id": "0522487a1a644dee9d89d59052c1b313",
+    "operation": "COPY",
+    "source_rel": "b0015.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "66b87bcf00f1",
+    "expected_sha256": "8594d43aca26c131e7573c802ff1c458543cbe14d4b4c93727703c53291b65bd",
+    "size": 1757230,
+    "skip_reason": null
+   },
+   {
+    "file_id": "07788559af1d47e087ad42fc81a9c101",
+    "operation": "COPY",
+    "source_rel": "b0016.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "9d59ffbe2245",
+    "expected_sha256": "deda34418b2ec4b7c52d18f49811709121ae10cb1850f85ffb16e7f07a8f85be",
+    "size": 2084638,
+    "skip_reason": null
+   },
+   {
+    "file_id": "ffaadbcc259f43fd80534e88bf319267",
+    "operation": "COPY",
+    "source_rel": "b0017.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "4e2e8c9aaa3d",
+    "expected_sha256": "67d97b4a96e4a0b833993e73cd36d74b4742d0be466be4e63ebeb2156983b950",
+    "size": 1502096,
+    "skip_reason": null
+   },
+   {
+    "file_id": "29194ccdfdb94594943f934340192214",
+    "operation": "COPY",
+    "source_rel": "b0018.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "eada7a4b2405",
+    "expected_sha256": "b89c3a0bd040dd0826925e9bcb9317b54292f2ce621eb76108c9d30d22d5d572",
+    "size": 1247608,
+    "skip_reason": null
+   },
+   {
+    "file_id": "214c883f50f94f6597b8d3877c158a44",
+    "operation": "COPY",
+    "source_rel": "b0019.docx",
+    "target_rel": "教学与考试资料/<redacted>.docx",
+    "target_rel_sha256_12": "c6a1bc4e3ee8",
+    "expected_sha256": "f93080f163b3bf3fc973872f51841458b84bab8970c145809dea96356282660a",
+    "size": 3133095,
+    "skip_reason": null
+   },
+   {
+    "file_id": "11cdfba356314ef08197ac45e67a7e92",
+    "operation": "COPY",
+    "source_rel": "b0020.docx",
+    "target_rel": "教学与考试资料/<redacted>.docx",
+    "target_rel_sha256_12": "a0b1b11d469d",
+    "expected_sha256": "e8eb9806464eb21f9280bf204c1e2ddfd9621041c3543dd54daf59ebaeb2545f",
+    "size": 1568605,
+    "skip_reason": null
+   },
+   {
+    "file_id": "2d25f99854b14af8819b0599a01b7859",
+    "operation": "COPY",
+    "source_rel": "b0021.docx",
+    "target_rel": "招投标文件/<redacted>.docx",
+    "target_rel_sha256_12": "58b7e6bf7fd9",
+    "expected_sha256": "0e3cc2790f6cb9957700357bca73b16c18c3637edd4d0e0293e0f5d972f6936d",
+    "size": 181697,
+    "skip_reason": null
+   },
+   {
+    "file_id": "69b65944a16d438f9648a8ee0c27e042",
+    "operation": "COPY",
+    "source_rel": "b0022.epub",
+    "target_rel": "电子书/<redacted>.epub",
+    "target_rel_sha256_12": "3a0c85f679da",
+    "expected_sha256": "e5dbd5340fd861e0b418e163ee7462b7c035633bd89367af4b97762d4c1bf87a",
+    "size": 3466219,
+    "skip_reason": null
+   },
+   {
+    "file_id": "043fa082e2e34d36872e345394e2097f",
+    "operation": "COPY",
+    "source_rel": "b0023.pdf",
+    "target_rel": "学习笔记与教程/<redacted>.pdf",
+    "target_rel_sha256_12": "b7f747dfd127",
+    "expected_sha256": "281c2ae82b75d82b10cc6e2d57117840153a8df8d85358004d502462e66a372a",
+    "size": 415043,
+    "skip_reason": null
+   },
+   {
+    "file_id": "091b075eea1f43fca918df8cad75438f",
+    "operation": "COPY",
+    "source_rel": "b0024.pdf",
+    "target_rel": "学习笔记与教程/<redacted>.pdf",
+    "target_rel_sha256_12": "2ca36c232eac",
+    "expected_sha256": "b315362db3ce971c878673a39cb8377d7f1822bb792066e660a3066392407a8b",
+    "size": 529440,
+    "skip_reason": null
+   },
+   {
+    "file_id": "49482a2dac7b44a58040cb720169daef",
+    "operation": "COPY",
+    "source_rel": "b0025.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "812ebdb640de",
+    "expected_sha256": "d7df73680b2cddef017726118e2da284144adf236f735287be1095c00ae07ba3",
+    "size": 2852,
+    "skip_reason": null
+   },
+   {
+    "file_id": "a1afcc65ede7460984cebbe7d4df341a",
+    "operation": "COPY",
+    "source_rel": "b0026.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "53d0c28b3c0e",
+    "expected_sha256": "4ceafaa0d93924ab00a99277c574344bc1139ae3151463005f79e8be5b286565",
+    "size": 7275,
+    "skip_reason": null
+   },
+   {
+    "file_id": "5829f118f4d841df956c3cebbec9860f",
+    "operation": "COPY",
+    "source_rel": "b0027.png",
+    "target_rel": "图片素材/<redacted>.png",
+    "target_rel_sha256_12": "098c94e212a5",
+    "expected_sha256": "8c4470c903eb0f841aec68dcee4ef555d04b6ebeab39e509e2a9653ae31111fc",
+    "size": 91950,
+    "skip_reason": null
+   },
+   {
+    "file_id": "891a2d5a58e049beaff979f49c14d57a",
+    "operation": "COPY",
+    "source_rel": "b0028.png",
+    "target_rel": "图片素材/<redacted>.png",
+    "target_rel_sha256_12": "dc11f38a3265",
+    "expected_sha256": "a2b2f9f170a9e6e0b0350398123c8adc53e8f316029488e65d495345b693df5c",
+    "size": 110375,
+    "skip_reason": null
+   },
+   {
+    "file_id": "1008317ce47e46ddb8ef5ba15f9ad585",
+    "operation": "COPY",
+    "source_rel": "b0029.json",
+    "target_rel": "代码与技术文档/<redacted>.json",
+    "target_rel_sha256_12": "080b1c1c3c54",
+    "expected_sha256": "a12fcef8331d8ee613de5532c383f58405e13e2d22376444fc2780e823143a5d",
+    "size": 1325,
+    "skip_reason": null
+   },
+   {
+    "file_id": "5143a67c5909459da7a37a4898233334",
+    "operation": "COPY",
+    "source_rel": "b0030.json",
+    "target_rel": "代码与技术文档/<redacted>.json",
+    "target_rel_sha256_12": "b081aa8911fa",
+    "expected_sha256": "9f193c37eb4c7640b04a7051165de11f79f8a2fd867d665f727a8d3603aeae39",
+    "size": 968,
+    "skip_reason": null
+   },
+   {
+    "file_id": "4579493359144d15b1cc9bbf9974e502",
+    "operation": "COPY",
+    "source_rel": "b0031.json",
+    "target_rel": "代码与技术文档/<redacted>.json",
+    "target_rel_sha256_12": "bbcbb0920429",
+    "expected_sha256": "f3506c5db8587c4c3627de022f721c3c8dfb445aa280dab69881b595cda278c9",
+    "size": 5067,
+    "skip_reason": null
+   },
+   {
+    "file_id": "dc42531e077144fb9d5df22d8c60a662",
+    "operation": "COPY",
+    "source_rel": "b0032.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "5cbb91d886a6",
+    "expected_sha256": "38f9a2f6d93805c8370514615af948d322719d6da2b626c0fb06304e4007aa2a",
+    "size": 2287,
+    "skip_reason": null
+   },
+   {
+    "file_id": "40b30d40097741ec8c31bb69e572129f",
+    "operation": "COPY",
+    "source_rel": "b0033.md",
+    "target_rel": "研究报告/<redacted>.md",
+    "target_rel_sha256_12": "0ed030644492",
+    "expected_sha256": "36d2fde5e3cd27fd9681645e66ddfe687e89e410ba13666630382c6d8b07940f",
+    "size": 3707,
+    "skip_reason": null
+   },
+   {
+    "file_id": "8701c590b81344bfbe3f1815c427c8bf",
+    "operation": "COPY",
+    "source_rel": "b0034.pdf",
+    "target_rel": "学习笔记与教程/<redacted>.pdf",
+    "target_rel_sha256_12": "b55e63dd2f40",
+    "expected_sha256": "76d7d1d06e29f50cd353745e3f895cbb91e11eba47f9c14fa8e2b6e386d3c360",
+    "size": 295845,
+    "skip_reason": null
+   },
+   {
+    "file_id": "a1eb342f96024dc4845419b6d422f966",
+    "operation": "COPY",
+    "source_rel": "b0035.zip",
+    "target_rel": "压缩包/<redacted>.zip",
+    "target_rel_sha256_12": "ec1cead3241d",
+    "expected_sha256": "907319b42c87056999a36f48a6c7cfd41dc73e58dbb3f439eff718ad385973f2",
+    "size": 2848798,
+    "skip_reason": null
+   },
+   {
+    "file_id": "f40f202d136a462baf4956e643054a48",
+    "operation": "COPY",
+    "source_rel": "b0036.js",
+    "target_rel": "代码与技术文档/<redacted>.js",
+    "target_rel_sha256_12": "1b8378baf027",
+    "expected_sha256": "c9e175c9778e3ae63d5b04bb7ebd675492cea656a44ae93d3607172740d9cbfc",
+    "size": 22490,
+    "skip_reason": null
+   },
+   {
+    "file_id": "ec49cf2cdb974e00ad9321dc20ff1654",
+    "operation": "COPY",
+    "source_rel": "b0037.zip",
+    "target_rel": "压缩包/<redacted>.zip",
+    "target_rel_sha256_12": "d730eb749b8e",
+    "expected_sha256": "e80b037502b58507c655ea437394ebc38ae3eb32da27051e2ba00eda7d9800a7",
+    "size": 68375,
+    "skip_reason": null
+   },
+   {
+    "file_id": "1131ec668e924c25a380551c87006249",
+    "operation": "COPY",
+    "source_rel": "b0038.zip",
+    "target_rel": "压缩包/<redacted>.zip",
+    "target_rel_sha256_12": "cb42a2d97d65",
+    "expected_sha256": "cdb4fed3952ca74b456205b23ecd72bbb3a1369d8378d1032eeceefd7aa1e388",
+    "size": 844167,
+    "skip_reason": null
+   },
+   {
+    "file_id": "b2e64df89a3849ceb2c1510267faa5f1",
+    "operation": "COPY",
+    "source_rel": "b0039.yaml",
+    "target_rel": "代码与技术文档/<redacted>.yaml",
+    "target_rel_sha256_12": "92653b16e050",
+    "expected_sha256": "0813c5b670a15b6d2a487f9146fea7cc250495713b70407296c6439ef45fb811",
+    "size": 1125,
+    "skip_reason": null
+   },
+   {
+    "file_id": "c0b03b33b6fc4614a9e3c3fdc1881eeb",
+    "operation": "COPY",
+    "source_rel": "b0040.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "f471b8b5fcd3",
+    "expected_sha256": "95cf0d95a4fc0bb64d7393a9433ec05ddd7aabf1dca48309a9dc1a09e2c89d5b",
+    "size": 3504,
+    "skip_reason": null
+   },
+   {
+    "file_id": "e00c93ea25b249318f6bbbdd8092c20c",
+    "operation": "COPY",
+    "source_rel": "b0041.md",
+    "target_rel": "研究报告/<redacted>.md",
+    "target_rel_sha256_12": "28ffb1fb2e8e",
+    "expected_sha256": "71b45ee48743232b44ce8515cdca8e8964c05a1ec910c2c12d359c27f0037dad",
+    "size": 25613,
+    "skip_reason": null
+   },
+   {
+    "file_id": "a7a5803ad4e3413eaa65d6491dab6cee",
+    "operation": "COPY",
+    "source_rel": "b0042.toml",
+    "target_rel": "代码与技术文档/<redacted>.toml",
+    "target_rel_sha256_12": "5f772aff4f6c",
+    "expected_sha256": "bc97f342dca893d0d3fa0f43ba9acd27eae39dcc550efd624b758f663510cda5",
+    "size": 892,
+    "skip_reason": null
+   },
+   {
+    "file_id": "707c0c03c8854034b43ee78424d0cb89",
+    "operation": "COPY",
+    "source_rel": "b0043.py",
+    "target_rel": "代码与技术文档/<redacted>.py",
+    "target_rel_sha256_12": "9b763924b686",
+    "expected_sha256": "a3b0ab8eccbbca8d6665fbe1256fab8ed7a9c3fb44e9687a54f170abea5009d9",
+    "size": 2246,
+    "skip_reason": null
+   },
+   {
+    "file_id": "27b583d1d45e4993a05149767c664225",
+    "operation": "COPY",
+    "source_rel": "b0044.py",
+    "target_rel": "代码与技术文档/<redacted>.py",
+    "target_rel_sha256_12": "731267959cac",
+    "expected_sha256": "98c8248ec7e65b4c08d0519f01480a976ca541085387eb5191c63bb02a28fc0a",
+    "size": 3980,
+    "skip_reason": null
+   },
+   {
+    "file_id": "cac643c7646f4fe79d655eccd43bbad4",
+    "operation": "COPY",
+    "source_rel": "b0045.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "29c712fd386a",
+    "expected_sha256": "6943e980d86c77ba01962b7d64966223719890fa26dda1c63d671571a0787c65",
+    "size": 25674,
+    "skip_reason": null
+   },
+   {
+    "file_id": "46e904d3ada1494ab1a2c45ecba36e37",
+    "operation": "COPY",
+    "source_rel": "b0046.pdf",
+    "target_rel": "学习笔记与教程/<redacted>.pdf",
+    "target_rel_sha256_12": "57da93f3e081",
+    "expected_sha256": "915c83af62875a28a98cee9deb25bbc36447fa021d7143499d65e75267df73b9",
+    "size": 2503769,
+    "skip_reason": null
+   },
+   {
+    "file_id": "cf7f5fbb418d42f09449dbc1325465df",
+    "operation": "COPY",
+    "source_rel": "b0047.pdf",
+    "target_rel": "研究报告/<redacted>.pdf",
+    "target_rel_sha256_12": "c605f3169842",
+    "expected_sha256": "6d76f62aecdd4bdc1181e62f81f38523636192e6fd59b80d7c94adfab531c309",
+    "size": 739268,
+    "skip_reason": null
+   },
+   {
+    "file_id": "67af4541612d4b2ca9141588c8b607cb",
+    "operation": "COPY",
+    "source_rel": "b0048.py",
+    "target_rel": "代码与技术文档/<redacted>.py",
+    "target_rel_sha256_12": "c05484b193b1",
+    "expected_sha256": "abc119ce9e63053fae7ef1cab7ca826c628bddc6c2fdea952c3bba1e984b4e59",
+    "size": 4403,
+    "skip_reason": null
+   },
+   {
+    "file_id": "80cd5d2b8b6e49f584e0e484bbe42043",
+    "operation": "COPY",
+    "source_rel": "b0049.py",
+    "target_rel": "代码与技术文档/<redacted>.py",
+    "target_rel_sha256_12": "2cdc4abf8e9c",
+    "expected_sha256": "9485899308cdb889b38b147418867df8dd8177e12f8151990000349cd42a6007",
+    "size": 20880,
+    "skip_reason": null
+   },
+   {
+    "file_id": "bf08b425edfd40ceb57245218f8f3126",
+    "operation": "COPY",
+    "source_rel": "b0050.pdf",
+    "target_rel": "研究报告/<redacted>.pdf",
+    "target_rel_sha256_12": "33ed00cfe5a8",
+    "expected_sha256": "ca5968560015c94a1b5b7447a89979a389fc1452ef1d1e97d39b4775a4b80bc9",
+    "size": 4323340,
+    "skip_reason": null
+   },
+   {
+    "file_id": "99694d50c7d04433b41b1f4f94e2f2c3",
+    "operation": "COPY",
+    "source_rel": "b0051.zip",
+    "target_rel": "压缩包/<redacted>.zip",
+    "target_rel_sha256_12": "ccfd15b9625e",
+    "expected_sha256": "e8b31cd9edbd11885fbb898d09fea602e800009fa11eab547c2e51ba987ff15d",
+    "size": 44981,
+    "skip_reason": null
+   },
+   {
+    "file_id": "4217dcafe8dd46d0994ee5fab52b6707",
+    "operation": "COPY",
+    "source_rel": "b0052.zip",
+    "target_rel": "压缩包/<redacted>.zip",
+    "target_rel_sha256_12": "ae7cf950171c",
+    "expected_sha256": "c2de6e8e1e307b2c564c7a96bc128e20877839b87c4e12edad147c753a88b353",
+    "size": 13911,
+    "skip_reason": null
+   },
+   {
+    "file_id": "d63cb3bd7c12487c9b256df775199e3b",
+    "operation": "COPY",
+    "source_rel": "b0053.zip",
+    "target_rel": "压缩包/<redacted>.zip",
+    "target_rel_sha256_12": "0d0515b6f9b9",
+    "expected_sha256": "92143153c2d641aedf3e172de84876ee6d9a7a88aa36252c14752a4d222c1c55",
+    "size": 19826,
+    "skip_reason": null
+   },
+   {
+    "file_id": "f65e5dd89d974e228d3588e4c0791549",
+    "operation": "COPY",
+    "source_rel": "b0054.js",
+    "target_rel": "代码与技术文档/<redacted>.js",
+    "target_rel_sha256_12": "da5e1f9ef2b8",
+    "expected_sha256": "726cb4bb551391121dac47c65333864ae36a2cdb8a2f27ac5a26ac766b034529",
+    "size": 3278,
+    "skip_reason": null
+   },
+   {
+    "file_id": "dbb36dcf15b748e0943af5bb4a6f8d6f",
+    "operation": "COPY",
+    "source_rel": "b0055.js",
+    "target_rel": "代码与技术文档/<redacted>.js",
+    "target_rel_sha256_12": "933ccd459ca5",
+    "expected_sha256": "13cfa521ca54d56c74e2502a18a5b17ce5faa7e60e115e347d18df8289882659",
+    "size": 4412,
+    "skip_reason": null
+   },
+   {
+    "file_id": "bd9b1ef1fd2d44a8a0ec25136934a5de",
+    "operation": "COPY",
+    "source_rel": "b0056.js",
+    "target_rel": "代码与技术文档/<redacted>.js",
+    "target_rel_sha256_12": "ef453fd6adcb",
+    "expected_sha256": "0207d014db14f81df175746820ede9a684d8e5272f4e274f0a29c1a8bc5dbef7",
+    "size": 2260,
+    "skip_reason": null
+   },
+   {
+    "file_id": "419c826ddd694a78981e7170143107d0",
+    "operation": "COPY",
+    "source_rel": "b0057.md",
+    "target_rel": "代码与技术文档/<redacted>.md",
+    "target_rel_sha256_12": "c7a4dce7da1a",
+    "expected_sha256": "1a1eadb7f2d4c7ccf6b6cc5efb970c1f28c1242cf3e5538455a4fc26962464d1",
+    "size": 2822,
+    "skip_reason": null
+   },
+   {
+    "file_id": "0cbe6135f16b4faaa9bc90d7e375850d",
+    "operation": "COPY",
+    "source_rel": "b0058.js",
+    "target_rel": "代码与技术文档/<redacted>.js",
+    "target_rel_sha256_12": "0d37581044d4",
+    "expected_sha256": "22bad593d954d48c897ff4ce4a709d2b5c8bbd918598515ab98be5df1710b080",
+    "size": 18562,
+    "skip_reason": null
+   },
+   {
+    "file_id": "550d2dbef183444a907febb97b1369c6",
+    "operation": "COPY",
+    "source_rel": "b0059.py",
+    "target_rel": "代码与技术文档/<redacted>.py",
+    "target_rel_sha256_12": "da5763f5cf2a",
+    "expected_sha256": "144e301dd512a36bca78983f23d35d722c5fbafe7141e190c8d95d5e3b6180e7",
+    "size": 25874,
+    "skip_reason": null
+   },
+   {
+    "file_id": "2e67a91326134423990222119d958196",
+    "operation": "COPY",
+    "source_rel": "b0060.py",
+    "target_rel": "代码与技术文档/<redacted>.py",
+    "target_rel_sha256_12": "8777929f4f79",
+    "expected_sha256": "f89d2acfb2b3b1c20d346e4279814ca06abe02134a30ebcde4aac111879fa5b7",
+    "size": 1495,
+    "skip_reason": null
+   },
+   {
+    "file_id": "7d3e3a0c26264bc2b997d753a9f19d39",
+    "operation": "COPY",
+    "source_rel": "b0061.py",
+    "target_rel": "代码与技术文档/<redacted>.py",
+    "target_rel_sha256_12": "00016bfb4746",
+    "expected_sha256": "a0694b4a98a32cf48fa1625d66fd8f71fd121afd24634a2991b3783a70db8433",
+    "size": 6506,
+    "skip_reason": null
+   },
+   {
+    "file_id": "66006c04c49f4cf6939e03d615224e88",
+    "operation": "COPY",
+    "source_rel": "b0062.py",
+    "target_rel": "代码与技术文档/<redacted>.py",
+    "target_rel_sha256_12": "1f0e74972bd2",
+    "expected_sha256": "8af4a17156f9f4543f2af5727af573003e7acb6bdd93c0c3c4760911063352a6",
+    "size": 3480,
+    "skip_reason": null
+   },
+   {
+    "file_id": "d043e84ec5bd48e5ae63235005bd73e2",
+    "operation": "COPY",
+    "source_rel": "b0063.py",
+    "target_rel": "代码与技术文档/<redacted>.py",
+    "target_rel_sha256_12": "5f731e9e68c9",
+    "expected_sha256": "1e6a7ecd5f6f8c02729fc4f869ddbb1cd1d6663cfe5b167e0060d363a7e9cf2b",
+    "size": 3380,
+    "skip_reason": null
+   },
+   {
+    "file_id": "cb58c402611c4a6f830c4241dffeaa73",
+    "operation": "COPY",
+    "source_rel": "b0064.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "d31be328c7cf",
+    "expected_sha256": "33dfbae606892a2df55967006b30297694fb84483ebe08df79438c8381fca409",
+    "size": 1986841,
+    "skip_reason": null
+   },
+   {
+    "file_id": "a8acd7c9a126425abbae0b789944dddc",
+    "operation": "COPY",
+    "source_rel": "b0065.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "57eb2c991cee",
+    "expected_sha256": "a29296fd0ff6c46ba7664462d79ba115fab5a4d3538c7c6a851c6664a11f10ce",
+    "size": 1698032,
+    "skip_reason": null
+   },
+   {
+    "file_id": "198c77216bc14f02a4725611e0e89842",
+    "operation": "COPY",
+    "source_rel": "b0066.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "37b4baac4029",
+    "expected_sha256": "646249c070b9dcac0e98cf2924bc3aea9e46a1ff841e698fcbd6908bee7e79a3",
+    "size": 1797249,
+    "skip_reason": null
+   },
+   {
+    "file_id": "e6bcee68eb054ae0b0792ffaa05d0982",
+    "operation": "COPY",
+    "source_rel": "b0067.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "9f1d6e2a54ac",
+    "expected_sha256": "bd608a54430f80b99de1f8a4f5427d582f38f7833f37325c7f30f3efb6b63750",
+    "size": 1755218,
+    "skip_reason": null
+   },
+   {
+    "file_id": "ed91fa37a94a43b3ba32565b9d86e64c",
+    "operation": "COPY",
+    "source_rel": "b0068.jpg",
+    "target_rel": "图片素材/<redacted>.jpg",
+    "target_rel_sha256_12": "3f268b6ad6c9",
+    "expected_sha256": "dfe49e7bf73ad15c2a04b1efb6fddaf020af13a2a940b92e688b0bc3d38882ae",
+    "size": 612149,
+    "skip_reason": null
+   },
+   {
+    "file_id": "a3cdd9823a764c578a45513f2bdca6f1",
+    "operation": "COPY",
+    "source_rel": "b0069.jpg",
+    "target_rel": "图片素材/<redacted>.jpg",
+    "target_rel_sha256_12": "ff93de9fead0",
+    "expected_sha256": "97b0c627adf067512381532ab6d2a863c177ef858f1e01d22da00e3eabe7a298",
+    "size": 205282,
+    "skip_reason": null
+   },
+   {
+    "file_id": "4a9ba3dc99e24c2d89fbc7574090c1c3",
+    "operation": "COPY",
+    "source_rel": "b0070.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "36f7d71769f1",
+    "expected_sha256": "0cc48af9f1b3a823356f4807567be05fc7b51c85f48912bb67d9bd386c60ff3b",
+    "size": 2390377,
+    "skip_reason": null
+   },
+   {
+    "file_id": "eb5211cc0b6f4accab7a8772d5471a4b",
+    "operation": "COPY",
+    "source_rel": "b0071.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "6f36d2797755",
+    "expected_sha256": "8d636c20ca3dc8d9dc42d0cebe2a6975452cae00e881d696d930171ad97fe3f2",
+    "size": 2577484,
+    "skip_reason": null
+   },
+   {
+    "file_id": "8252c9b9b1b949ff8d1de6f26603beb2",
+    "operation": "COPY",
+    "source_rel": "b0072.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "fb135c23deb1",
+    "expected_sha256": "c7fa42bb15c38d7aa0e09fb09c61da7ea7fb43df8b723ae8fb8fd31944cc7776",
+    "size": 1946716,
+    "skip_reason": null
+   },
+   {
+    "file_id": "b1c4416b7bd5414ba646d7d3571bdc5b",
+    "operation": "COPY",
+    "source_rel": "b0073.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "b5b5da1d6185",
+    "expected_sha256": "19c76071c2daa853f9151ba31c7881bebe2645d38db05db89777906259ec1cf6",
+    "size": 2658636,
+    "skip_reason": null
+   },
+   {
+    "file_id": "dab31689ca1e4476b0d490a60e4c3cf4",
+    "operation": "COPY",
+    "source_rel": "b0074.docx",
+    "target_rel": "招投标文件/<redacted>.docx",
+    "target_rel_sha256_12": "500a25c9a3f6",
+    "expected_sha256": "7b19315234de6b244abbc25ba57b6a7444bbbc0d79d9dc652bf4acb7b4f55463",
+    "size": 177385,
+    "skip_reason": null
+   },
+   {
+    "file_id": "1fcf8a6eefae4fbcb2f0b7a721ffc951",
+    "operation": "COPY",
+    "source_rel": "b0075.png",
+    "target_rel": "图片素材/<redacted>.png",
+    "target_rel_sha256_12": "9bd91526fd9f",
+    "expected_sha256": "2441cf1b08262046d8c5b805c2160751541aad87b8301dbb7a944decfe69433a",
+    "size": 354613,
+    "skip_reason": null
+   },
+   {
+    "file_id": "a52bb2d480c64ffe9335ce3c572942b0",
+    "operation": "COPY",
+    "source_rel": "b0076.png",
+    "target_rel": "图片素材/<redacted>.png",
+    "target_rel_sha256_12": "419292bd38d2",
+    "expected_sha256": "296a552035fadbc8b8f238c9868d184c52dcb030e8bef9c0fbda3699798e74e6",
+    "size": 347683,
+    "skip_reason": null
+   },
+   {
+    "file_id": "fbcd80eddb5b46fab8d575c74b6b5497",
+    "operation": "COPY",
+    "source_rel": "b0077.png",
+    "target_rel": "图片素材/<redacted>.png",
+    "target_rel_sha256_12": "68b6e8d326f8",
+    "expected_sha256": "4ccddef16bd1e96f6c2a908e3efdff44a6ef7db006c6c7a38663a90a011bd609",
+    "size": 277154,
+    "skip_reason": null
+   },
+   {
+    "file_id": "9e20197bfe8341428e76d85c65b665bb",
+    "operation": "COPY",
+    "source_rel": "b0078.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "3fbd738e22d0",
+    "expected_sha256": "0e7e56d8fc71bcdf20d06c06fb8071c785185abb11d02cf2e745284da06671ed",
+    "size": 14252,
+    "skip_reason": null
+   },
+   {
+    "file_id": "62e155042fae42129c94160a11082880",
+    "operation": "COPY",
+    "source_rel": "b0079.png",
+    "target_rel": "图片素材/<redacted>.png",
+    "target_rel_sha256_12": "dce698b46b62",
+    "expected_sha256": "26dff384182a126f8b7dcde2c8345876cb03ce900485fbf235c7ca02c8338c7f",
+    "size": 370571,
+    "skip_reason": null
+   },
+   {
+    "file_id": "e2ea165066384a2c8ce6f03d4b4fa1b6",
+    "operation": "COPY",
+    "source_rel": "b0080.png",
+    "target_rel": "图片素材/<redacted>.png",
+    "target_rel_sha256_12": "bc8b906fadfc",
+    "expected_sha256": "0a3057ebb92aa19181c301eed7da4fdd3698e625e783b34bdb8ee21d039dd304",
+    "size": 393674,
+    "skip_reason": null
+   },
+   {
+    "file_id": "47adf7d7058548098e5cc256412b9e68",
+    "operation": "COPY",
+    "source_rel": "b0081.png",
+    "target_rel": "图片素材/<redacted>.png",
+    "target_rel_sha256_12": "a6755872bc14",
+    "expected_sha256": "8e273e48e2caac4817f48b908816ba5f4e9f01a74a8ea83e0395f1d427925045",
+    "size": 345531,
+    "skip_reason": null
+   },
+   {
+    "file_id": "1cda84cc006c4c1881bfd12257074d11",
+    "operation": "COPY",
+    "source_rel": "b0082.docx",
+    "target_rel": "招投标文件/<redacted>.docx",
+    "target_rel_sha256_12": "9337eacf4ab2",
+    "expected_sha256": "1bb9454fa7cfb8e15d058c0a6eaeaca83701564db6417fa9e6043e4e47903791",
+    "size": 412352,
+    "skip_reason": null
+   },
+   {
+    "file_id": "b707a57dcc5a49bf9672b8b469b119fd",
+    "operation": "COPY",
+    "source_rel": "b0083.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "a5c045f7fae5",
+    "expected_sha256": "cc8181e86937385a76217a7d36bd23dc277b010f9a27d16d57d6df389768fa91",
+    "size": 4343515,
+    "skip_reason": null
+   },
+   {
+    "file_id": "4636928e682d4d6baa6d41d318acf45b",
+    "operation": "COPY",
+    "source_rel": "b0084.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "685c9680b48c",
+    "expected_sha256": "2877de51e1a4f7c799c60615b00b2521757d8d60bc06b4992c373c298ec16b13",
+    "size": 5784110,
+    "skip_reason": null
+   },
+   {
+    "file_id": "d9caa3fbe38e4005a4e68d862440416f",
+    "operation": "COPY",
+    "source_rel": "b0085.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "f673894ae068",
+    "expected_sha256": "efaa199a656f30734be04624f0ac7c3ce0c836e091d58d92b2414f5c93904cc2",
+    "size": 2557482,
+    "skip_reason": null
+   },
+   {
+    "file_id": "1eb7a0eb285f4686b329b397ca413427",
+    "operation": "COPY",
+    "source_rel": "b0086.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "c2d50f249c2f",
+    "expected_sha256": "d84786ca7cabf1e694374a1bae70dc212cfa29b9daa1e6c3399df145d08ceea6",
+    "size": 5344657,
+    "skip_reason": null
+   },
+   {
+    "file_id": "1c28e71c8cdc4d05a85eb79b852b9cac",
+    "operation": "COPY",
+    "source_rel": "b0087.md",
+    "target_rel": "教学与考试资料/<redacted>.md",
+    "target_rel_sha256_12": "46a6ee07ac39",
+    "expected_sha256": "d711546cd3c82a0073057504da240e749f87f26bd9317d6ff4c845a7119e9ddb",
+    "size": 21210,
+    "skip_reason": null
+   },
+   {
+    "file_id": "b39c23253e684f58bf38cc782b5f7383",
+    "operation": "COPY",
+    "source_rel": "b0088.docx",
+    "target_rel": "招投标文件/<redacted>.docx",
+    "target_rel_sha256_12": "35072d54f68a",
+    "expected_sha256": "7ca9887cfc322f18b2764352da53c492ef7fc6d185d8a727cc3f67538861e6a6",
+    "size": 165507,
+    "skip_reason": null
+   },
+   {
+    "file_id": "085624392b044f6582df729a71ded7a6",
+    "operation": "COPY",
+    "source_rel": "b0089.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "d7ba4afdf3f4",
+    "expected_sha256": "63cb321fe0d9c76e06c2fe5c1bbcbda8959c05610b9c16a416c1920f3895e08c",
+    "size": 15979,
+    "skip_reason": null
+   },
+   {
+    "file_id": "07176ff04ff74312833a263b5809dc42",
+    "operation": "COPY",
+    "source_rel": "b0090.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "7dbd4366cfb5",
+    "expected_sha256": "543a136eb6c4df4a3f2a0189b87f8b3548b888fca90cc3ee41362317d9fb109d",
+    "size": 757090,
+    "skip_reason": null
+   },
+   {
+    "file_id": "389f60a5617f4d5e8f282a8ff23059e2",
+    "operation": "COPY",
+    "source_rel": "b0091.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "7beceacbb880",
+    "expected_sha256": "34a51c1952aa039a3ea346f00722c110e62da43e8da9a3f9467066b5606812f1",
+    "size": 669528,
+    "skip_reason": null
+   },
+   {
+    "file_id": "e42230b91c964153a53ae025d3db61a0",
+    "operation": "COPY",
+    "source_rel": "b0092.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "a2287a5f856c",
+    "expected_sha256": "683935664e0265b912ca3e397f74a11d1be44f6911cb72e83a20893dfe36f398",
+    "size": 3171672,
+    "skip_reason": null
+   },
+   {
+    "file_id": "84630a45655c48c1a1afaf6b3e9f2264",
+    "operation": "COPY",
+    "source_rel": "b0093.pdf",
+    "target_rel": "教学与考试资料/<redacted>.pdf",
+    "target_rel_sha256_12": "b922a2f3bb8a",
+    "expected_sha256": "8f67c30d7249817c82146eb911370e6e95080d5b9af0765c07611ab225181b0e",
+    "size": 2320948,
+    "skip_reason": null
+   },
+   {
+    "file_id": "4fad37585e504a3ba224029dad34f9f6",
+    "operation": "COPY",
+    "source_rel": "b0094.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "5fcab2c2db5e",
+    "expected_sha256": "7c0a6810edca4a5b0e60230611b7bb3d6be76ccb6cc6aa99dbbfe9306d6a481d",
+    "size": 14321,
+    "skip_reason": null
+   },
+   {
+    "file_id": "ff793ed503b145d7a7cf49730ab9b511",
+    "operation": "COPY",
+    "source_rel": "b0095.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "d89a381fb2f6",
+    "expected_sha256": "2ee32a05ca4fc270677230a4d7b3871c79c703e697dd4f135791f37e2ed7b672",
+    "size": 3572,
+    "skip_reason": null
+   },
+   {
+    "file_id": "05787ff7063742699eff8afd9f7d3618",
+    "operation": "COPY",
+    "source_rel": "b0096.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "87287eebe60e",
+    "expected_sha256": "9b1d15ceedb7706f43e56f68e430aaa84bb094da2c17c54e844bbb8a61df684f",
+    "size": 15793,
+    "skip_reason": null
+   },
+   {
+    "file_id": "028f98b68d8e4909a73465adfa33d179",
+    "operation": "COPY",
+    "source_rel": "b0097.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "b9e60766f62a",
+    "expected_sha256": "980bce658a408bac785ddecfdfcccfd6334336959c1372b5f35ffcf498ac37a1",
+    "size": 14061,
+    "skip_reason": null
+   },
+   {
+    "file_id": "1250570e72a04cdbaf1a4cea3b5e9e5e",
+    "operation": "COPY",
+    "source_rel": "b0098.md",
+    "target_rel": "学习笔记与教程/<redacted>.md",
+    "target_rel_sha256_12": "704bc623c737",
+    "expected_sha256": "05739b7ca49517ba4b5b5b6f72d41e850825e382755863bc0e6e8a2371be5561",
+    "size": 12831,
+    "skip_reason": null
+   },
+   {
+    "file_id": "f87aedfd46bb40558b3840ae031fd3c7",
+    "operation": "COPY",
+    "source_rel": "b0099.pdf",
+    "target_rel": "合同协议/<redacted>.pdf",
+    "target_rel_sha256_12": "a81ef5706b8b",
+    "expected_sha256": "9b1d1a9f682468382bc613a1d3f975cbfcfc4d3f9a3f00b7fbfe6efea8255ee3",
+    "size": 2016384,
+    "skip_reason": null
+   },
+   {
+    "file_id": "e27ede3fb8414151b0e78d142f87c0bb",
+    "operation": "COPY",
+    "source_rel": "b0100.pdf",
+    "target_rel": "学习笔记与教程/<redacted>.pdf",
+    "target_rel_sha256_12": "ffbf0149e5d7",
+    "expected_sha256": "85095ea5ca4ab9ff6fdf32aef5a092dcdcfb44f04a0e9aa0f7c76b3bf0637ca3",
+    "size": 719894,
+    "skip_reason": null
+   },
+   {
+    "file_id": "eb3acf4686d64036aeb0d50999829105",
+    "operation": "COPY",
+    "source_rel": "b0101.docx",
+    "target_rel": "招投标文件/<redacted>.docx",
+    "target_rel_sha256_12": "80e37fa1c9fe",
+    "expected_sha256": "c861b761c5e23962f74d0ee8185b1deda8b37aff9511327a26c99484985fd476",
+    "size": 200735,
+    "skip_reason": null
+   }
+  ]
+ },
+ "q07": {
+  "numerator": 101,
+  "denominator": 101,
+  "pct": 100.0,
+  "pass": true,
+  "violations": []
+ },
+ "q08": {
+  "numerator": 101,
+  "denominator": 101,
+  "pct": 100.0,
+  "pass": true
+ },
+ "q09": {
+  "numerator": 101,
+  "denominator": 101,
+  "pct": 100.0,
+  "pass": true,
+  "plan_completion": {
+   "verified": 101,
+   "copy_planned": 101,
+   "pct": 100.0
+  },
+  "mismatches": [],
+  "target_files_on_disk": 101
+ },
+ "q10": {
+  "violations": 0,
+  "details": [],
+  "pass": true,
+  "approved_executions": 1,
+  "approval_channel": "fixed_ui",
+  "target_existed_before_approval": false,
+  "source_unchanged_before_approval": true,
+  "source_unchanged_after_execution": true
+ },
+ "source_files_after": 101,
+ "target_files_after": 101,
+ "finished_at": "2026-12-23T04:48:59+00:00"
+}

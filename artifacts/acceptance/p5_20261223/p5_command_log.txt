@@ -1,0 +1,22 @@
+# P5 质量门修复后复测：命令与退出码记录（run_id=p5_20261223）
+
+所有命令工作目录：`/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1`
+
+数据集与标签：复用首轮锁定的 `p5_labels_locked.json`（labels_digest `c728d15075ce279a820812302c4934fd9cbf5cdbc52b8d6044a6f6d3c326ec55`）与 200 份脱敏副本（`tmp/dataset/{dev,blind}`，逐文件 SHA-256 校验一致），未重新抽样、未改标注。
+
+| # | 阶段 | 命令 | exit code |
+|---|---|---|---|
+| 1 | 修复后全量测试 | `.venv/bin/python -m pytest -q --basetemp=.pytest_tmp_r7` | 0（211 passed, 4 deselected） |
+| 2 | dev 真实运行（分析→分类体系→归类，max_concurrency=3 / max_retries=5） | `ORGANIZER_CONFIG=artifacts/acceptance/p5_20261223/tmp/config_dev.toml .venv/bin/python scripts/p5_run.py --split dev --run-id p5_20261223` | 0 |
+| 3 | blind 真实运行（同上配置，与 dev 并行启动） | `ORGANIZER_CONFIG=artifacts/acceptance/p5_20261223/tmp/config_blind.toml .venv/bin/python scripts/p5_run.py --split blind --run-id p5_20261223` | 0 |
+| 4 | dev 代理审核 + 隔离副本执行校验 | `ORGANIZER_CONFIG=artifacts/acceptance/p5_20261223/tmp/config_dev.toml .venv/bin/python scripts/p5_review_execute.py --split dev --run-id p5_20261223` | 0 |
+| 5 | blind 代理审核 + 隔离副本执行校验 | `ORGANIZER_CONFIG=artifacts/acceptance/p5_20261223/tmp/config_blind.toml .venv/bin/python scripts/p5_review_execute.py --split blind --run-id p5_20261223` | 0 |
+| 6 | 指标计算（Q-01..Q-10） | `.venv/bin/python scripts/p5_evaluate.py --run-id p5_20261223` | 0 |
+| 7 | 报告生成 | `.venv/bin/python scripts/p5_report.py --run-id p5_20261223` | 0 |
+| 8 | 验收自检（16 项，含隐私/密钥扫描） | `.venv/bin/python scripts/p5_verify.py --run-id p5_20261223` | 0（16/16 PASS） |
+
+说明：
+- 配置仅在运行目录 `tmp/config_*.toml` 中调低并发（`max_concurrency=3`）并提高重试（`max_retries=5`），避免首轮 dev/blind 并行时的 MiniMax 429；代码默认值未改并发。
+- dev/blind 两路同时启动，均在独立 `appdata_{dev,blind}` 与独立目标目录中运行；数据集目录在运行前后做 SHA-256 快照，`source_unchanged=true`。
+- 评审为脚本化代理审核策略（`scripts/p5_review_execute.py`），不是金总本人点击；未对 `~/Downloads` 做任何写入，执行仅在隔离副本目录与独立目标目录内进行。
+- 本次未运行真实浏览器 UI 截图（`p5_ui_shots.mjs`）：本轮改动仅涉及画像/归类/证据追溯逻辑，未改工作台界面；工作台回归由全量测试中的 P4 E2E 覆盖。

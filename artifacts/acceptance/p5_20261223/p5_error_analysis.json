@@ -1,0 +1,347 @@
+{
+ "blind": {
+  "errors": [
+   {
+    "file_id": "b0001.jpg",
+    "ext": ".jpg",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "EXTRACTION_NOT_EFFECTIVE",
+      "detail": "metadata/METADATA_ONLY chars=0 warnings=['OCR_EMPTY']"
+     }
+    ]
+   },
+   {
+    "file_id": "b0026.md",
+    "ext": ".md",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=教学与考试资料 got=学习笔记"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=教学与考试资料 category=学习笔记与教程 mapped=学习笔记与教程 state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0029.json",
+    "ext": ".json",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=代码与技术文档 category=代码与技术文档 mapped=代码与技术文档 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0030.json",
+    "ext": ".json",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=代码与技术文档 category=代码与技术文档 mapped=代码与技术文档 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0031.json",
+    "ext": ".json",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=代码与技术文档 category=代码与技术文档 mapped=代码与技术文档 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0040.md",
+    "ext": ".md",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=代码与技术文档 got=学习笔记"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=代码与技术文档 category=学习笔记与教程 mapped=学习笔记与教程 state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0065.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0066.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0079.png",
+    "ext": ".png",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=图片素材 category=图片素材 mapped=图片素材 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0080.png",
+    "ext": ".png",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=图片素材 category=图片素材 mapped=图片素材 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   }
+  ],
+  "error_counts": {
+   "CATEGORY_NEEDS_REVIEW": 7,
+   "DOCUMENT_TYPE_MISMATCH": 2,
+   "CATEGORY_MISMATCH": 2,
+   "EXTRACTION_NOT_EFFECTIVE": 1
+  }
+ },
+ "dev": {
+  "errors": [
+   {
+    "file_id": "d0002.doc",
+    "ext": ".doc",
+    "expected_label": "招投标文件",
+    "issues": [
+     {
+      "code": "EXTRACTION_NOT_EFFECTIVE",
+      "detail": "metadata/METADATA_ONLY chars=0 warnings=['LEGACY_OFFICE_NO_CONVERTER']"
+     },
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=招投标文件 got=None"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=招投标文件 category=其他 mapped=其他 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0053.md",
+    "ext": ".md",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=代码与技术文档 got=操作指南"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=代码与技术文档 category=学习笔记与教程 mapped=学习笔记与教程 state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0068.doc",
+    "ext": ".doc",
+    "expected_label": "招投标文件",
+    "issues": [
+     {
+      "code": "EXTRACTION_NOT_EFFECTIVE",
+      "detail": "metadata/METADATA_ONLY chars=0 warnings=['LEGACY_OFFICE_NO_CONVERTER']"
+     },
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=招投标文件 got=其他"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=招投标文件 category=其他 mapped=其他 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0077.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0078.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0079.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0080.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0081.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0083.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0084.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0085.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0086.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0087.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0088.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0089.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0090.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0091.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   }
+  ],
+  "error_counts": {
+   "CATEGORY_NEEDS_REVIEW": 16,
+   "DOCUMENT_TYPE_MISMATCH": 3,
+   "EXTRACTION_NOT_EFFECTIVE": 2,
+   "CATEGORY_MISMATCH": 1
+  }
+ }
+}

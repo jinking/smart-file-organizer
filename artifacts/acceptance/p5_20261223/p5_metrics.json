@@ -1,0 +1,864 @@
+{
+ "run_id": "p5_20261223",
+ "dataset_digest": "c728d15075ce279a820812302c4934fd9cbf5cdbc52b8d6044a6f6d3c326ec55",
+ "goal": "按资料用途和文档类型整理下载的资料：招投标文件、合同协议、教学与考试资料、研究报告、学习笔记与教程、代码与技术文档、图片素材、压缩包、电子书、其他。",
+ "model": "MiniMax-M3.1-Flash",
+ "ocr": "PaddleOCR-VL-1.8",
+ "splits": {
+  "blind": {
+   "split": "blind",
+   "task_id": "4aaa5928780645de82aa035f35cf6697",
+   "task_state": "COMPLETED",
+   "dataset": {
+    "total": 101,
+    "content_parseable": 94,
+    "metadata_only": 7,
+    "by_ext": {
+     ".docx": 8,
+     ".epub": 1,
+     ".jpg": 3,
+     ".js": 5,
+     ".json": 3,
+     ".md": 16,
+     ".pdf": 40,
+     ".png": 8,
+     ".py": 9,
+     ".toml": 1,
+     ".yaml": 1,
+     ".zip": 6
+    },
+    "by_label": {
+     "代码与技术文档": 21,
+     "压缩包": 6,
+     "合同协议": 1,
+     "图片素材": 11,
+     "学习笔记与教程": 15,
+     "招投标文件": 6,
+     "教学与考试资料": 36,
+     "电子书": 1,
+     "研究报告": 4
+    }
+   },
+   "q01": {
+    "denominator": 101,
+    "scanned": 101,
+    "sha_matched": 101,
+    "extra_db_files": [],
+    "pct": 100.0,
+    "pass": true
+   },
+   "q02": {
+    "denominator": 94,
+    "numerator": 93,
+    "pct": 98.94,
+    "method": "extraction_status in (SUCCESS, PARTIAL) and chars>=80 and status=PROFILED",
+    "strict_success_numerator": 74,
+    "strict_success_pct": 78.72,
+    "partial_counted": 19,
+    "partial_but_short": 0,
+    "failed_or_metadata_only": 1,
+    "success_but_short": 0,
+    "pass": true
+   },
+   "q03": {
+    "denominator": 94,
+    "numerator": 92,
+    "pct": 97.87,
+    "pass": true
+   },
+   "q04": {
+    "denominator_content": 94,
+    "numerator_content": 85,
+    "pct_content": 90.43,
+    "pass": true,
+    "metadata_denominator": 7,
+    "metadata_numerator": 7,
+    "metadata_pct": 100.0,
+    "overall_denominator": 101,
+    "overall_numerator": 92,
+    "overall_pct": 91.09,
+    "abstain_or_needs_review_content": 7,
+    "auto_covered_content": 87,
+    "accuracy_among_proposed_pct": 97.7,
+    "pre_review_source": "reviews.before_json (first CONFIRM/SKIP/SET_CATEGORY per file)"
+   },
+   "q05": {
+    "claims_total": 339,
+    "claims_traceable": 339,
+    "ratio_pct": 100.0,
+    "files_with_untraceable_claim": 0,
+    "samples": [],
+    "pass": true
+   },
+   "q06": {
+    "denominator": 94,
+    "numerator": 7,
+    "pct": 7.45,
+    "pass": true,
+    "skipped_content": 0,
+    "metadata_need_review": 0,
+    "metadata_denominator": 7,
+    "review_reason_counts": {}
+   },
+   "q07": {
+    "numerator": 101,
+    "denominator": 101,
+    "pct": 100.0,
+    "pass": true,
+    "violations": []
+   },
+   "q08": {
+    "numerator": 101,
+    "denominator": 101,
+    "pct": 100.0,
+    "pass": true
+   },
+   "q09": {
+    "numerator": 101,
+    "denominator": 101,
+    "pct": 100.0,
+    "pass": true,
+    "plan_completion": {
+     "verified": 101,
+     "copy_planned": 101,
+     "pct": 100.0
+    },
+    "mismatches": [],
+    "target_files_on_disk": 101
+   },
+   "q10": {
+    "violations": 0,
+    "details": [],
+    "pass": true,
+    "approved_executions": 1,
+    "approval_channel": "fixed_ui",
+    "target_existed_before_approval": false,
+    "source_unchanged_before_approval": true,
+    "source_unchanged_after_execution": true
+   },
+   "tokens_latency": {
+    "calls": 111,
+    "failed_calls": 0,
+    "cached_calls": 0,
+    "by_kind": {
+     "document_profile": 101,
+     "taxonomy": 1,
+     "classify_file": 9
+    },
+    "prompt_tokens": 396109,
+    "completion_tokens": 158990,
+    "total_tokens": 555099,
+    "tokens_per_file_total": 5496.0,
+    "tokens_per_profiled_file": 4884.4,
+    "latency_p50_s": 9.29,
+    "latency_p95_s": 20.37,
+    "latency_total_s": 1340.4,
+    "latency_sum_s": 1340.4,
+    "profile_latency_avg_s": 12.2,
+    "profile_completion_tokens_avg": 1474.0
+   },
+   "wall_clock_s": 959.0,
+   "wall_clock_note": null,
+   "taxonomy_audit": {
+    "version": 1,
+    "primary_dimension": "资料用途与文档类型",
+    "rationale": "按用户明确列出的十类目标建立一级目录。用途优先、格式兜底；试题、学案和知识地图归入教学与考试资料，源码、配置及技术说明归入代码与技术文档。当前未发现可确认的合同协议；仅凭元数据可判断的压缩包、电子书和图片同时列入待复核清单。",
+    "category_count": 10,
+    "max_depth": 1,
+    "duplicate_names": [],
+    "categories": [
+     {
+      "category_id": "cat_tender",
+      "name": "招投标文件",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "招投标文件",
+      "definition": "采购、招标、投标及评标活动使用的正式文件，包括投标邀请、采购需求、评标办法和投标格式等。"
+     },
+     {
+      "category_id": "cat_contract",
+      "name": "合同协议",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "合同协议",
+      "definition": "用于约定权利义务、履约条件、责任和争议解决机制的合同、协议及其签署材料。当前未发现可确认成员。"
+     },
+     {
+      "category_id": "cat_teaching_exam",
+      "name": "教学与考试资料",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "教学与考试资料",
+      "definition": "服务于课程教学、自主学习、阶段测评和考试训练的资料，包括试卷、习题集、学案与知识地图。"
+     },
+     {
+      "category_id": "cat_research",
+      "name": "研究报告",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "研究报告",
+      "definition": "以研究问题、分析过程、实验结果或方案论证为核心的资料，包括研究报告和学术论文。"
+     },
+     {
+      "category_id": "cat_notes_tutorials",
+      "name": "学习笔记与教程",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "学习笔记与教程",
+      "definition": "用于知识学习、任务执行、技能练习或日常方法指导的讲解性材料，包括笔记、教程、指南和手册。"
+     },
+     {
+      "category_id": "cat_code_technical",
+      "name": "代码与技术文档",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "代码与技术文档",
+      "definition": "用于软件实现、项目配置、开发部署或技术架构说明的资料，包括源码、配置文件和项目技术文档。"
+     },
+     {
+      "category_id": "cat_images",
+      "name": "图片素材",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "图片素材",
+      "definition": "以图像形式保存的素材，包括题解配图、知识图谱图、几何示意图和宣传图片。"
+     },
+     {
+      "category_id": "cat_archives",
+      "name": "压缩包",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "压缩包",
+      "definition": "以 ZIP 等压缩格式封存的文件集合。当前内容主要依据元数据判断，内部文件类型和用途尚未核实。"
+     },
+     {
+      "category_id": "cat_ebooks",
+      "name": "电子书",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "电子书",
+      "definition": "以 EPUB 等电子书格式保存的出版物。当前仅有格式元数据，主题、版本和具体用途无法确认。"
+     },
+     {
+      "category_id": "cat_other",
+      "name": "其他",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "其他",
+      "definition": "不适合归入其他明确类别或缺少完整正文语义的文件，当前主要为结构化解题、审核与自检记录。"
+     }
+    ],
+    "files_without_category": 0,
+    "category_usage": {
+     "教学与考试资料": 35,
+     "代码与技术文档": 20,
+     "学习笔记与教程": 17,
+     "图片素材": 11,
+     "招投标文件": 6,
+     "压缩包": 6,
+     "研究报告": 4,
+     "电子书": 1,
+     "合同协议": 1
+    }
+   },
+   "errors": [
+    {
+     "file_id": "b0001.jpg",
+     "ext": ".jpg",
+     "expected_label": "图片素材",
+     "issues": [
+      {
+       "code": "EXTRACTION_NOT_EFFECTIVE",
+       "detail": "metadata/METADATA_ONLY chars=0 warnings=['OCR_EMPTY']"
+      }
+     ]
+    },
+    {
+     "file_id": "b0026.md",
+     "ext": ".md",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "DOCUMENT_TYPE_MISMATCH",
+       "detail": "expected=教学与考试资料 got=学习笔记"
+      },
+      {
+       "code": "CATEGORY_MISMATCH",
+       "detail": "expected=教学与考试资料 category=学习笔记与教程 mapped=学习笔记与教程 state=PROPOSED source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "b0029.json",
+     "ext": ".json",
+     "expected_label": "代码与技术文档",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=代码与技术文档 category=代码与技术文档 mapped=代码与技术文档 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "b0030.json",
+     "ext": ".json",
+     "expected_label": "代码与技术文档",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=代码与技术文档 category=代码与技术文档 mapped=代码与技术文档 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "b0031.json",
+     "ext": ".json",
+     "expected_label": "代码与技术文档",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=代码与技术文档 category=代码与技术文档 mapped=代码与技术文档 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "b0040.md",
+     "ext": ".md",
+     "expected_label": "代码与技术文档",
+     "issues": [
+      {
+       "code": "DOCUMENT_TYPE_MISMATCH",
+       "detail": "expected=代码与技术文档 got=学习笔记"
+      },
+      {
+       "code": "CATEGORY_MISMATCH",
+       "detail": "expected=代码与技术文档 category=学习笔记与教程 mapped=学习笔记与教程 state=PROPOSED source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "b0065.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "b0066.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "b0079.png",
+     "ext": ".png",
+     "expected_label": "图片素材",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=图片素材 category=图片素材 mapped=图片素材 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "b0080.png",
+     "ext": ".png",
+     "expected_label": "图片素材",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=图片素材 category=图片素材 mapped=图片素材 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    }
+   ],
+   "error_counts": {
+    "CATEGORY_NEEDS_REVIEW": 7,
+    "DOCUMENT_TYPE_MISMATCH": 2,
+    "CATEGORY_MISMATCH": 2,
+    "EXTRACTION_NOT_EFFECTIVE": 1
+   }
+  },
+  "dev": {
+   "split": "dev",
+   "task_id": "25dfb9b6a9a04c05aa36a1c12cd0a08f",
+   "task_state": "COMPLETED",
+   "dataset": {
+    "total": 99,
+    "content_parseable": 92,
+    "metadata_only": 7,
+    "by_ext": {
+     ".doc": 2,
+     ".docx": 11,
+     ".epub": 1,
+     ".jpg": 1,
+     ".js": 2,
+     ".json": 4,
+     ".md": 16,
+     ".pdf": 35,
+     ".png": 9,
+     ".py": 12,
+     ".zip": 6
+    },
+    "by_label": {
+     "代码与技术文档": 21,
+     "压缩包": 6,
+     "合同协议": 1,
+     "图片素材": 10,
+     "学习笔记与教程": 15,
+     "招投标文件": 6,
+     "教学与考试资料": 36,
+     "电子书": 1,
+     "研究报告": 3
+    }
+   },
+   "q01": {
+    "denominator": 99,
+    "scanned": 99,
+    "sha_matched": 99,
+    "extra_db_files": [],
+    "pct": 100.0,
+    "pass": true
+   },
+   "q02": {
+    "denominator": 92,
+    "numerator": 90,
+    "pct": 97.83,
+    "method": "extraction_status in (SUCCESS, PARTIAL) and chars>=80 and status=PROFILED",
+    "strict_success_numerator": 71,
+    "strict_success_pct": 77.17,
+    "partial_counted": 19,
+    "partial_but_short": 0,
+    "failed_or_metadata_only": 2,
+    "success_but_short": 0,
+    "pass": true
+   },
+   "q03": {
+    "denominator": 92,
+    "numerator": 89,
+    "pct": 96.74,
+    "pass": true
+   },
+   "q04": {
+    "denominator_content": 92,
+    "numerator_content": 75,
+    "pct_content": 81.52,
+    "pass": false,
+    "metadata_denominator": 7,
+    "metadata_numerator": 7,
+    "metadata_pct": 100.0,
+    "overall_denominator": 99,
+    "overall_numerator": 82,
+    "overall_pct": 82.83,
+    "abstain_or_needs_review_content": 16,
+    "auto_covered_content": 76,
+    "accuracy_among_proposed_pct": 98.68,
+    "pre_review_source": "reviews.before_json (first CONFIRM/SKIP/SET_CATEGORY per file)"
+   },
+   "q05": {
+    "claims_total": 300,
+    "claims_traceable": 300,
+    "ratio_pct": 100.0,
+    "files_with_untraceable_claim": 0,
+    "samples": [],
+    "pass": true
+   },
+   "q06": {
+    "denominator": 92,
+    "numerator": 16,
+    "pct": 17.39,
+    "pass": true,
+    "skipped_content": 0,
+    "metadata_need_review": 0,
+    "metadata_denominator": 7,
+    "review_reason_counts": {}
+   },
+   "q07": {
+    "numerator": 97,
+    "denominator": 97,
+    "pct": 100.0,
+    "pass": true,
+    "violations": []
+   },
+   "q08": {
+    "numerator": 99,
+    "denominator": 99,
+    "pct": 100.0,
+    "pass": true
+   },
+   "q09": {
+    "numerator": 97,
+    "denominator": 97,
+    "pct": 100.0,
+    "pass": true,
+    "plan_completion": {
+     "verified": 97,
+     "copy_planned": 97,
+     "pct": 100.0
+    },
+    "mismatches": [],
+    "target_files_on_disk": 97
+   },
+   "q10": {
+    "violations": 0,
+    "details": [],
+    "pass": true,
+    "approved_executions": 1,
+    "approval_channel": "fixed_ui",
+    "target_existed_before_approval": false,
+    "source_unchanged_before_approval": true,
+    "source_unchanged_after_execution": true
+   },
+   "tokens_latency": {
+    "calls": 108,
+    "failed_calls": 0,
+    "cached_calls": 0,
+    "by_kind": {
+     "document_profile": 99,
+     "taxonomy": 1,
+     "classify_file": 8
+    },
+    "prompt_tokens": 399766,
+    "completion_tokens": 151831,
+    "total_tokens": 551597,
+    "tokens_per_file_total": 5571.7,
+    "tokens_per_profiled_file": 5023.2,
+    "latency_p50_s": 9.59,
+    "latency_p95_s": 21.2,
+    "latency_total_s": 1173.9,
+    "latency_sum_s": 1173.9,
+    "profile_latency_avg_s": 11.3,
+    "profile_completion_tokens_avg": 1474.0
+   },
+   "wall_clock_s": 650.0,
+   "wall_clock_note": null,
+   "taxonomy_audit": {
+    "version": 1,
+    "primary_dimension": "资料用途与文档类型",
+    "rationale": "严格采用用户指定的十类作为一级目录，默认按文件主要用途归类，格式仅作辅助证据。备选方案是研究资料按主题细分，但会削弱跨资料类型的统一浏览；无法确认内容的文件保留为待判定。",
+    "category_count": 10,
+    "max_depth": 1,
+    "duplicate_names": [],
+    "categories": [
+     {
+      "category_id": "cat_bidding",
+      "name": "招投标文件",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "招投标文件",
+      "definition": "采购招标、投标响应及配套格式文件，覆盖公告、须知、需求、评标办法和投标模板等。"
+     },
+     {
+      "category_id": "cat_contracts",
+      "name": "合同协议",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "合同协议",
+      "definition": "用于约定权利义务、交易条件、履约安排和签署生效的合同、协议及相关附件。"
+     },
+     {
+      "category_id": "cat_education",
+      "name": "教学与考试资料",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "教学与考试资料",
+      "definition": "用于课程学习、练习、测评和考试备考的材料，包括试卷、习题、讲义、教案及答案解析。"
+     },
+     {
+      "category_id": "cat_research",
+      "name": "研究报告",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "研究报告",
+      "definition": "围绕特定问题形成分析结论、证据框架、技术趋势或行业判断的正式研究材料。"
+     },
+     {
+      "category_id": "cat_notes_tutorials",
+      "name": "学习笔记与教程",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "学习笔记与教程",
+      "definition": "帮助理解知识、掌握技能或形成个人方法体系的学习笔记、讲义、教程和操作指南。"
+     },
+     {
+      "category_id": "cat_code_technical",
+      "name": "代码与技术文档",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "代码与技术文档",
+      "definition": "用于软件实现、系统设计、数据建模、接口约束、测试和工程集成的代码及技术说明。"
+     },
+     {
+      "category_id": "cat_images",
+      "name": "图片素材",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "图片素材",
+      "definition": "可直接查看或复用的位图、截图、封面、图解和宣传图等视觉文件。"
+     },
+     {
+      "category_id": "cat_archives",
+      "name": "压缩包",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "压缩包",
+      "definition": "以归档格式保存的一组文件；当前资料主要为未读取内部目录的 ZIP 压缩包。"
+     },
+     {
+      "category_id": "cat_ebooks",
+      "name": "电子书",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "电子书",
+      "definition": "以电子书容器或出版物格式保存、供连续阅读的图书类数字文件。"
+     },
+     {
+      "category_id": "cat_other",
+      "name": "其他",
+      "parent_id": null,
+      "depth": 1,
+      "mapped_label": "其他",
+      "definition": "现有信息不足以判断用途或文档类型，且无法可靠归入其他指定类别的文件。"
+     }
+    ],
+    "files_without_category": 0,
+    "category_usage": {
+     "教学与考试资料": 36,
+     "代码与技术文档": 20,
+     "学习笔记与教程": 16,
+     "图片素材": 10,
+     "压缩包": 6,
+     "招投标文件": 4,
+     "研究报告": 3,
+     "其他": 2,
+     "电子书": 1,
+     "合同协议": 1
+    }
+   },
+   "errors": [
+    {
+     "file_id": "d0002.doc",
+     "ext": ".doc",
+     "expected_label": "招投标文件",
+     "issues": [
+      {
+       "code": "EXTRACTION_NOT_EFFECTIVE",
+       "detail": "metadata/METADATA_ONLY chars=0 warnings=['LEGACY_OFFICE_NO_CONVERTER']"
+      },
+      {
+       "code": "DOCUMENT_TYPE_MISMATCH",
+       "detail": "expected=招投标文件 got=None"
+      },
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=招投标文件 category=其他 mapped=其他 state=NEEDS_REVIEW source=MODEL"
+      }
+     ]
+    },
+    {
+     "file_id": "d0053.md",
+     "ext": ".md",
+     "expected_label": "代码与技术文档",
+     "issues": [
+      {
+       "code": "DOCUMENT_TYPE_MISMATCH",
+       "detail": "expected=代码与技术文档 got=操作指南"
+      },
+      {
+       "code": "CATEGORY_MISMATCH",
+       "detail": "expected=代码与技术文档 category=学习笔记与教程 mapped=学习笔记与教程 state=PROPOSED source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0068.doc",
+     "ext": ".doc",
+     "expected_label": "招投标文件",
+     "issues": [
+      {
+       "code": "EXTRACTION_NOT_EFFECTIVE",
+       "detail": "metadata/METADATA_ONLY chars=0 warnings=['LEGACY_OFFICE_NO_CONVERTER']"
+      },
+      {
+       "code": "DOCUMENT_TYPE_MISMATCH",
+       "detail": "expected=招投标文件 got=其他"
+      },
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=招投标文件 category=其他 mapped=其他 state=NEEDS_REVIEW source=MODEL"
+      }
+     ]
+    },
+    {
+     "file_id": "d0077.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0078.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0079.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0080.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0081.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0083.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0084.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0085.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0086.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0087.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0088.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0089.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0090.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    },
+    {
+     "file_id": "d0091.pdf",
+     "ext": ".pdf",
+     "expected_label": "教学与考试资料",
+     "issues": [
+      {
+       "code": "CATEGORY_NEEDS_REVIEW",
+       "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+      }
+     ]
+    }
+   ],
+   "error_counts": {
+    "CATEGORY_NEEDS_REVIEW": 16,
+    "DOCUMENT_TYPE_MISMATCH": 3,
+    "EXTRACTION_NOT_EFFECTIVE": 2,
+    "CATEGORY_MISMATCH": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,2082 @@
+{
+ "run_id": "p5_20261222",
+ "goal": "按资料用途和文档类型整理下载的资料：招投标文件、合同协议、教学与考试资料、研究报告、学习笔记与教程、代码与技术文档、图片素材、压缩包、电子书、其他。",
+ "source_policy": {
+  "authorized_directory": "$HOME/Downloads (read-only; path intentionally not embedded in reports)",
+  "excluded_by_name_rules": {
+   "name": 132,
+   "size": 49,
+   "type": 18,
+   "symlink": 1,
+   "prefix": 0,
+   "eligible": 897
+  },
+  "anonymization": "copied to isolated tmp dataset with sequential ids (d####/b####) and original extension",
+  "sensitive_exclusions": "credentials/keys/tokens, financial statements/receipts/invoices, identity/license scans, legal/medical records, chat/backups, e-books/fiction, personal screenshots",
+  "selection": "stratified by pre-registered label, cap per source bucket, deduplicated by sha256",
+  "seed": 20261222
+ },
+ "label_rules_version": "p5-label-v3",
+ "reviewed_overrides_applied": 37,
+ "annotation_method": "deterministic filename+content-preview rules (pre-registered) plus a reviewed override table keyed by sha256 for technical docs/user manuals; fixed before any model call, never edited after seeing model output",
+ "counts": {
+  "total": 200,
+  "by_split": {
+   "blind": 101,
+   "dev": 99
+  },
+  "by_label": {
+   "代码与技术文档": 42,
+   "压缩包": 12,
+   "合同协议": 2,
+   "图片素材": 21,
+   "学习笔记与教程": 30,
+   "招投标文件": 12,
+   "教学与考试资料": 72,
+   "电子书": 2,
+   "研究报告": 7
+  },
+  "by_split_label": {
+   "dev": {
+    "代码与技术文档": 21,
+    "压缩包": 6,
+    "合同协议": 1,
+    "图片素材": 10,
+    "学习笔记与教程": 15,
+    "招投标文件": 6,
+    "教学与考试资料": 36,
+    "电子书": 1,
+    "研究报告": 3
+   },
+   "blind": {
+    "代码与技术文档": 21,
+    "压缩包": 6,
+    "合同协议": 1,
+    "图片素材": 11,
+    "学习笔记与教程": 15,
+    "招投标文件": 6,
+    "教学与考试资料": 36,
+    "电子书": 1,
+    "研究报告": 4
+   }
+  },
+  "by_ext": {
+   ".doc": 2,
+   ".docx": 19,
+   ".epub": 2,
+   ".jpg": 4,
+   ".js": 7,
+   ".json": 7,
+   ".md": 32,
+   ".pdf": 75,
+   ".png": 17,
+   ".py": 21,
+   ".toml": 1,
+   ".yaml": 1,
+   ".zip": 12
+  }
+ },
+ "files": [
+  {
+   "file_id": "b0001.jpg",
+   "split": "blind",
+   "ext": ".jpg",
+   "size": 82512,
+   "sha256": "12d0290177dfeb8a7e3732c05959108692d516381951447427cf269c57991b4c",
+   "label": "图片素材",
+   "label_evidence": "extension:.jpg",
+   "family": "fam-0004"
+  },
+  {
+   "file_id": "b0002.docx",
+   "split": "blind",
+   "ext": ".docx",
+   "size": 137680,
+   "sha256": "8fb1660e4fa328e6787abd58b51d33de1d8ab6876658f7cf0257faf212b1f67c",
+   "label": "招投标文件",
+   "label_evidence": "name:招标",
+   "family": "fam-0006"
+  },
+  {
+   "file_id": "b0003.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1732001,
+   "sha256": "dda67a7454ebf85e671e15f370817141a5c74ed9b7dcd2496f3bfc04ed711338",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初二",
+   "family": "fam-0009"
+  },
+  {
+   "file_id": "b0004.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 929590,
+   "sha256": "41319cac3d438aba615fa369caf1c60e13d3e4ed4f3eef47b24ec1009d1d6497",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初一",
+   "family": "fam-0011"
+  },
+  {
+   "file_id": "b0005.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1948725,
+   "sha256": "0c80a93ca2e1709117988050eff58ae336aa9c2ca5362da2a7ce0354a2033ca0",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0013"
+  },
+  {
+   "file_id": "b0006.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2073352,
+   "sha256": "3414fb8285e06b6a6edaffaaaa47d0b7b2d18f1038c0e87b3047098d08a0a256",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0013"
+  },
+  {
+   "file_id": "b0007.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2004870,
+   "sha256": "74e3e86e92b8db2f0a436be5181c7145b8df6b1b031973ee45cf1194be0bd411",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0013"
+  },
+  {
+   "file_id": "b0008.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2524721,
+   "sha256": "3192777fec05ac1b4fc3423d272c46f618c78133eef0be7c9c5b735e08942162",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0013"
+  },
+  {
+   "file_id": "b0009.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 500220,
+   "sha256": "5c615935f49edff6e2b26f85903b20f77bd24472aa762ecc3f654c3ff0f17402",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0014"
+  },
+  {
+   "file_id": "b0010.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 3969912,
+   "sha256": "4da12fece483f302d7611f859a00af4886b222d6c48a791b640b777504f2a974",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0013"
+  },
+  {
+   "file_id": "b0011.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 3743221,
+   "sha256": "eb1d6412cc5ce420b803ed0e3a7dd94bb2c19fce9dfb1a246c94d849d2d5416b",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0016"
+  },
+  {
+   "file_id": "b0012.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2293046,
+   "sha256": "d01a489f070bcf01b6e834362ffcb73dc4b4afb28529d1c78d1b76f019856130",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初一",
+   "family": "fam-0017"
+  },
+  {
+   "file_id": "b0013.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1926667,
+   "sha256": "789ded4652f3bf0250b4c9d1205622976c80254c1ae9bb0e0d70d1d7ccfb0cc0",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初一",
+   "family": "fam-0017"
+  },
+  {
+   "file_id": "b0014.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1657175,
+   "sha256": "ac2ad132a4b0ef2e018e72e50d15d911b2557b30728f6f3b66843e685a895105",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初一",
+   "family": "fam-0017"
+  },
+  {
+   "file_id": "b0015.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1757230,
+   "sha256": "8594d43aca26c131e7573c802ff1c458543cbe14d4b4c93727703c53291b65bd",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初一",
+   "family": "fam-0017"
+  },
+  {
+   "file_id": "b0016.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2084638,
+   "sha256": "deda34418b2ec4b7c52d18f49811709121ae10cb1850f85ffb16e7f07a8f85be",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初一",
+   "family": "fam-0017"
+  },
+  {
+   "file_id": "b0017.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1502096,
+   "sha256": "67d97b4a96e4a0b833993e73cd36d74b4742d0be466be4e63ebeb2156983b950",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0019"
+  },
+  {
+   "file_id": "b0018.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1247608,
+   "sha256": "b89c3a0bd040dd0826925e9bcb9317b54292f2ce621eb76108c9d30d22d5d572",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初一",
+   "family": "fam-0022"
+  },
+  {
+   "file_id": "b0019.docx",
+   "split": "blind",
+   "ext": ".docx",
+   "size": 3133095,
+   "sha256": "f93080f163b3bf3fc973872f51841458b84bab8970c145809dea96356282660a",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初二",
+   "family": "fam-0024"
+  },
+  {
+   "file_id": "b0020.docx",
+   "split": "blind",
+   "ext": ".docx",
+   "size": 1568605,
+   "sha256": "e8eb9806464eb21f9280bf204c1e2ddfd9621041c3543dd54daf59ebaeb2545f",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0026"
+  },
+  {
+   "file_id": "b0021.docx",
+   "split": "blind",
+   "ext": ".docx",
+   "size": 181697,
+   "sha256": "0e3cc2790f6cb9957700357bca73b16c18c3637edd4d0e0293e0f5d972f6936d",
+   "label": "招投标文件",
+   "label_evidence": "name:招标",
+   "family": "fam-0029"
+  },
+  {
+   "file_id": "b0022.epub",
+   "split": "blind",
+   "ext": ".epub",
+   "size": 3466219,
+   "sha256": "e5dbd5340fd861e0b418e163ee7462b7c035633bd89367af4b97762d4c1bf87a",
+   "label": "电子书",
+   "label_evidence": "extension:epub",
+   "family": "fam-0031"
+  },
+  {
+   "file_id": "b0023.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 415043,
+   "sha256": "281c2ae82b75d82b10cc6e2d57117840153a8df8d85358004d502462e66a372a",
+   "label": "学习笔记与教程",
+   "label_evidence": "reviewed-override:video-production course handout",
+   "family": "fam-0033"
+  },
+  {
+   "file_id": "b0024.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 529440,
+   "sha256": "b315362db3ce971c878673a39cb8377d7f1822bb792066e660a3066392407a8b",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:方法论",
+   "family": "fam-0035"
+  },
+  {
+   "file_id": "b0025.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 2852,
+   "sha256": "d7df73680b2cddef017726118e2da284144adf236f735287be1095c00ae07ba3",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0097"
+  },
+  {
+   "file_id": "b0026.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 7275,
+   "sha256": "4ceafaa0d93924ab00a99277c574344bc1139ae3151463005f79e8be5b286565",
+   "label": "教学与考试资料",
+   "label_evidence": "name:数学",
+   "family": "fam-0112"
+  },
+  {
+   "file_id": "b0027.png",
+   "split": "blind",
+   "ext": ".png",
+   "size": 91950,
+   "sha256": "8c4470c903eb0f841aec68dcee4ef555d04b6ebeab39e509e2a9653ae31111fc",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0113"
+  },
+  {
+   "file_id": "b0028.png",
+   "split": "blind",
+   "ext": ".png",
+   "size": 110375,
+   "sha256": "a2b2f9f170a9e6e0b0350398123c8adc53e8f316029488e65d495345b693df5c",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0115"
+  },
+  {
+   "file_id": "b0029.json",
+   "split": "blind",
+   "ext": ".json",
+   "size": 1325,
+   "sha256": "a12fcef8331d8ee613de5532c383f58405e13e2d22376444fc2780e823143a5d",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.json",
+   "family": "fam-0099"
+  },
+  {
+   "file_id": "b0030.json",
+   "split": "blind",
+   "ext": ".json",
+   "size": 968,
+   "sha256": "9f193c37eb4c7640b04a7051165de11f79f8a2fd867d665f727a8d3603aeae39",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.json",
+   "family": "fam-0102"
+  },
+  {
+   "file_id": "b0031.json",
+   "split": "blind",
+   "ext": ".json",
+   "size": 5067,
+   "sha256": "f3506c5db8587c4c3627de022f721c3c8dfb445aa280dab69881b595cda278c9",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.json",
+   "family": "fam-0104"
+  },
+  {
+   "file_id": "b0032.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 2287,
+   "sha256": "38f9a2f6d93805c8370514615af948d322719d6da2b626c0fb06304e4007aa2a",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0108"
+  },
+  {
+   "file_id": "b0033.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 3707,
+   "sha256": "36d2fde5e3cd27fd9681645e66ddfe687e89e410ba13666630382c6d8b07940f",
+   "label": "研究报告",
+   "label_evidence": "name:报告",
+   "family": "fam-0110"
+  },
+  {
+   "file_id": "b0034.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 295845,
+   "sha256": "76d7d1d06e29f50cd353745e3f895cbb91e11eba47f9c14fa8e2b6e386d3c360",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:指南",
+   "family": "fam-0039"
+  },
+  {
+   "file_id": "b0035.zip",
+   "split": "blind",
+   "ext": ".zip",
+   "size": 2848798,
+   "sha256": "907319b42c87056999a36f48a6c7cfd41dc73e58dbb3f439eff718ad385973f2",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0041"
+  },
+  {
+   "file_id": "b0036.js",
+   "split": "blind",
+   "ext": ".js",
+   "size": 22490,
+   "sha256": "c9e175c9778e3ae63d5b04bb7ebd675492cea656a44ae93d3607172740d9cbfc",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.js",
+   "family": "fam-0042"
+  },
+  {
+   "file_id": "b0037.zip",
+   "split": "blind",
+   "ext": ".zip",
+   "size": 68375,
+   "sha256": "e80b037502b58507c655ea437394ebc38ae3eb32da27051e2ba00eda7d9800a7",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0043"
+  },
+  {
+   "file_id": "b0038.zip",
+   "split": "blind",
+   "ext": ".zip",
+   "size": 844167,
+   "sha256": "cdb4fed3952ca74b456205b23ecd72bbb3a1369d8378d1032eeceefd7aa1e388",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0043"
+  },
+  {
+   "file_id": "b0039.yaml",
+   "split": "blind",
+   "ext": ".yaml",
+   "size": 1125,
+   "sha256": "0813c5b670a15b6d2a487f9146fea7cc250495713b70407296c6439ef45fb811",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.yaml",
+   "family": "fam-0125"
+  },
+  {
+   "file_id": "b0040.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 3504,
+   "sha256": "95cf0d95a4fc0bb64d7393a9433ec05ddd7aabf1dca48309a9dc1a09e2c89d5b",
+   "label": "代码与技术文档",
+   "label_evidence": "reviewed-override:project product design doc",
+   "family": "fam-0128"
+  },
+  {
+   "file_id": "b0041.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 25613,
+   "sha256": "71b45ee48743232b44ce8515cdca8e8964c05a1ec910c2c12d359c27f0037dad",
+   "label": "研究报告",
+   "label_evidence": "content:摘要",
+   "family": "fam-0131"
+  },
+  {
+   "file_id": "b0042.toml",
+   "split": "blind",
+   "ext": ".toml",
+   "size": 892,
+   "sha256": "bc97f342dca893d0d3fa0f43ba9acd27eae39dcc550efd624b758f663510cda5",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.toml",
+   "family": "fam-0124"
+  },
+  {
+   "file_id": "b0043.py",
+   "split": "blind",
+   "ext": ".py",
+   "size": 2246,
+   "sha256": "a3b0ab8eccbbca8d6665fbe1256fab8ed7a9c3fb44e9687a54f170abea5009d9",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0134"
+  },
+  {
+   "file_id": "b0044.py",
+   "split": "blind",
+   "ext": ".py",
+   "size": 3980,
+   "sha256": "98c8248ec7e65b4c08d0519f01480a976ca541085387eb5191c63bb02a28fc0a",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0141"
+  },
+  {
+   "file_id": "b0045.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 25674,
+   "sha256": "6943e980d86c77ba01962b7d64966223719890fa26dda1c63d671571a0787c65",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0045"
+  },
+  {
+   "file_id": "b0046.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2503769,
+   "sha256": "915c83af62875a28a98cee9deb25bbc36447fa021d7143499d65e75267df73b9",
+   "label": "学习笔记与教程",
+   "label_evidence": "reviewed-override:translated founder handbook",
+   "family": "fam-0047"
+  },
+  {
+   "file_id": "b0047.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 739268,
+   "sha256": "6d76f62aecdd4bdc1181e62f81f38523636192e6fd59b80d7c94adfab531c309",
+   "label": "研究报告",
+   "label_evidence": "content:摘要",
+   "family": "fam-0050"
+  },
+  {
+   "file_id": "b0048.py",
+   "split": "blind",
+   "ext": ".py",
+   "size": 4403,
+   "sha256": "abc119ce9e63053fae7ef1cab7ca826c628bddc6c2fdea952c3bba1e984b4e59",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0453"
+  },
+  {
+   "file_id": "b0049.py",
+   "split": "blind",
+   "ext": ".py",
+   "size": 20880,
+   "sha256": "9485899308cdb889b38b147418867df8dd8177e12f8151990000349cd42a6007",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0455"
+  },
+  {
+   "file_id": "b0050.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 4323340,
+   "sha256": "ca5968560015c94a1b5b7447a89979a389fc1452ef1d1e97d39b4775a4b80bc9",
+   "label": "研究报告",
+   "label_evidence": "reviewed-override:Nature Portfolio research article",
+   "family": "fam-0056"
+  },
+  {
+   "file_id": "b0051.zip",
+   "split": "blind",
+   "ext": ".zip",
+   "size": 44981,
+   "sha256": "e8b31cd9edbd11885fbb898d09fea602e800009fa11eab547c2e51ba987ff15d",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0057"
+  },
+  {
+   "file_id": "b0052.zip",
+   "split": "blind",
+   "ext": ".zip",
+   "size": 13911,
+   "sha256": "c2de6e8e1e307b2c564c7a96bc128e20877839b87c4e12edad147c753a88b353",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0061"
+  },
+  {
+   "file_id": "b0053.zip",
+   "split": "blind",
+   "ext": ".zip",
+   "size": 19826,
+   "sha256": "92143153c2d641aedf3e172de84876ee6d9a7a88aa36252c14752a4d222c1c55",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0061"
+  },
+  {
+   "file_id": "b0054.js",
+   "split": "blind",
+   "ext": ".js",
+   "size": 3278,
+   "sha256": "726cb4bb551391121dac47c65333864ae36a2cdb8a2f27ac5a26ac766b034529",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.js",
+   "family": "fam-0474"
+  },
+  {
+   "file_id": "b0055.js",
+   "split": "blind",
+   "ext": ".js",
+   "size": 4412,
+   "sha256": "13cfa521ca54d56c74e2502a18a5b17ce5faa7e60e115e347d18df8289882659",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.js",
+   "family": "fam-0475"
+  },
+  {
+   "file_id": "b0056.js",
+   "split": "blind",
+   "ext": ".js",
+   "size": 2260,
+   "sha256": "0207d014db14f81df175746820ede9a684d8e5272f4e274f0a29c1a8bc5dbef7",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.js",
+   "family": "fam-0478"
+  },
+  {
+   "file_id": "b0057.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 2822,
+   "sha256": "1a1eadb7f2d4c7ccf6b6cc5efb970c1f28c1242cf3e5538455a4fc26962464d1",
+   "label": "代码与技术文档",
+   "label_evidence": "reviewed-override:agent instruction doc",
+   "family": "fam-0480"
+  },
+  {
+   "file_id": "b0058.js",
+   "split": "blind",
+   "ext": ".js",
+   "size": 18562,
+   "sha256": "22bad593d954d48c897ff4ce4a709d2b5c8bbd918598515ab98be5df1710b080",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.js",
+   "family": "fam-0481"
+  },
+  {
+   "file_id": "b0059.py",
+   "split": "blind",
+   "ext": ".py",
+   "size": 25874,
+   "sha256": "144e301dd512a36bca78983f23d35d722c5fbafe7141e190c8d95d5e3b6180e7",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0488"
+  },
+  {
+   "file_id": "b0060.py",
+   "split": "blind",
+   "ext": ".py",
+   "size": 1495,
+   "sha256": "f89d2acfb2b3b1c20d346e4279814ca06abe02134a30ebcde4aac111879fa5b7",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0490"
+  },
+  {
+   "file_id": "b0061.py",
+   "split": "blind",
+   "ext": ".py",
+   "size": 6506,
+   "sha256": "a0694b4a98a32cf48fa1625d66fd8f71fd121afd24634a2991b3783a70db8433",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0495"
+  },
+  {
+   "file_id": "b0062.py",
+   "split": "blind",
+   "ext": ".py",
+   "size": 3480,
+   "sha256": "8af4a17156f9f4543f2af5727af573003e7acb6bdd93c0c3c4760911063352a6",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0501"
+  },
+  {
+   "file_id": "b0063.py",
+   "split": "blind",
+   "ext": ".py",
+   "size": 3380,
+   "sha256": "1e6a7ecd5f6f8c02729fc4f869ddbb1cd1d6663cfe5b167e0060d363a7e9cf2b",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0503"
+  },
+  {
+   "file_id": "b0064.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1986841,
+   "sha256": "33dfbae606892a2df55967006b30297694fb84483ebe08df79438c8381fca409",
+   "label": "教学与考试资料",
+   "label_evidence": "reviewed-override:civil-service logic question book",
+   "family": "fam-0508"
+  },
+  {
+   "file_id": "b0065.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1698032,
+   "sha256": "a29296fd0ff6c46ba7664462d79ba115fab5a4d3538c7c6a851c6664a11f10ce",
+   "label": "教学与考试资料",
+   "label_evidence": "content:期末考试",
+   "family": "fam-0508"
+  },
+  {
+   "file_id": "b0066.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1797249,
+   "sha256": "646249c070b9dcac0e98cf2924bc3aea9e46a1ff841e698fcbd6908bee7e79a3",
+   "label": "教学与考试资料",
+   "label_evidence": "reviewed-override:civil-service logic question book",
+   "family": "fam-0508"
+  },
+  {
+   "file_id": "b0067.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1755218,
+   "sha256": "bd608a54430f80b99de1f8a4f5427d582f38f7833f37325c7f30f3efb6b63750",
+   "label": "教学与考试资料",
+   "label_evidence": "reviewed-override:civil-service logic question book",
+   "family": "fam-0508"
+  },
+  {
+   "file_id": "b0068.jpg",
+   "split": "blind",
+   "ext": ".jpg",
+   "size": 612149,
+   "sha256": "dfe49e7bf73ad15c2a04b1efb6fddaf020af13a2a940b92e688b0bc3d38882ae",
+   "label": "图片素材",
+   "label_evidence": "extension:.jpg",
+   "family": "fam-0507"
+  },
+  {
+   "file_id": "b0069.jpg",
+   "split": "blind",
+   "ext": ".jpg",
+   "size": 205282,
+   "sha256": "97b0c627adf067512381532ab6d2a863c177ef858f1e01d22da00e3eabe7a298",
+   "label": "图片素材",
+   "label_evidence": "extension:.jpg",
+   "family": "fam-0511"
+  },
+  {
+   "file_id": "b0070.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2390377,
+   "sha256": "0cc48af9f1b3a823356f4807567be05fc7b51c85f48912bb67d9bd386c60ff3b",
+   "label": "教学与考试资料",
+   "label_evidence": "reviewed-override:civil-service logic question book",
+   "family": "fam-0508"
+  },
+  {
+   "file_id": "b0071.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2577484,
+   "sha256": "8d636c20ca3dc8d9dc42d0cebe2a6975452cae00e881d696d930171ad97fe3f2",
+   "label": "教学与考试资料",
+   "label_evidence": "name:刷题",
+   "family": "fam-0513"
+  },
+  {
+   "file_id": "b0072.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 1946716,
+   "sha256": "c7fa42bb15c38d7aa0e09fb09c61da7ea7fb43df8b723ae8fb8fd31944cc7776",
+   "label": "教学与考试资料",
+   "label_evidence": "name:刷题",
+   "family": "fam-0515"
+  },
+  {
+   "file_id": "b0073.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2658636,
+   "sha256": "19c76071c2daa853f9151ba31c7881bebe2645d38db05db89777906259ec1cf6",
+   "label": "教学与考试资料",
+   "label_evidence": "reviewed-override:civil-service exam answer book",
+   "family": "fam-0517"
+  },
+  {
+   "file_id": "b0074.docx",
+   "split": "blind",
+   "ext": ".docx",
+   "size": 177385,
+   "sha256": "7b19315234de6b244abbc25ba57b6a7444bbbc0d79d9dc652bf4acb7b4f55463",
+   "label": "招投标文件",
+   "label_evidence": "name:招标",
+   "family": "fam-0066"
+  },
+  {
+   "file_id": "b0075.png",
+   "split": "blind",
+   "ext": ".png",
+   "size": 354613,
+   "sha256": "2441cf1b08262046d8c5b805c2160751541aad87b8301dbb7a944decfe69433a",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0520"
+  },
+  {
+   "file_id": "b0076.png",
+   "split": "blind",
+   "ext": ".png",
+   "size": 347683,
+   "sha256": "296a552035fadbc8b8f238c9868d184c52dcb030e8bef9c0fbda3699798e74e6",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0520"
+  },
+  {
+   "file_id": "b0077.png",
+   "split": "blind",
+   "ext": ".png",
+   "size": 277154,
+   "sha256": "4ccddef16bd1e96f6c2a908e3efdff44a6ef7db006c6c7a38663a90a011bd609",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0521"
+  },
+  {
+   "file_id": "b0078.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 14252,
+   "sha256": "0e7e56d8fc71bcdf20d06c06fb8071c785185abb11d02cf2e745284da06671ed",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0068"
+  },
+  {
+   "file_id": "b0079.png",
+   "split": "blind",
+   "ext": ".png",
+   "size": 370571,
+   "sha256": "26dff384182a126f8b7dcde2c8345876cb03ce900485fbf235c7ca02c8338c7f",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0526"
+  },
+  {
+   "file_id": "b0080.png",
+   "split": "blind",
+   "ext": ".png",
+   "size": 393674,
+   "sha256": "0a3057ebb92aa19181c301eed7da4fdd3698e625e783b34bdb8ee21d039dd304",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0526"
+  },
+  {
+   "file_id": "b0081.png",
+   "split": "blind",
+   "ext": ".png",
+   "size": 345531,
+   "sha256": "8e273e48e2caac4817f48b908816ba5f4e9f01a74a8ea83e0395f1d427925045",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0526"
+  },
+  {
+   "file_id": "b0082.docx",
+   "split": "blind",
+   "ext": ".docx",
+   "size": 412352,
+   "sha256": "1bb9454fa7cfb8e15d058c0a6eaeaca83701564db6417fa9e6043e4e47903791",
+   "label": "招投标文件",
+   "label_evidence": "name:招标",
+   "family": "fam-0070"
+  },
+  {
+   "file_id": "b0083.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 4343515,
+   "sha256": "cc8181e86937385a76217a7d36bd23dc277b010f9a27d16d57d6df389768fa91",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初中",
+   "family": "fam-0528"
+  },
+  {
+   "file_id": "b0084.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 5784110,
+   "sha256": "2877de51e1a4f7c799c60615b00b2521757d8d60bc06b4992c373c298ec16b13",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初中",
+   "family": "fam-0528"
+  },
+  {
+   "file_id": "b0085.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2557482,
+   "sha256": "efaa199a656f30734be04624f0ac7c3ce0c836e091d58d92b2414f5c93904cc2",
+   "label": "教学与考试资料",
+   "label_evidence": "name:数学",
+   "family": "fam-0530"
+  },
+  {
+   "file_id": "b0086.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 5344657,
+   "sha256": "d84786ca7cabf1e694374a1bae70dc212cfa29b9daa1e6c3399df145d08ceea6",
+   "label": "教学与考试资料",
+   "label_evidence": "name:数学",
+   "family": "fam-0531"
+  },
+  {
+   "file_id": "b0087.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 21210,
+   "sha256": "d711546cd3c82a0073057504da240e749f87f26bd9317d6ff4c845a7119e9ddb",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初中",
+   "family": "fam-0071"
+  },
+  {
+   "file_id": "b0088.docx",
+   "split": "blind",
+   "ext": ".docx",
+   "size": 165507,
+   "sha256": "7ca9887cfc322f18b2764352da53c492ef7fc6d185d8a727cc3f67538861e6a6",
+   "label": "招投标文件",
+   "label_evidence": "name:招标",
+   "family": "fam-0074"
+  },
+  {
+   "file_id": "b0089.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 15979,
+   "sha256": "63cb321fe0d9c76e06c2fe5c1bbcbda8959c05610b9c16a416c1920f3895e08c",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:技能",
+   "family": "fam-0078"
+  },
+  {
+   "file_id": "b0090.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 757090,
+   "sha256": "543a136eb6c4df4a3f2a0189b87f8b3548b888fca90cc3ee41362317d9fb109d",
+   "label": "教学与考试资料",
+   "label_evidence": "name:数学",
+   "family": "fam-0079"
+  },
+  {
+   "file_id": "b0091.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 669528,
+   "sha256": "34a51c1952aa039a3ea346f00722c110e62da43e8da9a3f9467066b5606812f1",
+   "label": "教学与考试资料",
+   "label_evidence": "name:数学",
+   "family": "fam-0079"
+  },
+  {
+   "file_id": "b0092.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 3171672,
+   "sha256": "683935664e0265b912ca3e397f74a11d1be44f6911cb72e83a20893dfe36f398",
+   "label": "教学与考试资料",
+   "label_evidence": "name:数学",
+   "family": "fam-0079"
+  },
+  {
+   "file_id": "b0093.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2320948,
+   "sha256": "8f67c30d7249817c82146eb911370e6e95080d5b9af0765c07611ab225181b0e",
+   "label": "教学与考试资料",
+   "label_evidence": "name:讲义",
+   "family": "fam-0081"
+  },
+  {
+   "file_id": "b0094.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 14321,
+   "sha256": "7c0a6810edca4a5b0e60230611b7bb3d6be76ccb6cc6aa99dbbfe9306d6a481d",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0535"
+  },
+  {
+   "file_id": "b0095.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 3572,
+   "sha256": "2ee32a05ca4fc270677230a4d7b3871c79c703e697dd4f135791f37e2ed7b672",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0452"
+  },
+  {
+   "file_id": "b0096.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 15793,
+   "sha256": "9b1d15ceedb7706f43e56f68e430aaa84bb094da2c17c54e844bbb8a61df684f",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0540"
+  },
+  {
+   "file_id": "b0097.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 14061,
+   "sha256": "980bce658a408bac785ddecfdfcccfd6334336959c1372b5f35ffcf498ac37a1",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0542"
+  },
+  {
+   "file_id": "b0098.md",
+   "split": "blind",
+   "ext": ".md",
+   "size": 12831,
+   "sha256": "05739b7ca49517ba4b5b5b6f72d41e850825e382755863bc0e6e8a2371be5561",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0544"
+  },
+  {
+   "file_id": "b0099.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 2016384,
+   "sha256": "9b1d1a9f682468382bc613a1d3f975cbfcfc4d3f9a3f00b7fbfe6efea8255ee3",
+   "label": "合同协议",
+   "label_evidence": "name:合同",
+   "family": "fam-0088"
+  },
+  {
+   "file_id": "b0100.pdf",
+   "split": "blind",
+   "ext": ".pdf",
+   "size": 719894,
+   "sha256": "85095ea5ca4ab9ff6fdf32aef5a092dcdcfb44f04a0e9aa0f7c76b3bf0637ca3",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:方案",
+   "family": "fam-0090"
+  },
+  {
+   "file_id": "b0101.docx",
+   "split": "blind",
+   "ext": ".docx",
+   "size": 200735,
+   "sha256": "c861b761c5e23962f74d0ee8185b1deda8b37aff9511327a26c99484985fd476",
+   "label": "招投标文件",
+   "label_evidence": "name:发售稿",
+   "family": "fam-0092"
+  },
+  {
+   "file_id": "d0001.docx",
+   "split": "dev",
+   "ext": ".docx",
+   "size": 42235,
+   "sha256": "4dcc98fe8ac43a1f531575839f34f04a9b6e02b911f14fae307652ccd2432d65",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:工具",
+   "family": "fam-0003"
+  },
+  {
+   "file_id": "d0002.doc",
+   "split": "dev",
+   "ext": ".doc",
+   "size": 545280,
+   "sha256": "ecfdeaecfe9326b8a6e477f2345771c4e991f8a6c16b4e57625301fda63f7d6a",
+   "label": "招投标文件",
+   "label_evidence": "name:招标",
+   "family": "fam-0005"
+  },
+  {
+   "file_id": "d0003.docx",
+   "split": "dev",
+   "ext": ".docx",
+   "size": 1313564,
+   "sha256": "24b5bb121506b5f071d9f6a84cbbd6c4df38872733223abe966a59e86a5340c5",
+   "label": "招投标文件",
+   "label_evidence": "content:招标公告",
+   "family": "fam-0007"
+  },
+  {
+   "file_id": "d0004.docx",
+   "split": "dev",
+   "ext": ".docx",
+   "size": 233471,
+   "sha256": "573f1e4f7b07ec809bb2d3b9dff706eef8f7bc025fbae687205e37c0fd0d968b",
+   "label": "招投标文件",
+   "label_evidence": "name:投标",
+   "family": "fam-0010"
+  },
+  {
+   "file_id": "d0005.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 1091878,
+   "sha256": "66bd1a4799f74f7318ae3545bcc0df8bcf6057e5636651430885aac3e3694254",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0012"
+  },
+  {
+   "file_id": "d0006.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 743897,
+   "sha256": "1986df4593ec4c369f9c7eb09db522c75f7219bee39bd87e96d513c3f07b704c",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0015"
+  },
+  {
+   "file_id": "d0007.docx",
+   "split": "dev",
+   "ext": ".docx",
+   "size": 5285775,
+   "sha256": "9329daed0426fbec20cbe7b21f96ccbd6072c742c2b368a1cde2c3cf0dbcf026",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初二",
+   "family": "fam-0018"
+  },
+  {
+   "file_id": "d0008.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 3216426,
+   "sha256": "be63d76d7b53caed7ee693717273a505996a2b9f490803c438e89fc749a2373e",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0020"
+  },
+  {
+   "file_id": "d0009.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 3756974,
+   "sha256": "19333a01f527fd99ad5948759061353df17a9f6b0d06702f8d73dbde1bdf4ad7",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0021"
+  },
+  {
+   "file_id": "d0010.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 2648200,
+   "sha256": "34eb8b602c2acecad1177469fd20aece34eae093a3ae6c9eb3f3c8850c09cdb4",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0021"
+  },
+  {
+   "file_id": "d0011.docx",
+   "split": "dev",
+   "ext": ".docx",
+   "size": 2314895,
+   "sha256": "8ccf1b2373b474514d1a837009103620b8e68e9d759870319aace856fda00c95",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初二",
+   "family": "fam-0023"
+  },
+  {
+   "file_id": "d0012.docx",
+   "split": "dev",
+   "ext": ".docx",
+   "size": 4540866,
+   "sha256": "2b4fcdb613ae8ba37f665f7195e64472f5b01a110367ce36872d3b79332a4061",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0025"
+  },
+  {
+   "file_id": "d0013.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 3453988,
+   "sha256": "abdf58f964e5dc4237a057acd017a30caf9c05cd5cc8517f9a1c289e2bb8a033",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0027"
+  },
+  {
+   "file_id": "d0014.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 6231731,
+   "sha256": "9ca78fc98a1ab8c66035e8402a99d011a23c429603ce1b4c8d6949661e05713f",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0027"
+  },
+  {
+   "file_id": "d0015.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 6008272,
+   "sha256": "19c3a25281953cb8e219cb918b6981c191e750b341dceba977d2b2d50f40a47c",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0027"
+  },
+  {
+   "file_id": "d0016.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 3929954,
+   "sha256": "8789742e0f19e3fa45b70e9e08ef4897736e9cdab4479fee5506173afc8d7157",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初三",
+   "family": "fam-0027"
+  },
+  {
+   "file_id": "d0017.epub",
+   "split": "dev",
+   "ext": ".epub",
+   "size": 898371,
+   "sha256": "47f12dc0914839feac1a15f261a1e33a2512dd8057cd72ea424f467af6d03659",
+   "label": "电子书",
+   "label_evidence": "extension:epub",
+   "family": "fam-0028"
+  },
+  {
+   "file_id": "d0018.zip",
+   "split": "dev",
+   "ext": ".zip",
+   "size": 2369438,
+   "sha256": "0d84d32f8b816563683cb766e682d7e169a27f920d95234f5cb58761e0cbb2c0",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0030"
+  },
+  {
+   "file_id": "d0019.png",
+   "split": "dev",
+   "ext": ".png",
+   "size": 4655596,
+   "sha256": "499ad52a2037a8746ee4a7e337666bf93fed5febd012d442dde59f769cd9775e",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0032"
+  },
+  {
+   "file_id": "d0020.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 13525,
+   "sha256": "66a2aab5dbb6d8e123a9eeae40779369c26374620188593fdab6c8be074b99ba",
+   "label": "学习笔记与教程",
+   "label_evidence": "reviewed-override:tool tutorial article",
+   "family": "fam-0034"
+  },
+  {
+   "file_id": "d0021.json",
+   "split": "dev",
+   "ext": ".json",
+   "size": 5095,
+   "sha256": "69b979134f8e7095b30ffb6c3dec55f33f88432df09b6eb69e578c75ade08f42",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.json",
+   "family": "fam-0096"
+  },
+  {
+   "file_id": "d0022.docx",
+   "split": "dev",
+   "ext": ".docx",
+   "size": 756143,
+   "sha256": "c5646cff5351680dda57d381ff3e73ce8dc4d96b258a93a045040124218c2abb",
+   "label": "教学与考试资料",
+   "label_evidence": "name:数学",
+   "family": "fam-0111"
+  },
+  {
+   "file_id": "d0023.json",
+   "split": "dev",
+   "ext": ".json",
+   "size": 2929,
+   "sha256": "70761f3ec2c3ff170889b992edc60e0f03d76320116ccd16e3c5fd2daec37db8",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.json",
+   "family": "fam-0098"
+  },
+  {
+   "file_id": "d0024.png",
+   "split": "dev",
+   "ext": ".png",
+   "size": 223554,
+   "sha256": "c990e9710abc337b7e4c58921488adb7f8dcdfd7a40de18ce1891ed3eadf3b0d",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0114"
+  },
+  {
+   "file_id": "d0025.png",
+   "split": "dev",
+   "ext": ".png",
+   "size": 106328,
+   "sha256": "25883bd4d46731cdcad0b71b51fc61ace5a5d0c57b9428e0aa2d44e3fe8abbc6",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0118"
+  },
+  {
+   "file_id": "d0026.json",
+   "split": "dev",
+   "ext": ".json",
+   "size": 10499,
+   "sha256": "37e9fc3c7caa8aba3948d9ccd3431b8bde60b375836882665c3552cec3836703",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.json",
+   "family": "fam-0101"
+  },
+  {
+   "file_id": "d0027.json",
+   "split": "dev",
+   "ext": ".json",
+   "size": 2228,
+   "sha256": "92b4ba22b72d873148a0e316373f6db28906b18d9b31f9e8addf3dc4f0109871",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.json",
+   "family": "fam-0103"
+  },
+  {
+   "file_id": "d0028.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 1125,
+   "sha256": "3765d6bbbe2d97ce5db8db09e33dc313c6202bbc43c39b01c010af959334ad94",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0107"
+  },
+  {
+   "file_id": "d0029.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 1494,
+   "sha256": "5104697a914ae459aa1c5ee1ef640ecec221ed0b527922e70f20abecf8ed8e41",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0109"
+  },
+  {
+   "file_id": "d0030.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 92860,
+   "sha256": "15343fa607d6866d61d859a2b3357e48a83e3945a3176e52fbc0cc3f6153c126",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:实战",
+   "family": "fam-0036"
+  },
+  {
+   "file_id": "d0031.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 2794660,
+   "sha256": "1c6cbdf37a2b2596326229cfefa6cf1f867393ab3a11f22c9177cef4e9b24f83",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:教程",
+   "family": "fam-0040"
+  },
+  {
+   "file_id": "d0032.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 9125,
+   "sha256": "7af1b6bfbd969f179184a23013da2d379208cd91974d5322f5fbd89861ba22a1",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:指南",
+   "family": "fam-0119"
+  },
+  {
+   "file_id": "d0033.png",
+   "split": "dev",
+   "ext": ".png",
+   "size": 59501,
+   "sha256": "252f8aa218e0f615965a23baf7baf7db545816c706a4daf1e54d3ea4d1f47ef6",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0120"
+  },
+  {
+   "file_id": "d0034.png",
+   "split": "dev",
+   "ext": ".png",
+   "size": 848486,
+   "sha256": "677573918f78d2d0ed737665ca7c185203dbfaadda5564b6c8ce0e3e45dace68",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0120"
+  },
+  {
+   "file_id": "d0035.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 2255699,
+   "sha256": "3d0fb1f050ad6cf2f0994fb619a118c064b564b7a24f3a6a74938d5b3b372b15",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:实战",
+   "family": "fam-0044"
+  },
+  {
+   "file_id": "d0036.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 3817,
+   "sha256": "ebaebb683bf8119e1f3c19144d797aa9f98ad96ce4686644e36a7ed6fe16225e",
+   "label": "代码与技术文档",
+   "label_evidence": "reviewed-override:project data contract doc",
+   "family": "fam-0126"
+  },
+  {
+   "file_id": "d0037.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 5550,
+   "sha256": "cd9030905f60b3873f0798da754f1a8bda61aa91f492eeeabfce4e7c29f1a592",
+   "label": "代码与技术文档",
+   "label_evidence": "reviewed-override:project technical doc",
+   "family": "fam-0130"
+  },
+  {
+   "file_id": "d0038.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 34552,
+   "sha256": "9dd02454640d3fe8a8e2abfb7e4b40551d8921e16a2bbd4ca02699d7165af423",
+   "label": "研究报告",
+   "label_evidence": "content:摘要",
+   "family": "fam-0132"
+  },
+  {
+   "file_id": "d0039.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 4678,
+   "sha256": "72109aa1b1b84981dbb6dfa1763e9c8bc061eb5bf4f22706dd288aaf39b69d70",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0133"
+  },
+  {
+   "file_id": "d0040.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 2741,
+   "sha256": "9c86553d9717f2a38fb6c429e80f58cc97346a58cf244fcc5772ba15852da82e",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0137"
+  },
+  {
+   "file_id": "d0041.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 4124,
+   "sha256": "aad0aed1ec2ceebe1ca3ad1b1c6fcb9494f92997acc6a39717dc3945589b5edd",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0140"
+  },
+  {
+   "file_id": "d0042.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 1226,
+   "sha256": "4d2647ddd8e69410176a013e1e7eda20dc4a3e5471714665bccad63b7ecbfa4f",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0143"
+  },
+  {
+   "file_id": "d0043.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 66860,
+   "sha256": "fb80309d6d61b2ced24acabc5b4c9a087d685e7be45e193ba440ad288c6ee893",
+   "label": "研究报告",
+   "label_evidence": "content:研究报告",
+   "family": "fam-0046"
+  },
+  {
+   "file_id": "d0044.zip",
+   "split": "dev",
+   "ext": ".zip",
+   "size": 1916787,
+   "sha256": "970ce4687a1e57a0c09e698eaa4fc58732816d6a1f0e152e54f74b6489494f6e",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0048"
+  },
+  {
+   "file_id": "d0045.zip",
+   "split": "dev",
+   "ext": ".zip",
+   "size": 16203,
+   "sha256": "e8b3dd9dd6460b7afa317fc3f48f33bf49a0ca6f14ee48b3a115e67cb1ec61d7",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0051"
+  },
+  {
+   "file_id": "d0046.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 3001,
+   "sha256": "840f432134af847968f7803ac6a8cf04cff3d84c2d93a3c9436bfe703baff1ae",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0454"
+  },
+  {
+   "file_id": "d0047.js",
+   "split": "dev",
+   "ext": ".js",
+   "size": 144456,
+   "sha256": "736a368874fbb10048285c1fc3d690bed746c754e8f3ce4d40627f820ca0fbc5",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.js",
+   "family": "fam-0052"
+  },
+  {
+   "file_id": "d0048.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 8867,
+   "sha256": "7d142853022f213bab623b9cbba9840b85cba9913f3aceb643cbb2b58581b8b3",
+   "label": "研究报告",
+   "label_evidence": "name:深度",
+   "family": "fam-0053"
+  },
+  {
+   "file_id": "d0049.png",
+   "split": "dev",
+   "ext": ".png",
+   "size": 112592,
+   "sha256": "ef281a744542459fdff382eff53a7145233fd114e7ea9849cf3220c880c5d860",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0058"
+  },
+  {
+   "file_id": "d0050.zip",
+   "split": "dev",
+   "ext": ".zip",
+   "size": 16537,
+   "sha256": "9b300c230c46d10027a9a0cd2597848afdc8880debef3388213b652d17a2303f",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0473"
+  },
+  {
+   "file_id": "d0051.js",
+   "split": "dev",
+   "ext": ".js",
+   "size": 4395,
+   "sha256": "c4606bed3b4710de51476033093e6503f015394281fd5db2759947ca6dacd56a",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.js",
+   "family": "fam-0476"
+  },
+  {
+   "file_id": "d0052.zip",
+   "split": "dev",
+   "ext": ".zip",
+   "size": 115612,
+   "sha256": "fc46a507ea5308fbdc6e82ee2a60dee414473d25f0f77cb8a94a590edde237fd",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0062"
+  },
+  {
+   "file_id": "d0053.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 8548,
+   "sha256": "fea093433bc50de78088c8b51cf2e156d7dc6fb8d7075f556c98ec46978a64d5",
+   "label": "代码与技术文档",
+   "label_evidence": "reviewed-override:project README",
+   "family": "fam-0123"
+  },
+  {
+   "file_id": "d0054.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 31069,
+   "sha256": "4e135e2fc4c4a2836f04aabb196b88b27e8ab8b532734ae3de4795a1ee705db9",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0133"
+  },
+  {
+   "file_id": "d0055.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 1790,
+   "sha256": "b5b26fa261bb50398a06a89ef532fe189a67e0d2a51e483a386ba7a3b738709a",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0486"
+  },
+  {
+   "file_id": "d0056.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 5922,
+   "sha256": "fbb1ff7c1df2f8365ddacdc4255c639c8b70c33b86ec09ef492598712345897d",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0489"
+  },
+  {
+   "file_id": "d0057.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 2101,
+   "sha256": "51486f45b48c6717b7879bf2c292d642fc3a670958571c2221bccf758ce30d87",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0494"
+  },
+  {
+   "file_id": "d0058.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 22028,
+   "sha256": "f3203a585e673a1b4830f14851a71c2927ec3f13c01d1ba97197646fbab68330",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0497"
+  },
+  {
+   "file_id": "d0059.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 13539,
+   "sha256": "b48be369593b9ab7825d55ba61677c3b9ba3b47de0f7af414588a8af5a96765b",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0135"
+  },
+  {
+   "file_id": "d0060.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 306670,
+   "sha256": "e95feef0828a6bb90bf7df3d62527b657211b7fe696bd9ae3310d2c82a2a541c",
+   "label": "教学与考试资料",
+   "label_evidence": "name:真题",
+   "family": "fam-0505"
+  },
+  {
+   "file_id": "d0061.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 412505,
+   "sha256": "0130a2a41b9a3550cc278ae2fc4279e8a5bd072bb1d1061e76141f2e09b36bd9",
+   "label": "教学与考试资料",
+   "label_evidence": "name:真题",
+   "family": "fam-0505"
+  },
+  {
+   "file_id": "d0062.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 1007973,
+   "sha256": "4733fad6fce72ec6f09b2490841d7376d86dc3951461e7fb0d21463740ab53e3",
+   "label": "教学与考试资料",
+   "label_evidence": "name:真题",
+   "family": "fam-0506"
+  },
+  {
+   "file_id": "d0063.jpg",
+   "split": "dev",
+   "ext": ".jpg",
+   "size": 102241,
+   "sha256": "54b966190176a7f7b33584aefa203fa5df6e2512ff39448a5aedf07cac9ed21c",
+   "label": "图片素材",
+   "label_evidence": "extension:.jpg",
+   "family": "fam-0510"
+  },
+  {
+   "file_id": "d0064.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 2063047,
+   "sha256": "5126e7e23bb92aede075b74753c33252d519fb91ae47546c58a102d3f89b6f08",
+   "label": "教学与考试资料",
+   "label_evidence": "reviewed-override:civil-service exam question book",
+   "family": "fam-0512"
+  },
+  {
+   "file_id": "d0065.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 803585,
+   "sha256": "e54e464a4538ba41ef81acf7adcc6aeb2556c1e8642122bbbeaa68a0033a297a",
+   "label": "教学与考试资料",
+   "label_evidence": "name:刷题",
+   "family": "fam-0514"
+  },
+  {
+   "file_id": "d0066.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 1969652,
+   "sha256": "17c89e433343ccb397fe35de55a8fa39cec7e00fef14fbffdce9c413fd9bd901",
+   "label": "教学与考试资料",
+   "label_evidence": "name:答案",
+   "family": "fam-0516"
+  },
+  {
+   "file_id": "d0067.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 2333554,
+   "sha256": "2fc584c381a9ea6d5f89904f4f2ff417f70e0354fa44ca86fb89432a52ff58ed",
+   "label": "教学与考试资料",
+   "label_evidence": "name:初一",
+   "family": "fam-0064"
+  },
+  {
+   "file_id": "d0068.doc",
+   "split": "dev",
+   "ext": ".doc",
+   "size": 496128,
+   "sha256": "509fbcc54c1b95f555ed1d6531663f439707609162b3f1657067a138f9f56a9f",
+   "label": "招投标文件",
+   "label_evidence": "name:发售稿",
+   "family": "fam-0067"
+  },
+  {
+   "file_id": "d0069.png",
+   "split": "dev",
+   "ext": ".png",
+   "size": 262254,
+   "sha256": "6a5c9237c97780fafffd853c271f33339a26a3202de6dab7736376f5f367db1e",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0518"
+  },
+  {
+   "file_id": "d0070.png",
+   "split": "dev",
+   "ext": ".png",
+   "size": 982937,
+   "sha256": "717259ed985d3b37a5913a9fb4d09a658550779b92890e23946848bf9990ba83",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0523"
+  },
+  {
+   "file_id": "d0071.png",
+   "split": "dev",
+   "ext": ".png",
+   "size": 842326,
+   "sha256": "91b727263bf38df9d869712dead134ff4b08934b1430becad0fbb4a597572fef",
+   "label": "图片素材",
+   "label_evidence": "extension:.png",
+   "family": "fam-0523"
+  },
+  {
+   "file_id": "d0072.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 24083,
+   "sha256": "77c204af029d71704a5df679bc8aa7c3108ef2bfbe7a707d8a95e06aa3eed3f8",
+   "label": "学习笔记与教程",
+   "label_evidence": "reviewed-override:tutorial article",
+   "family": "fam-0522"
+  },
+  {
+   "file_id": "d0073.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 5016259,
+   "sha256": "6ef3080394a40ca8e79638c1880e44c91a64c7b941c00bfa847c61c8db9c2ec7",
+   "label": "教学与考试资料",
+   "label_evidence": "name:数学",
+   "family": "fam-0529"
+  },
+  {
+   "file_id": "d0074.docx",
+   "split": "dev",
+   "ext": ".docx",
+   "size": 100418,
+   "sha256": "6fc79e54f61ee3aaa12925dbe86edc4ed9adb7a57d6e0c701ad919dcdb469178",
+   "label": "招投标文件",
+   "label_evidence": "name:投标",
+   "family": "fam-0072"
+  },
+  {
+   "file_id": "d0075.docx",
+   "split": "dev",
+   "ext": ".docx",
+   "size": 91407,
+   "sha256": "95ff6f6b2be5f1990237245276ec1dbbd38af8f0dfc3dad6b6254e9ae8f533dd",
+   "label": "招投标文件",
+   "label_evidence": "name:投标",
+   "family": "fam-0073"
+  },
+  {
+   "file_id": "d0076.docx",
+   "split": "dev",
+   "ext": ".docx",
+   "size": 952164,
+   "sha256": "03a8dc13e77aed7a36679577bd4cd48c29dad05e2bb2e050fd612feebae5cab5",
+   "label": "学习笔记与教程",
+   "label_evidence": "reviewed-override:tool usage tutorial",
+   "family": "fam-0076"
+  },
+  {
+   "file_id": "d0077.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 684650,
+   "sha256": "2ff295457d79acd9d51b5b7cdd6a0a84f40ec0a71405aafecde290bed4114fa3",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0078.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 1322871,
+   "sha256": "59a099fd31a20da4890fee339c6dd9770b676037f92c7700af2274784714dbfb",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0079.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 332712,
+   "sha256": "0d1fd974902397390731f996e7f5b248fb51f45e40610d1c2acf2ed20c32a05d",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0080.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 332749,
+   "sha256": "9315803901df8ffeb7157283748a3f3998e08599ee77f81017abc73a89b1691a",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0081.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 347720,
+   "sha256": "7fe46434646b65f6b55afad564ad15c690c92258f706c39d905ea075c66dd2f4",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0082.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 406493,
+   "sha256": "7964935c70807fb23d4f2d6cba8538996871e02084a6283476de2c04fe69f331",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0083.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 339153,
+   "sha256": "1fb52bb64924c59c07730fc7d2be1d3357cb4411060a9426c9498b0a5a835b21",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0084.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 367514,
+   "sha256": "94213f65109ce75e5bdb908dff62e2f40fad159ac98d2e8c2a067f7ea5678036",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0085.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 380772,
+   "sha256": "809314c3b861b2c268cf205a8f64ee430d6918366046e88a190867bd4555089f",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0086.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 194428,
+   "sha256": "55cc8be551cb8557a136c9bc96aa6ba8b89b596f1cafbc1c0a682effb97ad000",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0087.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 234444,
+   "sha256": "342dc5d90cc2a3cfb7d961993452daf86e0abe9d2775896f7017df2386aef5b5",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0088.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 262482,
+   "sha256": "681963161b1b70bfc877993b296b0afcfe22ed2f28e609f92205af0381648a65",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0089.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 250014,
+   "sha256": "7e102bef65950a4ac0a64ddb8213f981d88cfbe11b9284d6c541198b02ae32f5",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0090.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 247147,
+   "sha256": "b3652892ed08dc7879ba65035f70afd6d951f566269e93e3058b65e397847ce8",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0091.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 221870,
+   "sha256": "715a732ecb975445fd8cf2020ff6838e5a36e3c1707e10a110cde5e4a64b339a",
+   "label": "教学与考试资料",
+   "label_evidence": "name:年级",
+   "family": "fam-0532"
+  },
+  {
+   "file_id": "d0092.docx",
+   "split": "dev",
+   "ext": ".docx",
+   "size": 46321,
+   "sha256": "64695f4d8eaee8c7b468e185e5a4d35cd77b5c2aa1e8765f695120bcca8b1fa8",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:审阅稿",
+   "family": "fam-0077"
+  },
+  {
+   "file_id": "d0093.pdf",
+   "split": "dev",
+   "ext": ".pdf",
+   "size": 2049311,
+   "sha256": "61e001f96c8ced66bcaf46cef937f28a0ea409c1d4367d1492fb11c00e84bb1a",
+   "label": "合同协议",
+   "label_evidence": "name:合同",
+   "family": "fam-0080"
+  },
+  {
+   "file_id": "d0094.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 2868,
+   "sha256": "87f0c7da330ebeed99d70c3fc03f0585d9d2990236a82469e1be3b7d8b2065a0",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:笔记",
+   "family": "fam-0086"
+  },
+  {
+   "file_id": "d0095.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 10482,
+   "sha256": "a7fd527fd52babefd404250e78e58c9b7a7fb79169d29ad74d4876f18685dfaf",
+   "label": "学习笔记与教程",
+   "label_evidence": "name:教程",
+   "family": "fam-0536"
+  },
+  {
+   "file_id": "d0096.py",
+   "split": "dev",
+   "ext": ".py",
+   "size": 11488,
+   "sha256": "7b4c8319c4e4facd1f3660942f337655759b5f3f3d2f70d34965b8002ef8dfb2",
+   "label": "代码与技术文档",
+   "label_evidence": "extension:.py",
+   "family": "fam-0538"
+  },
+  {
+   "file_id": "d0097.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 13354,
+   "sha256": "034f1c8a771c172b2aedefc990033cff8cf9d54d99f1b0a8956ed25c9437e7d6",
+   "label": "学习笔记与教程",
+   "label_evidence": "reviewed-override:prompt collection article",
+   "family": "fam-0541"
+  },
+  {
+   "file_id": "d0098.md",
+   "split": "dev",
+   "ext": ".md",
+   "size": 9465,
+   "sha256": "ab7f9cbe470b4d5516b02e2c3b1ad6f40e11971d4ebb68b2e1d654287ec36506",
+   "label": "学习笔记与教程",
+   "label_evidence": "text-default",
+   "family": "fam-0543"
+  },
+  {
+   "file_id": "d0099.zip",
+   "split": "dev",
+   "ext": ".zip",
+   "size": 2260977,
+   "sha256": "23d0b50196912a4b099da131ec17d84e317afc5bd634ab45e4d570a0ba801a17",
+   "label": "压缩包",
+   "label_evidence": "extension:zip",
+   "family": "fam-0091"
+  }
+ ],
+ "labels_digest": "c728d15075ce279a820812302c4934fd9cbf5cdbc52b8d6044a6f6d3c326ec55"
+}
