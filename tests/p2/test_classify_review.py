@@ -502,3 +502,40 @@ def test_rule_baseline_never_auto_assigns_container_categories(tmp_path) -> None
     r = rule_baseline(contract_profile(), cps, cfg)
     assert r["top1"]["category_id"] == "leaf"
     assert r["rule_eligible"] is True
+
+
+def test_deterministic_format_rule_assigns_category_without_model(tmp_path) -> None:
+    spec = [
+        {"category_id": "cat-image", "name": "图片素材", "definition": "独立图片素材", "include_rules": ["图片"], "exclude_rules": []},
+        {"category_id": "cat-zip", "name": "压缩包", "definition": "压缩归档文件", "include_rules": ["压缩包"], "exclude_rules": []},
+        {"category_id": "cat-other", "name": "其他资料", "definition": "其他", "include_rules": ["其他"], "exclude_rules": [], "catch_all": True},
+    ]
+    task = seed_task(tmp_path, goal="按资料用途和文档类型整理")
+    task.add(
+        "下载/示意图.png",
+        make_profile(
+            "x", document_type="讲义", title="示意图", summary="数学知识速查",
+            domain="数学", topics=["数学"], keywords=["数学"],
+        ),
+        detected_type="png",
+    )
+    task.add(
+        "下载/归档.zip",
+        make_profile(
+            "x", document_type="未知对象", title="归档.zip", summary=None, domain=None,
+            topics=[], keywords=[], basis="METADATA", needs_review=True, review_reasons=["METADATA_ONLY_NO_TEXT"],
+        ),
+        detected_type="zip",
+    )
+    prov = FakeP2Provider(taxonomy_spec=spec)
+    setup_confirmed_taxonomy(task, provider=prov)
+    res = classify_task(task.store, task.cfg, task.task_id, provider=prov)
+    assert prov.count("classify_file") == 0
+    rows = {r["relative_path"]: r for r in decisions_with_files(task.store, task.task_id)}
+    img = rows["下载/示意图.png"]
+    assert img["category_id"] == "cat-image" and img["source"] == "RULE"
+    assert img["review_state"] == "PROPOSED" and img["needs_review"] is False
+    assert img["server_fields"]["deterministic"]["rule"] == "format:.png"
+    z = rows["下载/归档.zip"]
+    assert z["category_id"] == "cat-zip" and z["review_state"] == "PROPOSED"
+    assert res["run"]["rule"] == 2 and res["run"]["model_sent"] == 0

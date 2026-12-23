@@ -51,7 +51,7 @@ class LLMConfig:
     max_output_tokens: int = 16384
     # Taxonomy/classification calls on 15 profiles took 110-130 s end to end.
     timeout_s: float = 180.0
-    max_retries: int = 2
+    max_retries: int = 3
     # Concurrent remote model calls (profiling / classification); each call is
     # 20-60 s of network latency, so running a few in parallel dominates.
     max_concurrency: int = 6

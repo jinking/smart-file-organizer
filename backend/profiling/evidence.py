@@ -45,6 +45,13 @@ FIELD_ALIASES = {
     "models": "entities.models",
 }
 
+# Traceability policy: fields whose value is asserted must carry evidence that
+# can be located in the payload.  title/document_type/domain are repaired from
+# the text (or metadata) when the model omitted the citation; an untraceable
+# domain is cleared rather than kept as an unverified claim.
+TRACE_POLICY_VERSION = "trace-v1"
+TRACE_REPAIR_FIELDS = ("title", "document_type", "domain")
+
 CRITICAL_FIELDS = [
     "dates.issue_date",
     "dates.signed_date",
@@ -229,3 +236,102 @@ def validate_profile(
     result.review_reasons = all_reasons
     result.needs_review = bool(data["needs_review"])
     return data, result
+
+def _nospace(text: str) -> str:
+    return _WS.sub("", str(text or ""))
+
+
+def find_quote(value: str, segments: list[dict[str, Any]], *, min_len: int = 4) -> dict[str, Any] | None:
+    """Locate the longest substring of ``value`` inside the given segments.
+
+    Returns a TEXT_SEGMENT evidence dict whose quote is an exact substring of
+    the segment (original spacing kept), or None when no substring of at least
+    ``min_len`` non-space characters can be found.
+    """
+    target = _nospace(value)
+    if len(target) < min_len:
+        return None
+    for seg in segments or []:
+        text = str(seg.get("text") or "")
+        chars: list[str] = []
+        idx: list[int] = []
+        for i, ch in enumerate(text):
+            if not ch.isspace():
+                chars.append(ch)
+                idx.append(i)
+        ns = "".join(chars)
+        if not ns:
+            continue
+        max_len = min(len(target), len(ns))
+        for size in range(max_len, min_len - 1, -1):
+            for start in range(0, len(target) - size + 1):
+                sub = target[start : start + size]
+                pos = ns.find(sub)
+                if pos >= 0:
+                    quote = text[idx[pos] : idx[pos + size - 1] + 1]
+                    return {
+                        "source": "TEXT_SEGMENT",
+                        "source_ref": seg["segment_id"],
+                        "quote": quote[:240],
+                        "locator": seg.get("locator", ""),
+                    }
+    return None
+
+
+def _meta_evidence(field: str, ref: str, metadata: dict[str, Any]) -> dict[str, Any] | None:
+    if ref not in metadata or metadata.get(ref) in (None, ""):
+        return None
+    return {
+        "field": field,
+        "source": "METADATA",
+        "source_ref": ref,
+        "quote": str(metadata[ref])[:240],
+        "locator": ref,
+    }
+
+
+def enforce_key_field_traceability(
+    profile: dict[str, Any],
+    *,
+    segments: list[dict[str, Any]],
+    metadata: dict[str, Any],
+) -> dict[str, Any]:
+    """Ensure title/document_type/domain carry locatable evidence.
+
+    Mutates ``profile`` in place and returns a summary:
+    ``{"added": [...], "cleared": [...]}``.  The model's own citations were
+    already validated; this only repairs missing ones using the payload text
+    (exact substring) or real metadata fields, and clears what cannot be tied
+    to the payload (domain).
+    """
+    data = profile
+    evidence = list(data.get("evidence") or [])
+    added: list[dict[str, Any]] = []
+    cleared: list[str] = []
+    for field in TRACE_REPAIR_FIELDS:
+        value = data.get(field)
+        if value in (None, "", [], {}):
+            continue
+        if any(isinstance(ev, dict) and _covered(field, str(ev.get("field") or "")) for ev in evidence):
+            continue
+        ev = find_quote(str(value), segments, min_len=2 if field == "document_type" else 4)
+        if ev is not None:
+            evidence.append({"field": field, **ev})
+            added.append({"field": field, "source": "TEXT_SEGMENT"})
+            continue
+        if field == "document_type":
+            meta_ev = _meta_evidence(field, "detected_type", metadata)
+            if meta_ev is not None:
+                evidence.append(meta_ev)
+                added.append({"field": field, "source": "METADATA:detected_type"})
+                continue
+        if field == "title":
+            meta_ev = _meta_evidence(field, "original_name", metadata)
+            if meta_ev is not None:
+                evidence.append(meta_ev)
+                added.append({"field": field, "source": "METADATA:original_name"})
+                continue
+        data[field] = None
+        cleared.append(field)
+    data["evidence"] = evidence
+    return {"added": added, "cleared": cleared}

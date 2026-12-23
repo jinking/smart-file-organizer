@@ -227,7 +227,8 @@ class OpenAICompatibleProvider:
                     break
                 except Exception as exc:  # noqa: BLE001 - classified below
                     if _is_retryable(exc) and retry < self.cfg.max_retries:
-                        self._sleep(min(0.5 * (2**retry), 4.0))
+                        # 429/5xx: exponential backoff capped at 8s (first retry 0.5s).
+                        self._sleep(min(0.5 * (2**retry), 8.0))
                         continue
                     status = getattr(exc, "status_code", None)
                     raise LLMResponseError(

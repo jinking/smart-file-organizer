@@ -408,3 +408,41 @@ def test_evidence_accepts_metadata_prefix_and_leaf_field_alias():
     # alias counts as evidence for the critical field, so it is not removed
     assert out["identifiers"]["contract_number"] == "HT-2026-001"
     assert "identifiers.contract_number" not in ev.removed_fields
+
+
+# ------------------------------------------------- traceability repair (Q-05)
+def test_traceability_repair_and_clear():
+    from backend.profiling.evidence import enforce_key_field_traceability
+
+    segments = [
+        {
+            "segment_id": "s1",
+            "locator": "lines 1-2",
+            "text": "2025北京初一数学期中试卷\n和平街一中 2022—2023 学年度第一学期",
+        }
+    ]
+    metadata = {"original_name": "d0001.pdf", "detected_type": "pdf"}
+    prof = {
+        "title": "和平街一中 2022—2023 学年度第一学期初二年级数学期中调研试卷",
+        "document_type": "试卷",
+        "domain": "中学数学教育",
+        "evidence": [],
+    }
+    out = enforce_key_field_traceability(prof, segments=segments, metadata=metadata)
+    by_field = {e["field"]: e for e in prof["evidence"]}
+    assert by_field["title"]["source"] == "TEXT_SEGMENT"
+    assert "和平街一中" in by_field["title"]["quote"]
+    assert by_field["document_type"]["source"] == "TEXT_SEGMENT"
+    assert "domain" in out["cleared"] and prof["domain"] is None
+
+
+def test_traceability_document_type_falls_back_to_metadata():
+    from backend.profiling.evidence import enforce_key_field_traceability
+
+    metadata = {"original_name": "d0002.json", "detected_type": "json"}
+    prof = {"title": "d0002.json", "document_type": "数据文件", "domain": None, "evidence": []}
+    enforce_key_field_traceability(prof, segments=[], metadata=metadata)
+    ev = {e["field"]: e for e in prof["evidence"]}
+    assert ev["document_type"]["source"] == "METADATA"
+    assert ev["document_type"]["source_ref"] == "detected_type"
+    assert ev["title"]["source_ref"] == "original_name"

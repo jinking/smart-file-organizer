@@ -149,3 +149,16 @@ def test_json_usage_is_serialisable():
     res = _call(provider)
     assert res.usage["total_tokens"] == 12
     json.dumps(res.data, ensure_ascii=False)
+
+
+def test_rate_limit_backoff_grows_with_attempts():
+    class RateLimitError(Exception):
+        status_code = 429
+
+    provider, completions, sleeps = _provider(
+        [RateLimitError("429"), RateLimitError("429"), RateLimitError("429"), _resp('{"title":"T","contract_no":"C"}')]
+    )
+    provider.cfg.max_retries = 3
+    res = _call(provider)
+    assert res.attempts == 4
+    assert sleeps == [0.5, 1.0, 2.0]

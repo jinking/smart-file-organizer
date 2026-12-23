@@ -25,6 +25,11 @@ from typing import Any
 import jsonschema
 
 from backend.classification.clustering import cosine_distance
+from backend.classification.deterministic import (
+    RULE_VERSION as DET_RULE_VERSION,
+    deterministic_classification,
+    resolve_category_id,
+)
 from backend.classification.errors import ClassificationError
 from backend.classification.features import tokenize
 from backend.classification.normalize import NormalizedLabels, normalize_profile_labels
@@ -541,15 +546,21 @@ def apply_server_flags(
     label_tokens: dict[str, float],
     cat_profiles_by_id: dict[str, CategoryProfile],
     failed_code: str | None = None,
+    strong_rule: bool = False,
 ) -> dict[str, Any]:
-    """Server-side review rules; model cannot clear these flags."""
+    """Server-side review rules; model cannot clear these flags.
+
+    ``strong_rule`` marks a deterministic format/cue outcome (e.g. .zip →
+    压缩包, .epub → 电子书, image → 图片素材): the container/media format is
+    itself the evidence, so metadata-only inference is not a review reason.
+    """
     reasons = list(decision.get("review_reasons") or [])
     cid = decision.get("category_id")
     if cid is not None and cid not in cat_by_id:
         cid = None
         decision["category_id"] = None
         reasons.append("CATEGORY_NOT_IN_TAXONOMY")
-    if profile is not None:
+    if profile is not None and not strong_rule:
         basis = str(profile.get("basis") or "")
         if basis == "METADATA":
             reasons.append("METADATA_ONLY_INFERENCE")
@@ -641,6 +652,42 @@ def decision_counts(decisions: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _extraction_text(store: Any, file_id: str) -> str:
+    """Full extracted text for deterministic content-cue rules (read-only)."""
+    ex = store.get_extraction(file_id)
+    if not ex:
+        return ""
+    segments = ex.get("segments")
+    if segments is None:
+        segments = json.loads(ex.get("segments_json") or "[]")
+    return "\n".join(str(s.get("text") or "") for s in segments)
+
+
+def deterministic_rule_for(
+    file_rec: dict[str, Any],
+    text: str,
+    taxonomy: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Deterministic format/cue outcome resolved to a confirmed category."""
+    det = deterministic_classification(
+        original_name=str(file_rec.get("original_name") or ""),
+        detected_type=file_rec.get("detected_type"),
+        text=text,
+    )
+    if det is None:
+        return None
+    cid = resolve_category_id(det.label, taxonomy)
+    if cid is None:
+        return None
+    return {
+        "category_id": cid,
+        "label": det.label,
+        "document_type": det.document_type,
+        "rule": det.rule,
+        "reason": det.reason,
+    }
+
+
 def classify_task(
     store: Any,
     cfg: AppConfig,
@@ -705,6 +752,8 @@ def classify_task(
                 continue
             prof_row = store.get_profile(f["id"])
             if prof_row is None:
+                continue
+            if deterministic_rule_for(f, _extraction_text(store, f["id"]), taxonomy) is not None:
                 continue
             rule_p = rule_baseline(prof_row["profile"], cat_profiles, cfg)
             if rule_p["rule_eligible"]:
@@ -790,6 +839,7 @@ def classify_task(
             continue
 
         profile = prof_row["profile"]
+        det = deterministic_rule_for(f, _extraction_text(store, f["id"]), taxonomy)
         rule = rule_baseline(profile, cat_profiles, cfg)
         allowed_refs, default_refs = profile_evidence_index(profile)
         server_fields: dict[str, Any] = {
@@ -811,7 +861,32 @@ def classify_task(
         top1 = rule["top1"]
         failed_code: str | None = None
 
-        if rule["rule_eligible"]:
+        if det is not None:
+            cid = det["category_id"]
+            server_fields["deterministic"] = {
+                "rule_version": DET_RULE_VERSION,
+                "rule": det["rule"],
+                "reason": det["reason"],
+                "label": det["label"],
+                "document_type": det["document_type"],
+                "category_id": cid,
+            }
+            base.update(
+                {
+                    "category_id": cid,
+                    "candidates": [{"category_id": cid, "reason": f"deterministic:{det['rule']}"}],
+                    "rationale": (
+                        f"确定性规则[{det['rule']}]：{det['reason']}；"
+                        f"文档类型「{det['document_type']}」→ 类别「{cat_by_id[cid].get('name')}」。"
+                    ),
+                    "evidence_refs": default_refs,
+                    "needs_review": False,
+                    "review_reasons": [],
+                    "source": "RULE",
+                }
+            )
+            stats["rule"] += 1
+        elif rule["rule_eligible"]:
             cid = top1["category_id"]
             base.update(
                 {
@@ -959,6 +1034,7 @@ def classify_task(
             label_tokens=rule["semantic_tokens"],
             cat_profiles_by_id=cat_profiles_by_id,
             failed_code=failed_code,
+            strong_rule=det is not None,
         )
         store.upsert_decision(base)
         changed += 1

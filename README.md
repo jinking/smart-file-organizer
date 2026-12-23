@@ -336,5 +336,6 @@ cd frontend && npx playwright test
 - 数据：`~/Downloads` 只读副本匿名化 200 份（dev 99 / blind 101），标签运行前锁定（`p5_labels_locked.json`，digest `c728d150…`）；映射只在本地 `tmp/private_mapping.json`。
 - 模型：`MiniMax-M3.1-Flash` + `reasoning_effort=medium`（`backend/config.py` `LLMConfig.reasoning_effort`，由 `provider.py` 透传，画像缓存 key 纳入）；OCR 为 `PaddleOCR-VL-1.8`。
 - 运行：`scripts/p5_run.py --split dev|blind` → `scripts/p5_review_execute.py --split dev|blind` → `scripts/p5_evaluate.py` → `scripts/p5_report.py` → `scripts/p5_verify.py`。
-- 结论：**CONDITIONAL**（安全门 Q-01/Q-07/Q-08/Q-09/Q-10 全过；质量门 Q-03 82.98%、Q-04 60.64%、Q-05 89.63%、Q-06 28.72% 未达标）。详见 `docs/12_P5_BLIND.md` 与 `artifacts/acceptance/p5_20261222/p5_report.md`。
-- 测试：`.venv/bin/python -m pytest -q` → 201 passed, 4 deselected。
+- 首轮（`p5_20261222`）：**CONDITIONAL**（安全门全过；质量门 Q-03 82.98%、Q-04 60.64%、Q-05 89.63%、Q-06 28.72% 未达标）。证据：`artifacts/acceptance/p5_20261222/`。
+- 质量门修复（确定性规则层 `det-v2` 优先、证据强制追溯 `trace-v1`、429 退避/重试、提示词纪律）后，用**同一份锁定数据集与标签**复测（`p5_20261223`）：**PASS** —— blind Q-01 100% / Q-02 98.94% / Q-03 97.87% / Q-04 90.43% / Q-05 100% / Q-06 7.45% / Q-07–Q-10 全过，Q-10 违规 0；dev 对照 Q-04 81.52%（14 份同名文件按规则进人工审核 + 2 份 legacy `.doc` 无法解析）。详见 `docs/12_P5_BLIND.md` 第 6 节与 `artifacts/acceptance/p5_20261223/p5_report.md`。
+- 测试：`.venv/bin/python -m pytest -q --basetemp=.pytest_tmp_r7` → 211 passed, 4 deselected。

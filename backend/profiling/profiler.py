@@ -9,9 +9,15 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from backend.classification.deterministic import RULE_VERSION, deterministic_classification, type_to_label
 from backend.config import AppConfig
 from backend.llm.provider import LLMError, LLMProvider
-from backend.profiling.evidence import EvidenceValidation, validate_profile
+from backend.profiling.evidence import (
+    TRACE_POLICY_VERSION,
+    EvidenceValidation,
+    enforce_key_field_traceability,
+    validate_profile,
+)
 from backend.profiling.privacy import POLICY_VERSION
 from backend.profiling.prompts import load_prompt
 from backend.profiling.sampler import SAMPLER_VERSION, PayloadBundle, build_payload
@@ -81,6 +87,8 @@ def compute_cache_key(
         "max_output_tokens": cfg.llm.max_output_tokens,
         "input_token_budget": cfg.llm.input_token_budget,
         "privacy_policy_version": POLICY_VERSION,
+        "deterministic_rule_version": RULE_VERSION,
+        "trace_policy_version": TRACE_POLICY_VERSION,
     }
     canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
@@ -199,6 +207,35 @@ def profile_file(
         metadata=bundle.payload["metadata"],
         extraction_status=extraction["extraction_status"],
     )
+    # Deterministic document-type layer: container/media/code formats and
+    # explicit content cues override the model's free-form type name with the
+    # canonical vocabulary (model temperature is not controllable server-side).
+    extraction_text = "\n".join(str(s.get("text") or "") for s in (extraction.get("segments") or []))
+    det = deterministic_classification(
+        original_name=str(file_rec.get("original_name") or ""),
+        detected_type=file_rec.get("detected_type"),
+        text=extraction_text,
+    )
+    deterministic_meta: dict[str, Any] | None = None
+    if det is not None:
+        model_dt = validated.get("document_type")
+        same_label = type_to_label(model_dt) == det.label
+        keep_model = bool(model_dt) and same_label and not det.rule.startswith("format:")
+        deterministic_meta = {
+            "rule": det.rule,
+            "reason": det.reason,
+            "document_type": det.document_type,
+            "label": det.label,
+            "model_document_type": model_dt,
+            "applied": not keep_model,
+        }
+        if not keep_model:
+            validated["document_type"] = det.document_type
+    trace = enforce_key_field_traceability(
+        validated,
+        segments=bundle.payload["segments"],
+        metadata=bundle.payload["metadata"],
+    )
     usage = resp.usage or {}
     meta = {
         "task": PROFILE_TASK,
@@ -211,6 +248,8 @@ def profile_file(
         "payload_digest": bundle.digest,
         "sampling": bundle.sampling,
         "evidence_validation": ev.to_dict(),
+        "deterministic_type": deterministic_meta,
+        "traceability": trace,
         "usage": usage,
         "latency_s": resp.latency_s,
         "attempts": resp.attempts,
