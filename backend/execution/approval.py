@@ -164,6 +164,14 @@ def confirm_and_start(
     # single active execution per task: a second plan cannot start while one is queued/executing
     for ex in store.list_executions(plan["task_id"]):
         if ex["state"] in ("QUEUED", "EXECUTING"):
+            if ex.get("plan_id") == plan_id:
+                # A concurrent confirm for this same plan committed between our two
+                # pre-checks: report the same single-use error instead of a state error.
+                raise ExecutionError(
+                    "APPROVAL_CONSUMED",
+                    "this plan was already confirmed and consumed",
+                    {"execution_id": ex["id"], "state": ex["state"]},
+                )
             raise ExecutionError(
                 "INVALID_EXECUTION_STATE",
                 "task already has an active execution; finish or reconcile it before starting another",

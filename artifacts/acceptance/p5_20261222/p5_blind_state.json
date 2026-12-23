@@ -1,0 +1,139 @@
+{
+ "task_id": "75177064f886461885d1f05a7f6a2918",
+ "split": "blind",
+ "goal": "按资料用途和文档类型整理下载的资料：招投标文件、合同协议、教学与考试资料、研究报告、学习笔记与教程、代码与技术文档、图片素材、压缩包、电子书、其他。",
+ "labels_digest": "c728d15075ce279a820812302c4934fd9cbf5cdbc52b8d6044a6f6d3c326ec55",
+ "created_at": "2026-12-22T12:47:39+00:00",
+ "source_snapshot_before": "27e0ef89925ad7f65db123e60dfca8d63240cbc34edcf162cdb08c28dcd6b39d",
+ "source_snapshot_complete": true,
+ "started_at": "2026-12-22T12:47:39+00:00",
+ "analysis": {
+  "state": "REVIEW_READY",
+  "by_status": {
+   "PROFILED": 101
+  },
+  "counts": {
+   "files_total": 101,
+   "by_status": {
+    "PROFILED": 101
+   },
+   "by_kind": {
+    "file": 101
+   },
+   "by_extraction": {
+    "METADATA_ONLY": 7,
+    "PARTIAL": 19,
+    "SUCCESS": 74,
+    "UNKNOWN": 1
+   },
+   "profiles": 101,
+   "profiles_needs_review": 83,
+   "llm": {
+    "calls": 184,
+    "cached_calls": 0,
+    "failed_calls": 5,
+    "prompt_tokens": 575792,
+    "completion_tokens": 186818,
+    "total_tokens": 762610,
+    "latency_total_s": 2018.166,
+    "repaired_calls": 1,
+    "real_calls": 184
+   }
+  },
+  "blocked_reason": null,
+  "elapsed_s": 0.0,
+  "finished_at": "2026-12-23T04:15:02+00:00"
+ },
+ "taxonomy_id": "7e0c52e801524bf29120ead5376459c4",
+ "taxonomy_version": 1,
+ "taxonomy_generation_attempts": 1,
+ "taxonomy_categories": 10,
+ "taxonomy_primary_dimension": "资料用途与文档类型（按用户目标指定一级类别）",
+ "taxonomy_model": "MiniMax-M3.1-Flash",
+ "taxonomy_confirmed_at": "2026-12-23T04:15:02+00:00",
+ "taxonomy_already_confirmed": true,
+ "classification_done": true,
+ "final_task_state": "REVIEW_READY",
+ "final_revision": 27,
+ "analysis_source_counts": {
+  "files_total": 101,
+  "by_status": {
+   "PROFILED": 101
+  },
+  "by_kind": {
+   "file": 101
+  },
+  "by_extraction": {
+   "METADATA_ONLY": 7,
+   "PARTIAL": 19,
+   "SUCCESS": 74,
+   "UNKNOWN": 1
+  },
+  "profiles": 101,
+  "profiles_needs_review": 83,
+  "llm": {
+   "calls": 261,
+   "cached_calls": 0,
+   "failed_calls": 22,
+   "prompt_tokens": 746058,
+   "completion_tokens": 216774,
+   "total_tokens": 962832,
+   "latency_total_s": 2545.408,
+   "repaired_calls": 2,
+   "real_calls": 261
+  }
+ },
+ "finished_at": "2026-12-23T04:17:40+00:00",
+ "source_unchanged": true,
+ "classification": {
+  "done": true,
+  "counts": {
+   "decisions": 101,
+   "by_review_state": {
+    "PROPOSED": 67,
+    "NEEDS_REVIEW": 34
+   },
+   "by_category": {
+    "cat_teaching_exam_materials": 38,
+    "cat_image_assets": 9,
+    "cat_archives": 6,
+    "cat_code_technical_docs": 21,
+    "cat_research_reports": 2,
+    "cat_tender_documents": 6,
+    "cat_ebooks": 2,
+    "cat_notes_tutorials": 15,
+    "cat_contracts_agreements": 1,
+    "cat_other": 1
+   },
+   "by_source": {
+    "MODEL": 60,
+    "RULE": 41
+   },
+   "needs_review": 34,
+   "proposed": 67,
+   "user_confirmed": 0,
+   "skipped": 0
+  },
+  "run": {
+   "rule": 24,
+   "model": 60,
+   "model_sent": 77,
+   "model_failed": 17,
+   "system": 0,
+   "kept_user": 0
+  },
+  "llm": {
+   "calls": 261,
+   "cached_calls": 0,
+   "failed_calls": 22,
+   "prompt_tokens": 746058,
+   "completion_tokens": 216774,
+   "total_tokens": 962832,
+   "latency_total_s": 2545.408,
+   "repaired_calls": 2,
+   "real_calls": 261
+  },
+  "elapsed_s": 158.1,
+  "finished_at": "2026-12-23T04:17:40+00:00"
+ }
+}

@@ -29,6 +29,8 @@ class ExtractionConfig:
     pdf_page_min_chars: int = 20
     max_file_size_bytes: int = 200 * 1024 * 1024
     max_text_bytes: int = 1_000_000
+    # Concurrent extraction workers (I/O bound: OCR cloud polling, PDF parsing).
+    max_workers: int = 4
 
 
 @dataclass
@@ -38,6 +40,11 @@ class LLMConfig:
     model: str = "MiniMax-M3.1-Flash"
     base_url: str = "https://api.minimaxi.com/v1"
     api_key_env: str = "MINIMAX_API_KEY"
+    # MiniMax M3.1 Flash always thinks and defaults to the "max" effort tier
+    # when the field is omitted (~3.8k reasoning tokens / ~45 s per profile).
+    # "medium" cuts latency ~3x while keeping schema/evidence quality; allowed
+    # values: low | medium | high | xhigh | max. Empty string omits the field.
+    reasoning_effort: str = "medium"
     input_token_budget: int = 2500
     # P2 finding: taxonomy drafts with 9-12 categories + reasoning reached ~7k
     # completion tokens; 8192 was truncated mid-JSON on real runs, so raise it.
@@ -45,6 +52,9 @@ class LLMConfig:
     # Taxonomy/classification calls on 15 profiles took 110-130 s end to end.
     timeout_s: float = 180.0
     max_retries: int = 2
+    # Concurrent remote model calls (profiling / classification); each call is
+    # 20-60 s of network latency, so running a few in parallel dominates.
+    max_concurrency: int = 6
 
 
 @dataclass

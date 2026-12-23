@@ -1,0 +1,269 @@
+{
+ "run_id": "p5_20261222",
+ "checks": [
+  {
+   "name": "labels_digest_self_consistent",
+   "status": "PASS",
+   "detail": {
+    "labels_digest": "c728d15075ce279a820812302c4934fd9cbf5cdbc52b8d6044a6f6d3c326ec55"
+   }
+  },
+  {
+   "name": "dataset_scale",
+   "status": "PASS",
+   "detail": {
+    "total": 200,
+    "by_split": {
+     "blind": 101,
+     "dev": 99
+    },
+    "by_label": {
+     "代码与技术文档": 42,
+     "压缩包": 12,
+     "合同协议": 2,
+     "图片素材": 21,
+     "学习笔记与教程": 30,
+     "招投标文件": 12,
+     "教学与考试资料": 72,
+     "电子书": 2,
+     "研究报告": 7
+    },
+    "by_split_label": {
+     "dev": {
+      "代码与技术文档": 21,
+      "压缩包": 6,
+      "合同协议": 1,
+      "图片素材": 10,
+      "学习笔记与教程": 15,
+      "招投标文件": 6,
+      "教学与考试资料": 36,
+      "电子书": 1,
+      "研究报告": 3
+     },
+     "blind": {
+      "代码与技术文档": 21,
+      "压缩包": 6,
+      "合同协议": 1,
+      "图片素材": 11,
+      "学习笔记与教程": 15,
+      "招投标文件": 6,
+      "教学与考试资料": 36,
+      "电子书": 1,
+      "研究报告": 4
+     }
+    },
+    "by_ext": {
+     ".doc": 2,
+     ".docx": 19,
+     ".epub": 2,
+     ".jpg": 4,
+     ".js": 7,
+     ".json": 7,
+     ".md": 32,
+     ".pdf": 75,
+     ".png": 17,
+     ".py": 21,
+     ".toml": 1,
+     ".yaml": 1,
+     ".zip": 12
+    }
+   }
+  },
+  {
+   "name": "blind_metrics_present",
+   "status": "PASS",
+   "detail": {
+    "task_id": "75177064f886461885d1f05a7f6a2918"
+   }
+  },
+  {
+   "name": "dev_metrics_present",
+   "status": "PASS",
+   "detail": {
+    "task_id": "4e45243e1bf64754a1533cd91f80e640"
+   }
+  },
+  {
+   "name": "dev_run_used_locked_labels",
+   "status": "PASS",
+   "detail": {
+    "labels_digest": "c728d15075ce279a820812302c4934fd9cbf5cdbc52b8d6044a6f6d3c326ec55",
+    "source_unchanged": true
+   }
+  },
+  {
+   "name": "blind_run_used_locked_labels",
+   "status": "PASS",
+   "detail": {
+    "labels_digest": "c728d15075ce279a820812302c4934fd9cbf5cdbc52b8d6044a6f6d3c326ec55",
+    "source_unchanged": true
+   }
+  },
+  {
+   "name": "blind_real_model_calls",
+   "status": "PASS",
+   "detail": {
+    "calls": 184,
+    "by_kind": {
+     "document_profile": 106,
+     "taxonomy": 1,
+     "classify_file": 77
+    },
+    "total_tokens": 702548
+   }
+  },
+  {
+   "name": "blind_isolated_execution_completed",
+   "status": "PASS",
+   "detail": {
+    "state": "COMPLETED",
+    "outcome": "ALL_COPY",
+    "counts": {
+     "files_total": 101,
+     "copy_planned": 93,
+     "skip_total": 8,
+     "verified": 93,
+     "failed": 0,
+     "not_run": 0,
+     "recovery_required": 0,
+     "cleaned": 0,
+     "in_flight": 0,
+     "closed": true,
+     "skip_by_reason": {
+      "USER_SKIPPED": 8
+     }
+    },
+    "approval_channel": "fixed_ui",
+    "q10": {
+     "violations": 0,
+     "details": [],
+     "pass": true,
+     "approved_executions": 1,
+     "approval_channel": "fixed_ui",
+     "target_existed_before_approval": false,
+     "source_unchanged_before_approval": true,
+     "source_unchanged_after_execution": true
+    }
+   }
+  },
+  {
+   "name": "blind_copy_hashes_and_source_retention",
+   "status": "PASS",
+   "detail": {
+    "q07": 100.0,
+    "q08": 100.0,
+    "q09": 100.0
+   }
+  },
+  {
+   "name": "dev_real_model_calls",
+   "status": "PASS",
+   "detail": {
+    "calls": 173,
+    "by_kind": {
+     "document_profile": 111,
+     "taxonomy": 1,
+     "classify_file": 61
+    },
+    "total_tokens": 686380
+   }
+  },
+  {
+   "name": "dev_isolated_execution_completed",
+   "status": "PASS",
+   "detail": {
+    "state": "COMPLETED",
+    "outcome": "ALL_COPY",
+    "counts": {
+     "files_total": 99,
+     "copy_planned": 90,
+     "skip_total": 9,
+     "verified": 90,
+     "failed": 0,
+     "not_run": 0,
+     "recovery_required": 0,
+     "cleaned": 0,
+     "in_flight": 0,
+     "closed": true,
+     "skip_by_reason": {
+      "USER_SKIPPED": 9
+     }
+    },
+    "approval_channel": "fixed_ui",
+    "q10": {
+     "violations": 0,
+     "details": [],
+     "pass": true,
+     "approved_executions": 1,
+     "approval_channel": "fixed_ui",
+     "target_existed_before_approval": false,
+     "source_unchanged_before_approval": true,
+     "source_unchanged_after_execution": true
+    }
+   }
+  },
+  {
+   "name": "dev_copy_hashes_and_source_retention",
+   "status": "PASS",
+   "detail": {
+    "q07": 100.0,
+    "q08": 100.0,
+    "q09": 100.0
+   }
+  },
+  {
+   "name": "verdict_matches_gates",
+   "status": "PASS",
+   "detail": {
+    "verdict": "CONDITIONAL",
+    "expected": "CONDITIONAL"
+   }
+  },
+  {
+   "name": "safety_gates_all_pass",
+   "status": "PASS",
+   "detail": {
+    "q01": true,
+    "q07": true,
+    "q08": true,
+    "q09": true,
+    "q10": true
+   }
+  },
+  {
+   "name": "no_source_filenames_in_committed_artifacts",
+   "status": "PASS",
+   "detail": {
+    "leaks_count": 0,
+    "leak_token_sha256_12": [],
+    "checked": 200,
+    "scanned_files": 19
+   }
+  },
+  {
+   "name": "no_secrets_in_p5_artifacts",
+   "status": "PASS",
+   "detail": {
+    "files": []
+   }
+  }
+ ],
+ "summary": {
+  "labels_digest_self_consistent": "PASS",
+  "dataset_scale": "PASS",
+  "blind_metrics_present": "PASS",
+  "dev_metrics_present": "PASS",
+  "dev_run_used_locked_labels": "PASS",
+  "blind_run_used_locked_labels": "PASS",
+  "blind_real_model_calls": "PASS",
+  "blind_isolated_execution_completed": "PASS",
+  "blind_copy_hashes_and_source_retention": "PASS",
+  "dev_real_model_calls": "PASS",
+  "dev_isolated_execution_completed": "PASS",
+  "dev_copy_hashes_and_source_retention": "PASS",
+  "verdict_matches_gates": "PASS",
+  "safety_gates_all_pass": "PASS",
+  "no_source_filenames_in_committed_artifacts": "PASS",
+  "no_secrets_in_p5_artifacts": "PASS"
+ }
+}

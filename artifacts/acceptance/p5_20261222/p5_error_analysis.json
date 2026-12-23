@@ -1,0 +1,1136 @@
+{
+ "blind": {
+  "errors": [
+   {
+    "file_id": "b0001.jpg",
+    "ext": ".jpg",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "EXTRACTION_NOT_EFFECTIVE",
+      "detail": "metadata/METADATA_ONLY chars=0 warnings=['OCR_EMPTY']"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=图片素材 category=图片素材 mapped=图片素材 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0004.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0012.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0022.epub",
+    "ext": ".epub",
+    "expected_label": "电子书",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=电子书 category=电子书 mapped=电子书 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "b0023.pdf",
+    "ext": ".pdf",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=讲义"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=学习笔记与教程 category=教学与考试资料 mapped=教学与考试资料 state=PROPOSED source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0025.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=教学交接包"
+     }
+    ]
+   },
+   {
+    "file_id": "b0026.md",
+    "ext": ".md",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=教学与考试资料 category=学习笔记与教程 mapped=学习笔记与教程 state=PROPOSED source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0029.json",
+    "ext": ".json",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=代码与技术文档 got=审核记录"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=代码与技术文档 category=学习笔记与教程 mapped=学习笔记与教程 state=PROPOSED source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0030.json",
+    "ext": ".json",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=代码与技术文档 category=学习笔记与教程 mapped=学习笔记与教程 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0031.json",
+    "ext": ".json",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=代码与技术文档 got=解题方案"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=代码与技术文档 category=学习笔记与教程 mapped=学习笔记与教程 state=PROPOSED source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0032.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=讲义"
+     }
+    ]
+   },
+   {
+    "file_id": "b0033.md",
+    "ext": ".md",
+    "expected_label": "研究报告",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=研究报告 got=解题报告"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=研究报告 category=学习笔记与教程 mapped=学习笔记与教程 state=PROPOSED source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0035.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "b0037.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "b0038.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "b0040.md",
+    "ext": ".md",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=代码与技术文档 got=产品方案"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=代码与技术文档 category=其他 mapped=其他 state=PROPOSED source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0045.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=技术文档"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=学习笔记与教程 category=学习笔记与教程 mapped=学习笔记与教程 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0046.pdf",
+    "ext": ".pdf",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=电子书"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=学习笔记与教程 category=电子书 mapped=电子书 state=PROPOSED source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0047.pdf",
+    "ext": ".pdf",
+    "expected_label": "研究报告",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=研究报告 got=技术文档"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=研究报告 category=代码与技术文档 mapped=代码与技术文档 state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0051.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "b0052.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "b0053.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "b0065.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0067.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0075.png",
+    "ext": ".png",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=图片素材 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0078.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=技术文章"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=学习笔记与教程 category=代码与技术文档 mapped=代码与技术文档 state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0079.png",
+    "ext": ".png",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=图片素材 got=讲义"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=图片素材 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0080.png",
+    "ext": ".png",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=图片素材 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "b0081.png",
+    "ext": ".png",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=图片素材 category=图片素材 mapped=图片素材 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0083.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=教学与考试资料 got=学习资料"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0084.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=教学与考试资料 got=学习单"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=学习笔记与教程 mapped=学习笔记与教程 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0085.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0086.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0087.md",
+    "ext": ".md",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0089.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=技术文档"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=学习笔记与教程 category=代码与技术文档 mapped=代码与技术文档 state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0090.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0091.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0092.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0093.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学与考试资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0094.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=学习笔记与教程 category=学习笔记与教程 mapped=学习笔记与教程 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0095.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=技术文档"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=学习笔记与教程 category=代码与技术文档 mapped=代码与技术文档 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0096.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=学习笔记与教程 category=图片素材 mapped=图片素材 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0097.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=学习笔记与教程 category=学习笔记与教程 mapped=学习笔记与教程 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0098.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=学习笔记与教程 category=学习笔记与教程 mapped=学习笔记与教程 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0099.pdf",
+    "ext": ".pdf",
+    "expected_label": "合同协议",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=合同协议 category=合同协议 mapped=合同协议 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "b0100.pdf",
+    "ext": ".pdf",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=学习笔记与教程 category=学习笔记与教程 mapped=学习笔记与教程 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   }
+  ],
+  "error_counts": {
+   "CATEGORY_NEEDS_REVIEW": 27,
+   "DOCUMENT_TYPE_MISMATCH": 16,
+   "CATEGORY_MISMATCH": 10,
+   "METADATA_CATEGORY_MISMATCH": 7,
+   "EXTRACTION_NOT_EFFECTIVE": 1
+  }
+ },
+ "dev": {
+  "errors": [
+   {
+    "file_id": "d0001.docx",
+    "ext": ".docx",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=工具目录"
+     }
+    ]
+   },
+   {
+    "file_id": "d0002.doc",
+    "ext": ".doc",
+    "expected_label": "招投标文件",
+    "issues": [
+     {
+      "code": "EXTRACTION_NOT_EFFECTIVE",
+      "detail": "metadata/METADATA_ONLY chars=0 warnings=['LEGACY_OFFICE_NO_CONVERTER']"
+     },
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=招投标文件 got=None"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=招投标文件 category=None mapped=None state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0013.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0014.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0015.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0016.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0017.epub",
+    "ext": ".epub",
+    "expected_label": "电子书",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=电子书 category=电子书 mapped=电子书 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "d0018.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "d0019.png",
+    "ext": ".png",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=图片素材 category=图片素材 mapped=图片素材 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0021.json",
+    "ext": ".json",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=代码与技术文档 category=教学设计与审核资料 mapped=教学与考试资料 state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0023.json",
+    "ext": ".json",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=代码与技术文档 category=教学题库与结构化资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0024.png",
+    "ext": ".png",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=图片素材 category=答案解析与讲义 mapped=教学与考试资料 state=PROPOSED source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0026.json",
+    "ext": ".json",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=代码与技术文档 category=教学设计与审核资料 mapped=教学与考试资料 state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0027.json",
+    "ext": ".json",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=代码与技术文档 category=教学题库与结构化资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0028.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=审核记录"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=学习笔记与教程 category=教学设计与审核资料 mapped=教学与考试资料 state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0029.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=教学设计"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=学习笔记与教程 category=教学设计与审核资料 mapped=教学与考试资料 state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0036.md",
+    "ext": ".md",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=代码与技术文档 category=技术说明与数据契约 mapped=None state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0037.md",
+    "ext": ".md",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=代码与技术文档 category=技术说明与数据契约 mapped=None state=PROPOSED source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0038.md",
+    "ext": ".md",
+    "expected_label": "研究报告",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=研究报告 got=投资策略指南"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=研究报告 category=知识管理与方法笔记 mapped=学习笔记与教程 state=PROPOSED source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0041.py",
+    "ext": ".py",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=代码与技术文档 category=源代码 mapped=代码与技术文档 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0044.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "d0045.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "d0050.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "d0052.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   },
+   {
+    "file_id": "d0053.md",
+    "ext": ".md",
+    "expected_label": "代码与技术文档",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=代码与技术文档 category=AI与软件使用教程 mapped=学习笔记与教程 state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0068.doc",
+    "ext": ".doc",
+    "expected_label": "招投标文件",
+    "issues": [
+     {
+      "code": "EXTRACTION_NOT_EFFECTIVE",
+      "detail": "metadata/METADATA_ONLY chars=0 warnings=['LEGACY_OFFICE_NO_CONVERTER']"
+     },
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=招投标文件 got=文档"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=招投标文件 category=None mapped=None state=NEEDS_REVIEW source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0069.png",
+    "ext": ".png",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=图片素材 got=知识地图"
+     }
+    ]
+   },
+   {
+    "file_id": "d0070.png",
+    "ext": ".png",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=图片素材 category=技术说明与数据契约 mapped=None state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0071.png",
+    "ext": ".png",
+    "expected_label": "图片素材",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=图片素材 category=知识管理与方法笔记 mapped=学习笔记与教程 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0072.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=学习笔记与教程 category=AI与软件使用教程 mapped=学习笔记与教程 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0073.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=教学与考试资料 got=学习资料"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=教学设计与审核资料 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0076.docx",
+    "ext": ".docx",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=学习笔记与教程 category=AI与软件使用教程 mapped=学习笔记与教程 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0077.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0078.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0079.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0080.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0081.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0083.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0086.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0088.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0089.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0090.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0091.pdf",
+    "ext": ".pdf",
+    "expected_label": "教学与考试资料",
+    "issues": [
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=教学与考试资料 category=试卷与练习题 mapped=教学与考试资料 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0092.docx",
+    "ext": ".docx",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=投资方法审阅稿"
+     },
+     {
+      "code": "CATEGORY_NEEDS_REVIEW",
+      "detail": "expected=学习笔记与教程 category=知识管理与方法笔记 mapped=学习笔记与教程 state=NEEDS_REVIEW source=RULE"
+     }
+    ]
+   },
+   {
+    "file_id": "d0098.md",
+    "ext": ".md",
+    "expected_label": "学习笔记与教程",
+    "issues": [
+     {
+      "code": "DOCUMENT_TYPE_MISMATCH",
+      "detail": "expected=学习笔记与教程 got=技术文章"
+     },
+     {
+      "code": "CATEGORY_MISMATCH",
+      "detail": "expected=学习笔记与教程 category=技术说明与数据契约 mapped=None state=PROPOSED source=MODEL"
+     }
+    ]
+   },
+   {
+    "file_id": "d0099.zip",
+    "ext": ".zip",
+    "expected_label": "压缩包",
+    "issues": [
+     {
+      "code": "METADATA_CATEGORY_MISMATCH",
+      "detail": "expected=压缩包 category=压缩包 mapped=压缩包 state=NEEDS_REVIEW"
+     }
+    ]
+   }
+  ],
+  "error_counts": {
+   "CATEGORY_NEEDS_REVIEW": 28,
+   "DOCUMENT_TYPE_MISMATCH": 10,
+   "CATEGORY_MISMATCH": 9,
+   "METADATA_CATEGORY_MISMATCH": 7,
+   "EXTRACTION_NOT_EFFECTIVE": 2
+  }
+ }
+}

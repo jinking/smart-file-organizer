@@ -1,0 +1,1066 @@
+{
+ "taxonomy_row": {
+  "id": "7e0c52e801524bf29120ead5376459c4",
+  "task_id": "75177064f886461885d1f05a7f6a2918",
+  "version": 1,
+  "status": "DRAFT",
+  "primary_dimension": "资料用途与文档类型（按用户目标指定一级类别）",
+  "rationale": "严格采用用户给出的十个一级类别，不另设平行目录。教学资料与学习教程按主要用途区分：系统性练习、考试题库归教学与考试资料，个人教程、解题稿及审核记录归学习笔记与教程。合同协议类别暂无已确认的独立文件；五个不可用文件保留为待分类。",
+  "taxonomy": {
+   "taxonomy_id": "7e0c52e801524bf29120ead5376459c4",
+   "version": 1,
+   "primary_dimension": "资料用途与文档类型（按用户目标指定一级类别）",
+   "rationale": "严格采用用户给出的十个一级类别，不另设平行目录。教学资料与学习教程按主要用途区分：系统性练习、考试题库归教学与考试资料，个人教程、解题稿及审核记录归学习笔记与教程。合同协议类别暂无已确认的独立文件；五个不可用文件保留为待分类。",
+   "categories": [
+    {
+     "category_id": "cat_tender_documents",
+     "name": "招投标文件",
+     "parent_id": null,
+     "definition": "政府采购或商业项目招投标过程中形成、发布或使用的采购与投标文件。",
+     "include_rules": [
+      "包含招标邀请、投标人须知和采购需求",
+      "包含评标办法、投标格式及合同条款",
+      "包含公开邀请、资格要求与项目响应文件"
+     ],
+     "exclude_rules": [
+      "独立合同或协议归入合同协议",
+      "仅含招标公告摘要的资讯不纳入",
+      "内部采购计划但无招投标文本不纳入"
+     ],
+     "representative_file_ids": [
+      "1a5d4b1a035c47929feb0d63eae65fed",
+      "4cee0ba56081404ab441c1899a20023d",
+      "463481a7a7be4c70a938dc4c115ac13e",
+      "8cd3840e58fe4fa2a999c1d9177ab445"
+     ]
+    },
+    {
+     "category_id": "cat_contracts_agreements",
+     "name": "合同协议",
+     "parent_id": null,
+     "definition": "独立成文的合同、协议及其签署附件；当前集合中尚未确认此类文件。",
+     "include_rules": [
+      "独立合同、协议及其签署页",
+      "合同补充协议、附件和履约文件",
+      "具有明确双方权利义务的正式协议"
+     ],
+     "exclude_rules": [
+      "招标文件中的合同条款和格式归招投标文件",
+      "产品方案、采购需求或技术方案不纳入",
+      "聊天记录中的意向表述不纳入"
+     ],
+     "representative_file_ids": []
+    },
+    {
+     "category_id": "cat_teaching_exam_materials",
+     "name": "教学与考试资料",
+     "parent_id": null,
+     "definition": "用于课程教学、复习备考、阶段测评、考试训练和答案讲解的资料。",
+     "include_rules": [
+      "包含试卷、习题集、试题和考试解析",
+      "包含学习单、知识讲义和知识地图",
+      "包含答题纸、答案要点和配套练习"
+     ],
+     "exclude_rules": [
+      "教程、操作指南和学习笔记归学习笔记与教程",
+      "独立图片归图片素材",
+      "仅有压缩封装形式且未解压的归压缩包"
+     ],
+     "representative_file_ids": [
+      "6f5a975b632b412899e9fbd099967feb",
+      "58beb0ef75054cab9cd511225d22b436",
+      "bccea74a7c2240ff8ff48cb9d38e20b0",
+      "e0ce983815494edbb6ea68b128666ce8",
+      "8f3ececb3a1d41618493a392094d0f23",
+      "554fc9a727ba4e5586f6253d18d991ab",
+      "85609ea273fd479b8fdfbab6a2faf95e",
+      "b2fbeba753dd4608994ff500d114e649",
+      "f1c083525cc147f8a36a21cc4aad704d",
+      "7926840bc475437ea5be142ca7d11268",
+      "daecae16b8754815adea570ae23e82f1",
+      "86f98109f6c34e7e960149f01cc34eb5",
+      "4ec79f32e80a4df2b08e6772965cb442",
+      "8352f88a3fa040d7ae17abaf2c841fe6",
+      "e35844fcfea34d7c8c87c049c85b4a26",
+      "08d6fb986c074db1bb8e7b8fefbe020c",
+      "3b21926a124044ebb20bcbe148093f83",
+      "54ccdd90383d4afa9a39fcb326db2ead",
+      "7976bc951fac4052b582135b5ae58cb1",
+      "1930eb1ff7be4be59a2c5c7e87ca7317",
+      "2bfaa2f289f947ee9937cc7d38ec3b3d",
+      "cc5ce828e39f43edb42046fe3247a6f1",
+      "c3cd6832565b4c3aa98aef2ea5ac4490",
+      "280d36fa6cc14dd5b8ca5aa1eedbbffe",
+      "6fd5fee9713c4769bc645747a9c23de7",
+      "a1fdbc6c6c4749d7b7151163ed4a1047"
+     ]
+    },
+    {
+     "category_id": "cat_research_reports",
+     "name": "研究报告",
+     "parent_id": null,
+     "definition": "围绕研究问题形成并具有分析结论、方法或证据支撑的研究成果。",
+     "include_rules": [
+      "包含学术论文及临床研究中期结果",
+      "包含证券投资或行业专题研究报告",
+      "包含调研分析、数据结论和研究方法"
+     ],
+     "exclude_rules": [
+      "教学讲义和一般教程归教学与学习教程",
+      "纯产品设计文档归其他",
+      "无研究结论的资料汇编不纳入"
+     ],
+     "representative_file_ids": [
+      "1814a2ff359a4a6d9780d156a9dadd44",
+      "e2f8d37a53994bfe9f9fa2394ebd5187"
+     ]
+    },
+    {
+     "category_id": "cat_notes_tutorials",
+     "name": "学习笔记与教程",
+     "parent_id": null,
+     "definition": "用于自主学习、知识整理、问题求解、方案讲解或内容复核的非正式学习材料。",
+     "include_rules": [
+      "包含操作教程和学习指南",
+      "包含解题方案、解答稿和口播稿",
+      "包含审核记录、自检记录和教学交接包"
+     ],
+     "exclude_rules": [
+      "系统性试卷和正式题库归教学与考试资料",
+      "完整技术方案说明归代码与技术文档",
+      "经确认的书籍全文归电子书"
+     ],
+     "representative_file_ids": [
+      "fcd79a6abf5e471eae48af3e2a2479f8",
+      "8ec37e7c41aa4d71b1f4a9ad8a1c953a",
+      "afc17851d9e04882ba01f307a0ff4ed8",
+      "710003278bdb41378c1ab8d1fb937f9b",
+      "f53b60b707024199baaaf1c5c7f87e14",
+      "50fd57d345d8411d954766d683ef5c3e",
+      "961fd9fb14bc4740a544e40f8c861cef",
+      "49f7496afbb742c5974da11b7e434140",
+      "758047ae94274969aee4fe354155ff00",
+      "7a6823e7a8c54756a623235b54c10992",
+      "929b86f2141e4386bba7bfd3ccae3fa5"
+     ]
+    },
+    {
+     "category_id": "cat_code_technical_docs",
+     "name": "代码与技术文档",
+     "parent_id": null,
+     "definition": "用于软件实现、系统配置、工程设计或技术方案说明的代码和工程资料。",
+     "include_rules": [
+      "包含源代码、脚本和配置模型",
+      "包含项目依赖、构建及运行配置",
+      "包含工程架构、接口或服务化技术方案"
+     ],
+     "exclude_rules": [
+      "面向初学者的通用操作教程归学习笔记与教程",
+      "独立宣传图片归图片素材",
+      "产品规划和业务验收方案归其他"
+     ],
+     "representative_file_ids": [
+      "929b86f2141e4386bba7bfd3ccae3fa5",
+      "add80670dae8426ea825f3e1fde5b540",
+      "4efd85a98b3d4169b6da6100f383e69f",
+      "d415be30b0f448b2abc23eb6792d8432",
+      "ac79c95566624eb094d2d8eebd006d88",
+      "79f097f0de58493aa0a93be4f7e2c98c",
+      "33364556d16c4331ae6228d7ab546a51",
+      "11df4b9c170841cab37dc5f8e5bac8d8",
+      "401e0ae16f2c489c954b528a26dad9de",
+      "9863aaa9375a43a388f902d7e1dd92c9",
+      "8389c4f8636c4311a9f40ec96f7931e1",
+      "ceb79017c5bb4919856c009030e23bfc",
+      "f198e99c1e9b49aebc79096963c1cd2d"
+     ]
+    },
+    {
+     "category_id": "cat_image_assets",
+     "name": "图片素材",
+     "parent_id": null,
+     "definition": "作为独立视觉素材使用的图片、图表、图解或宣传图。",
+     "include_rules": [
+      "包含独立几何图解和知识关联图",
+      "包含扫描、拍摄或导出的图片",
+      "包含带宣传、扫码或展示功能的图片"
+     ],
+     "exclude_rules": [
+      "仅作为文档内嵌页图或封面的小图不单独纳入",
+      "视频或音频文件不纳入",
+      "含图片的压缩包应先归压缩包"
+     ],
+     "representative_file_ids": [
+      "29b7757b58014c0fa4bd7410f0ffda97",
+      "3f2130fbb5b14ce7ae6025ba8eca7943",
+      "a0059f0bd4b8460ea4d23e6ed09bb5d8",
+      "0e45404aa80b40fcb5839cdfe903fdfc",
+      "f3131b2d825345f2a7a1c9e680e89751",
+      "2df0fac1fb864378ad3236bd29377035"
+     ]
+    },
+    {
+     "category_id": "cat_archives",
+     "name": "压缩包",
+     "parent_id": null,
+     "definition": "用于封装、存储或传输一组文件的归档文件，当前主要为 ZIP 压缩包。",
+     "include_rules": [
+      "包含 ZIP 等归档格式文件",
+      "包含尚未解压且用途待核验的压缩包",
+      "包含多文件交付集合的归档"
+     ],
+     "exclude_rules": [
+      "解压后产生的独立文档按其实际类型分类",
+      "普通文档不使用压缩格式时不纳入",
+      "安装包或独立软件归档应结合用途复核"
+     ],
+     "representative_file_ids": [
+      "7214493c4c814d41bc90c04d119857ae",
+      "25bf79ef07204f2999917fb3e2080c8e",
+      "e2d93d4984e9458f99f55f091b6a4bb3",
+      "908dccd21d0c4c08b6efc7e32c61c468",
+      "0fbcc374ae5545c384baf05d9e6b446d",
+      "1645d82f3f28432792e6265eea522a95"
+     ]
+    },
+    {
+     "category_id": "cat_ebooks",
+     "name": "电子书",
+     "parent_id": null,
+     "definition": "以电子书形式保存或发布的完整书籍、译本或长期阅读文本。",
+     "include_rules": [
+      "包含 EPUB 等电子书格式",
+      "包含完整书籍或正式译本",
+      "包含具有连续章节和出版属性的文本"
+     ],
+     "exclude_rules": [
+      "教程和学习单不纳入",
+      "短篇报告或论文不纳入",
+      "压缩包内的电子书在解压前归压缩包"
+     ],
+     "representative_file_ids": [
+      "ede8456395214e4f9cb083bd1b344370",
+      "20c4a547929f448f91574c3c144235f2"
+     ]
+    },
+    {
+     "category_id": "cat_other",
+     "name": "其他",
+     "parent_id": null,
+     "definition": "不属于既定九类、但用途和文档类型可明确识别的资料。",
+     "include_rules": [
+      "包含产品方案和业务规划文件",
+      "包含无法归入既定用途的正式方案",
+      "包含具有独立内容的数据或管理文件"
+     ],
+     "exclude_rules": [
+      "已知用途和类型的文件归相应类别",
+      "仅因内容缺失而无法识别的文件列入待分类",
+      "压缩包、代码、试卷等不得仅因用途宽泛而纳入"
+     ],
+     "representative_file_ids": [
+      "f5d13ccd5b00414e824560d7f04045d1"
+     ]
+    }
+   ],
+   "unresolved_file_ids": [
+    "69a316b0fb0c4ec39f014693338e3a4f",
+    "9b536a91953e4aceb056d2795ae58ba7",
+    "87d4b7a00727490aa179601bcce52eee",
+    "eaebfcbb7b724a6e94dadae101465ac2",
+    "8e430e720add4fd0ae92e7838a36d5dc"
+   ]
+  },
+  "input_digest": "069f11ddcdf25b13a20653032305856960d28662973807c983969f9774f77921",
+  "validation": {
+   "errors": [],
+   "warnings": [],
+   "clustering": {
+    "method": "structured-cosine-average-v1",
+    "params": {
+     "threshold": 0.62,
+     "distance": "cosine",
+     "linkage": "average",
+     "max_items": 1500
+    },
+    "clusters": [
+     {
+      "cluster_id": "c07",
+      "size": 6,
+      "member_file_ids": [
+       "908dccd21d0c4c08b6efc7e32c61c468",
+       "0fbcc374ae5545c384baf05d9e6b446d",
+       "1645d82f3f28432792e6265eea522a95",
+       "25bf79ef07204f2999917fb3e2080c8e",
+       "e2d93d4984e9458f99f55f091b6a4bb3",
+       "7214493c4c814d41bc90c04d119857ae"
+      ],
+      "representative_file_ids": [
+       "7214493c4c814d41bc90c04d119857ae",
+       "25bf79ef07204f2999917fb3e2080c8e",
+       "e2d93d4984e9458f99f55f091b6a4bb3"
+      ],
+      "mean_distance": 0.3864,
+      "label_hints": {
+       "压缩包": 6
+      }
+     },
+     {
+      "cluster_id": "c04",
+      "size": 5,
+      "member_file_ids": [
+       "d0a5cab9ea13435f9ed5cc242f03c651",
+       "58beb0ef75054cab9cd511225d22b436",
+       "475cdb2303f84ad8bbeb35d6e1be640e",
+       "bccea74a7c2240ff8ff48cb9d38e20b0",
+       "6f5a975b632b412899e9fbd099967feb"
+      ],
+      "representative_file_ids": [
+       "6f5a975b632b412899e9fbd099967feb",
+       "58beb0ef75054cab9cd511225d22b436",
+       "bccea74a7c2240ff8ff48cb9d38e20b0"
+      ],
+      "mean_distance": 0.5723,
+      "label_hints": {
+       "试卷": 5
+      }
+     },
+     {
+      "cluster_id": "c08",
+      "size": 5,
+      "member_file_ids": [
+       "e0ce983815494edbb6ea68b128666ce8",
+       "09339093aaa34b5890d0ccef1e91d1ce",
+       "8f3ececb3a1d41618493a392094d0f23",
+       "50935081d7ac4fccba5fbdd497c6e0b5",
+       "554fc9a727ba4e5586f6253d18d991ab"
+      ],
+      "representative_file_ids": [
+       "e0ce983815494edbb6ea68b128666ce8",
+       "8f3ececb3a1d41618493a392094d0f23",
+       "554fc9a727ba4e5586f6253d18d991ab"
+      ],
+      "mean_distance": 0.4483,
+      "label_hints": {
+       "试题": 4,
+       "试题集": 1
+      }
+     },
+     {
+      "cluster_id": "c06",
+      "size": 4,
+      "member_file_ids": [
+       "710003278bdb41378c1ab8d1fb937f9b",
+       "f53b60b707024199baaaf1c5c7f87e14",
+       "50fd57d345d8411d954766d683ef5c3e",
+       "bc2bdcf00d0747618697fbe9b7796fa4"
+      ],
+      "representative_file_ids": [
+       "710003278bdb41378c1ab8d1fb937f9b",
+       "50fd57d345d8411d954766d683ef5c3e",
+       "f53b60b707024199baaaf1c5c7f87e14"
+      ],
+      "mean_distance": 0.4812,
+      "label_hints": {
+       "教学审核稿": 1,
+       "解题报告": 1,
+       "解题方案": 1,
+       "讲义": 1
+      }
+     },
+     {
+      "cluster_id": "c01",
+      "size": 3,
+      "member_file_ids": [
+       "f1c083525cc147f8a36a21cc4aad704d",
+       "85609ea273fd479b8fdfbab6a2faf95e",
+       "b2fbeba753dd4608994ff500d114e649"
+      ],
+      "representative_file_ids": [
+       "85609ea273fd479b8fdfbab6a2faf95e",
+       "b2fbeba753dd4608994ff500d114e649",
+       "f1c083525cc147f8a36a21cc4aad704d"
+      ],
+      "mean_distance": 0.5969,
+      "label_hints": {
+       "试卷": 3
+      }
+     },
+     {
+      "cluster_id": "c05",
+      "size": 3,
+      "member_file_ids": [
+       "1a5d4b1a035c47929feb0d63eae65fed",
+       "4cee0ba56081404ab441c1899a20023d",
+       "463481a7a7be4c70a938dc4c115ac13e"
+      ],
+      "representative_file_ids": [
+       "1a5d4b1a035c47929feb0d63eae65fed",
+       "4cee0ba56081404ab441c1899a20023d",
+       "463481a7a7be4c70a938dc4c115ac13e"
+      ],
+      "mean_distance": 0.5201,
+      "label_hints": {
+       "招标文件": 3
+      }
+     },
+     {
+      "cluster_id": "c09",
+      "size": 3,
+      "member_file_ids": [
+       "0e45404aa80b40fcb5839cdfe903fdfc",
+       "a1fdbc6c6c4749d7b7151163ed4a1047",
+       "6fd5fee9713c4769bc645747a9c23de7"
+      ],
+      "representative_file_ids": [
+       "6fd5fee9713c4769bc645747a9c23de7",
+       "a1fdbc6c6c4749d7b7151163ed4a1047",
+       "0e45404aa80b40fcb5839cdfe903fdfc"
+      ],
+      "mean_distance": 0.5813,
+      "label_hints": {
+       "讲义": 2,
+       "图片": 1
+      }
+     },
+     {
+      "cluster_id": "c02",
+      "size": 2,
+      "member_file_ids": [
+       "7926840bc475437ea5be142ca7d11268",
+       "daecae16b8754815adea570ae23e82f1"
+      ],
+      "representative_file_ids": [
+       "7926840bc475437ea5be142ca7d11268",
+       "daecae16b8754815adea570ae23e82f1"
+      ],
+      "mean_distance": 0.5594,
+      "label_hints": {
+       "试卷": 2
+      }
+     },
+     {
+      "cluster_id": "c03",
+      "size": 2,
+      "member_file_ids": [
+       "4ec79f32e80a4df2b08e6772965cb442",
+       "86f98109f6c34e7e960149f01cc34eb5"
+      ],
+      "representative_file_ids": [
+       "86f98109f6c34e7e960149f01cc34eb5",
+       "4ec79f32e80a4df2b08e6772965cb442"
+      ],
+      "mean_distance": 0.5625,
+      "label_hints": {
+       "试卷": 2
+      }
+     },
+     {
+      "cluster_id": "c10",
+      "size": 2,
+      "member_file_ids": [
+       "280d36fa6cc14dd5b8ca5aa1eedbbffe",
+       "c3cd6832565b4c3aa98aef2ea5ac4490"
+      ],
+      "representative_file_ids": [
+       "c3cd6832565b4c3aa98aef2ea5ac4490",
+       "280d36fa6cc14dd5b8ca5aa1eedbbffe"
+      ],
+      "mean_distance": 0.3788,
+      "label_hints": {
+       "学习单": 1,
+       "学习资料": 1
+      }
+     }
+    ],
+    "isolated": [
+     {
+      "file_id": "29b7757b58014c0fa4bd7410f0ffda97",
+      "relative_path": "b0001.jpg",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "8cd3840e58fe4fa2a999c1d9177ab445",
+      "relative_path": "b0002.docx",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "8352f88a3fa040d7ae17abaf2c841fe6",
+      "relative_path": "b0003.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "e35844fcfea34d7c8c87c049c85b4a26",
+      "relative_path": "b0004.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "08d6fb986c074db1bb8e7b8fefbe020c",
+      "relative_path": "b0005.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "3b21926a124044ebb20bcbe148093f83",
+      "relative_path": "b0017.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "54ccdd90383d4afa9a39fcb326db2ead",
+      "relative_path": "b0018.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "7976bc951fac4052b582135b5ae58cb1",
+      "relative_path": "b0019.docx",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "ede8456395214e4f9cb083bd1b344370",
+      "relative_path": "b0022.epub",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "fcd79a6abf5e471eae48af3e2a2479f8",
+      "relative_path": "b0023.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "8ec37e7c41aa4d71b1f4a9ad8a1c953a",
+      "relative_path": "b0024.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "afc17851d9e04882ba01f307a0ff4ed8",
+      "relative_path": "b0025.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "3f2130fbb5b14ce7ae6025ba8eca7943",
+      "relative_path": "b0027.png",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "a0059f0bd4b8460ea4d23e6ed09bb5d8",
+      "relative_path": "b0028.png",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "758047ae94274969aee4fe354155ff00",
+      "relative_path": "b0029.json",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "49f7496afbb742c5974da11b7e434140",
+      "relative_path": "b0030.json",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "961fd9fb14bc4740a544e40f8c861cef",
+      "relative_path": "b0034.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "929b86f2141e4386bba7bfd3ccae3fa5",
+      "relative_path": "b0036.js",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "add80670dae8426ea825f3e1fde5b540",
+      "relative_path": "b0039.yaml",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "f5d13ccd5b00414e824560d7f04045d1",
+      "relative_path": "b0040.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "1814a2ff359a4a6d9780d156a9dadd44",
+      "relative_path": "b0041.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "4efd85a98b3d4169b6da6100f383e69f",
+      "relative_path": "b0042.toml",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "d415be30b0f448b2abc23eb6792d8432",
+      "relative_path": "b0043.py",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "ac79c95566624eb094d2d8eebd006d88",
+      "relative_path": "b0044.py",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "7a6823e7a8c54756a623235b54c10992",
+      "relative_path": "b0045.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "20c4a547929f448f91574c3c144235f2",
+      "relative_path": "b0046.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "79f097f0de58493aa0a93be4f7e2c98c",
+      "relative_path": "b0047.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "33364556d16c4331ae6228d7ab546a51",
+      "relative_path": "b0048.py",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "11df4b9c170841cab37dc5f8e5bac8d8",
+      "relative_path": "b0049.py",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "e2f8d37a53994bfe9f9fa2394ebd5187",
+      "relative_path": "b0050.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "401e0ae16f2c489c954b528a26dad9de",
+      "relative_path": "b0059.py",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "9863aaa9375a43a388f902d7e1dd92c9",
+      "relative_path": "b0060.py",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "8389c4f8636c4311a9f40ec96f7931e1",
+      "relative_path": "b0061.py",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "ceb79017c5bb4919856c009030e23bfc",
+      "relative_path": "b0062.py",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "f198e99c1e9b49aebc79096963c1cd2d",
+      "relative_path": "b0063.py",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "f3131b2d825345f2a7a1c9e680e89751",
+      "relative_path": "b0068.jpg",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "2df0fac1fb864378ad3236bd29377035",
+      "relative_path": "b0069.jpg",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "1930eb1ff7be4be59a2c5c7e87ca7317",
+      "relative_path": "b0071.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "2bfaa2f289f947ee9937cc7d38ec3b3d",
+      "relative_path": "b0072.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "cc5ce828e39f43edb42046fe3247a6f1",
+      "relative_path": "b0073.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "8330670bba0248a391daec1c24ee8d28",
+      "relative_path": "b0075.png",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "cc1d828ee1044dce9a4b8deff792ed84",
+      "relative_path": "b0076.png",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "541d6bd78d8a48fdbf95c418bfb8526d",
+      "relative_path": "b0078.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "ae0159c9c2cd45b4b02e35b4fb67f8d5",
+      "relative_path": "b0079.png",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "d57551fb7aaf4a3e8b1bc9459a14fa49",
+      "relative_path": "b0080.png",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "b4ead7de391246f8abd7351cfd06e196",
+      "relative_path": "b0081.png",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "aff63f7335a74edd8cf4e0dcf1d68e3e",
+      "relative_path": "b0082.docx",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "6587a6fafb0e495ea8c5487a1b5dfccd",
+      "relative_path": "b0085.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "aa3cc71404744b40a0e44b3b35239d1a",
+      "relative_path": "b0086.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "ffe0463d3e76432589505a3aacfbbb03",
+      "relative_path": "b0087.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "ccf6adcd3f834a7ca0d22f763a9e2461",
+      "relative_path": "b0088.docx",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "c4da5ce04eef4f4c884bad8083aecfc7",
+      "relative_path": "b0089.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "1ec9ee4c0fb14cc4a5fa93e80d8c1e8f",
+      "relative_path": "b0091.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "292fa1076d2242fdb6de3f3fa03b0ce2",
+      "relative_path": "b0093.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "c4cf57a987194636b83e74d47927edae",
+      "relative_path": "b0094.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "e97694f5a81e482b8b5723b3813949ca",
+      "relative_path": "b0095.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "cf2b00f2b44f46f2942fa1fce99510dd",
+      "relative_path": "b0096.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "93800cde9d174b99a56b3849268fc4a9",
+      "relative_path": "b0097.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "2f89fee0028f4725968dd46d9cc99f95",
+      "relative_path": "b0098.md",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "bb06d336be724dcaa1ed909a538f0d23",
+      "relative_path": "b0099.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     },
+     {
+      "file_id": "61fd4a3bb63b4d77a51d187b0ea381ca",
+      "relative_path": "b0100.pdf",
+      "reason": "NO_NEIGHBOR_WITHIN_THRESHOLD"
+     }
+    ],
+    "unclustered": [],
+    "coverage": {
+     "total": 96,
+     "in_clusters": 35,
+     "isolated": 61,
+     "unclustered": 0
+    }
+   },
+   "profiles_sent": 88,
+   "user_goal_sent": true
+  },
+  "model": "MiniMax-M3.1-Flash",
+  "prompt_version": "P02_taxonomy@02151a70b81c",
+  "schema_version": "04fc2540f81b",
+  "created_at": "2026-12-23T03:58:11+00:00",
+  "confirmed_at": null
+ },
+ "taxonomy": {
+  "taxonomy_id": "7e0c52e801524bf29120ead5376459c4",
+  "version": 1,
+  "primary_dimension": "资料用途与文档类型（按用户目标指定一级类别）",
+  "rationale": "严格采用用户给出的十个一级类别，不另设平行目录。教学资料与学习教程按主要用途区分：系统性练习、考试题库归教学与考试资料，个人教程、解题稿及审核记录归学习笔记与教程。合同协议类别暂无已确认的独立文件；五个不可用文件保留为待分类。",
+  "categories": [
+   {
+    "category_id": "cat_tender_documents",
+    "name": "招投标文件",
+    "parent_id": null,
+    "definition": "政府采购或商业项目招投标过程中形成、发布或使用的采购与投标文件。",
+    "include_rules": [
+     "包含招标邀请、投标人须知和采购需求",
+     "包含评标办法、投标格式及合同条款",
+     "包含公开邀请、资格要求与项目响应文件"
+    ],
+    "exclude_rules": [
+     "独立合同或协议归入合同协议",
+     "仅含招标公告摘要的资讯不纳入",
+     "内部采购计划但无招投标文本不纳入"
+    ],
+    "representative_file_ids": [
+     "1a5d4b1a035c47929feb0d63eae65fed",
+     "4cee0ba56081404ab441c1899a20023d",
+     "463481a7a7be4c70a938dc4c115ac13e",
+     "8cd3840e58fe4fa2a999c1d9177ab445"
+    ]
+   },
+   {
+    "category_id": "cat_contracts_agreements",
+    "name": "合同协议",
+    "parent_id": null,
+    "definition": "独立成文的合同、协议及其签署附件；当前集合中尚未确认此类文件。",
+    "include_rules": [
+     "独立合同、协议及其签署页",
+     "合同补充协议、附件和履约文件",
+     "具有明确双方权利义务的正式协议"
+    ],
+    "exclude_rules": [
+     "招标文件中的合同条款和格式归招投标文件",
+     "产品方案、采购需求或技术方案不纳入",
+     "聊天记录中的意向表述不纳入"
+    ],
+    "representative_file_ids": []
+   },
+   {
+    "category_id": "cat_teaching_exam_materials",
+    "name": "教学与考试资料",
+    "parent_id": null,
+    "definition": "用于课程教学、复习备考、阶段测评、考试训练和答案讲解的资料。",
+    "include_rules": [
+     "包含试卷、习题集、试题和考试解析",
+     "包含学习单、知识讲义和知识地图",
+     "包含答题纸、答案要点和配套练习"
+    ],
+    "exclude_rules": [
+     "教程、操作指南和学习笔记归学习笔记与教程",
+     "独立图片归图片素材",
+     "仅有压缩封装形式且未解压的归压缩包"
+    ],
+    "representative_file_ids": [
+     "6f5a975b632b412899e9fbd099967feb",
+     "58beb0ef75054cab9cd511225d22b436",
+     "bccea74a7c2240ff8ff48cb9d38e20b0",
+     "e0ce983815494edbb6ea68b128666ce8",
+     "8f3ececb3a1d41618493a392094d0f23",
+     "554fc9a727ba4e5586f6253d18d991ab",
+     "85609ea273fd479b8fdfbab6a2faf95e",
+     "b2fbeba753dd4608994ff500d114e649",
+     "f1c083525cc147f8a36a21cc4aad704d",
+     "7926840bc475437ea5be142ca7d11268",
+     "daecae16b8754815adea570ae23e82f1",
+     "86f98109f6c34e7e960149f01cc34eb5",
+     "4ec79f32e80a4df2b08e6772965cb442",
+     "8352f88a3fa040d7ae17abaf2c841fe6",
+     "e35844fcfea34d7c8c87c049c85b4a26",
+     "08d6fb986c074db1bb8e7b8fefbe020c",
+     "3b21926a124044ebb20bcbe148093f83",
+     "54ccdd90383d4afa9a39fcb326db2ead",
+     "7976bc951fac4052b582135b5ae58cb1",
+     "1930eb1ff7be4be59a2c5c7e87ca7317",
+     "2bfaa2f289f947ee9937cc7d38ec3b3d",
+     "cc5ce828e39f43edb42046fe3247a6f1",
+     "c3cd6832565b4c3aa98aef2ea5ac4490",
+     "280d36fa6cc14dd5b8ca5aa1eedbbffe",
+     "6fd5fee9713c4769bc645747a9c23de7",
+     "a1fdbc6c6c4749d7b7151163ed4a1047"
+    ]
+   },
+   {
+    "category_id": "cat_research_reports",
+    "name": "研究报告",
+    "parent_id": null,
+    "definition": "围绕研究问题形成并具有分析结论、方法或证据支撑的研究成果。",
+    "include_rules": [
+     "包含学术论文及临床研究中期结果",
+     "包含证券投资或行业专题研究报告",
+     "包含调研分析、数据结论和研究方法"
+    ],
+    "exclude_rules": [
+     "教学讲义和一般教程归教学与学习教程",
+     "纯产品设计文档归其他",
+     "无研究结论的资料汇编不纳入"
+    ],
+    "representative_file_ids": [
+     "1814a2ff359a4a6d9780d156a9dadd44",
+     "e2f8d37a53994bfe9f9fa2394ebd5187"
+    ]
+   },
+   {
+    "category_id": "cat_notes_tutorials",
+    "name": "学习笔记与教程",
+    "parent_id": null,
+    "definition": "用于自主学习、知识整理、问题求解、方案讲解或内容复核的非正式学习材料。",
+    "include_rules": [
+     "包含操作教程和学习指南",
+     "包含解题方案、解答稿和口播稿",
+     "包含审核记录、自检记录和教学交接包"
+    ],
+    "exclude_rules": [
+     "系统性试卷和正式题库归教学与考试资料",
+     "完整技术方案说明归代码与技术文档",
+     "经确认的书籍全文归电子书"
+    ],
+    "representative_file_ids": [
+     "fcd79a6abf5e471eae48af3e2a2479f8",
+     "8ec37e7c41aa4d71b1f4a9ad8a1c953a",
+     "afc17851d9e04882ba01f307a0ff4ed8",
+     "710003278bdb41378c1ab8d1fb937f9b",
+     "f53b60b707024199baaaf1c5c7f87e14",
+     "50fd57d345d8411d954766d683ef5c3e",
+     "961fd9fb14bc4740a544e40f8c861cef",
+     "49f7496afbb742c5974da11b7e434140",
+     "758047ae94274969aee4fe354155ff00",
+     "7a6823e7a8c54756a623235b54c10992",
+     "929b86f2141e4386bba7bfd3ccae3fa5"
+    ]
+   },
+   {
+    "category_id": "cat_code_technical_docs",
+    "name": "代码与技术文档",
+    "parent_id": null,
+    "definition": "用于软件实现、系统配置、工程设计或技术方案说明的代码和工程资料。",
+    "include_rules": [
+     "包含源代码、脚本和配置模型",
+     "包含项目依赖、构建及运行配置",
+     "包含工程架构、接口或服务化技术方案"
+    ],
+    "exclude_rules": [
+     "面向初学者的通用操作教程归学习笔记与教程",
+     "独立宣传图片归图片素材",
+     "产品规划和业务验收方案归其他"
+    ],
+    "representative_file_ids": [
+     "929b86f2141e4386bba7bfd3ccae3fa5",
+     "add80670dae8426ea825f3e1fde5b540",
+     "4efd85a98b3d4169b6da6100f383e69f",
+     "d415be30b0f448b2abc23eb6792d8432",
+     "ac79c95566624eb094d2d8eebd006d88",
+     "79f097f0de58493aa0a93be4f7e2c98c",
+     "33364556d16c4331ae6228d7ab546a51",
+     "11df4b9c170841cab37dc5f8e5bac8d8",
+     "401e0ae16f2c489c954b528a26dad9de",
+     "9863aaa9375a43a388f902d7e1dd92c9",
+     "8389c4f8636c4311a9f40ec96f7931e1",
+     "ceb79017c5bb4919856c009030e23bfc",
+     "f198e99c1e9b49aebc79096963c1cd2d"
+    ]
+   },
+   {
+    "category_id": "cat_image_assets",
+    "name": "图片素材",
+    "parent_id": null,
+    "definition": "作为独立视觉素材使用的图片、图表、图解或宣传图。",
+    "include_rules": [
+     "包含独立几何图解和知识关联图",
+     "包含扫描、拍摄或导出的图片",
+     "包含带宣传、扫码或展示功能的图片"
+    ],
+    "exclude_rules": [
+     "仅作为文档内嵌页图或封面的小图不单独纳入",
+     "视频或音频文件不纳入",
+     "含图片的压缩包应先归压缩包"
+    ],
+    "representative_file_ids": [
+     "29b7757b58014c0fa4bd7410f0ffda97",
+     "3f2130fbb5b14ce7ae6025ba8eca7943",
+     "a0059f0bd4b8460ea4d23e6ed09bb5d8",
+     "0e45404aa80b40fcb5839cdfe903fdfc",
+     "f3131b2d825345f2a7a1c9e680e89751",
+     "2df0fac1fb864378ad3236bd29377035"
+    ]
+   },
+   {
+    "category_id": "cat_archives",
+    "name": "压缩包",
+    "parent_id": null,
+    "definition": "用于封装、存储或传输一组文件的归档文件，当前主要为 ZIP 压缩包。",
+    "include_rules": [
+     "包含 ZIP 等归档格式文件",
+     "包含尚未解压且用途待核验的压缩包",
+     "包含多文件交付集合的归档"
+    ],
+    "exclude_rules": [
+     "解压后产生的独立文档按其实际类型分类",
+     "普通文档不使用压缩格式时不纳入",
+     "安装包或独立软件归档应结合用途复核"
+    ],
+    "representative_file_ids": [
+     "7214493c4c814d41bc90c04d119857ae",
+     "25bf79ef07204f2999917fb3e2080c8e",
+     "e2d93d4984e9458f99f55f091b6a4bb3",
+     "908dccd21d0c4c08b6efc7e32c61c468",
+     "0fbcc374ae5545c384baf05d9e6b446d",
+     "1645d82f3f28432792e6265eea522a95"
+    ]
+   },
+   {
+    "category_id": "cat_ebooks",
+    "name": "电子书",
+    "parent_id": null,
+    "definition": "以电子书形式保存或发布的完整书籍、译本或长期阅读文本。",
+    "include_rules": [
+     "包含 EPUB 等电子书格式",
+     "包含完整书籍或正式译本",
+     "包含具有连续章节和出版属性的文本"
+    ],
+    "exclude_rules": [
+     "教程和学习单不纳入",
+     "短篇报告或论文不纳入",
+     "压缩包内的电子书在解压前归压缩包"
+    ],
+    "representative_file_ids": [
+     "ede8456395214e4f9cb083bd1b344370",
+     "20c4a547929f448f91574c3c144235f2"
+    ]
+   },
+   {
+    "category_id": "cat_other",
+    "name": "其他",
+    "parent_id": null,
+    "definition": "不属于既定九类、但用途和文档类型可明确识别的资料。",
+    "include_rules": [
+     "包含产品方案和业务规划文件",
+     "包含无法归入既定用途的正式方案",
+     "包含具有独立内容的数据或管理文件"
+    ],
+    "exclude_rules": [
+     "已知用途和类型的文件归相应类别",
+     "仅因内容缺失而无法识别的文件列入待分类",
+     "压缩包、代码、试卷等不得仅因用途宽泛而纳入"
+    ],
+    "representative_file_ids": [
+     "f5d13ccd5b00414e824560d7f04045d1"
+    ]
+   }
+  ],
+  "unresolved_file_ids": [
+   "69a316b0fb0c4ec39f014693338e3a4f",
+   "9b536a91953e4aceb056d2795ae58ba7",
+   "87d4b7a00727490aa179601bcce52eee",
+   "eaebfcbb7b724a6e94dadae101465ac2",
+   "8e430e720add4fd0ae92e7838a36d5dc"
+  ]
+ },
+ "corrections": []
+}

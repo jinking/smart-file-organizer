@@ -16,6 +16,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -691,6 +692,54 @@ def classify_task(
     model_names: list[str] = []
     changed = 0
 
+    # Pre-compute the remote P03 review calls concurrently (each is ~10-60 s of
+    # network latency). The decision loop below stays sequential and writes in
+    # file order, so results are identical to the sequential path.
+    model_prefetch: dict[str, tuple[dict[str, Any] | None, str | None, str, list[str]]] = {}
+    classify_workers = max(1, min(int(getattr(cfg.llm, "max_concurrency", 6) or 1), 16))
+    if use_model and prov is not None and prompt is not None and classify_workers > 1:
+        pending: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
+        for f in files:
+            prev = existing.get(f["id"])
+            if prev and prev["review_state"] in ("USER_CONFIRMED", "SKIPPED") and not force:
+                continue
+            prof_row = store.get_profile(f["id"])
+            if prof_row is None:
+                continue
+            rule_p = rule_baseline(prof_row["profile"], cat_profiles, cfg)
+            if rule_p["rule_eligible"]:
+                continue
+            pending.append((f, prof_row["profile"], rule_p))
+        if len(pending) > 1:
+            category_ids = set(cat_by_id)
+
+            def _prefetch(item: tuple[dict[str, Any], dict[str, Any], dict[str, Any]]) -> tuple[str, tuple[dict[str, Any] | None, str | None, str, list[str]]]:
+                f_rec, prof, rule_p = item
+                payload = build_classify_payload(
+                    file_rec=f_rec,
+                    profile=prof,
+                    rule=rule_p,
+                    taxonomy_row=taxonomy_row,
+                    taxonomy=taxonomy,
+                    cat_profiles=cat_profiles,
+                )
+                res = _call_classify_model(
+                    store=store,
+                    cfg=cfg,
+                    task_id=task_id,
+                    file_rec=f_rec,
+                    provider=prov,
+                    system_prompt=prompt.text,
+                    payload=payload,
+                    prompt_version=prompt.version,
+                    category_ids=category_ids,
+                )
+                return f_rec["id"], res
+
+            with ThreadPoolExecutor(max_workers=classify_workers, thread_name_prefix="sfo-classify") as pool:
+                for fid, res in pool.map(_prefetch, pending):
+                    model_prefetch[fid] = res
+
     for f in files:
         prev = existing.get(f["id"])
         if prev and prev["review_state"] in ("USER_CONFIRMED", "SKIPPED") and not force:
@@ -789,17 +838,20 @@ def classify_task(
                 cat_profiles=cat_profiles,
             )
             stats["model_sent"] += 1
-            data, err, model_name, corrections = _call_classify_model(
-                store=store,
-                cfg=cfg,
-                task_id=task_id,
-                file_rec=f,
-                provider=prov,
-                system_prompt=prompt.text,
-                payload=payload,
-                prompt_version=prompt.version,
-                category_ids=set(cat_by_id),
-            )
+            if f["id"] in model_prefetch:
+                data, err, model_name, corrections = model_prefetch[f["id"]]
+            else:
+                data, err, model_name, corrections = _call_classify_model(
+                    store=store,
+                    cfg=cfg,
+                    task_id=task_id,
+                    file_rec=f,
+                    provider=prov,
+                    system_prompt=prompt.text,
+                    payload=payload,
+                    prompt_version=prompt.version,
+                    category_ids=set(cat_by_id),
+                )
             if corrections:
                 server_fields["corrections"] = corrections
             model_names.append(model_name)

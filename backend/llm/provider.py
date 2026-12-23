@@ -13,6 +13,7 @@ instructions. The provider does not expose tool calling.
 from __future__ import annotations
 
 import json
+import threading
 import time
 from dataclasses import dataclass, field
 from typing import Any, Protocol
@@ -130,6 +131,7 @@ class OpenAICompatibleProvider:
         self._api_key = api_key
         self._client = client
         self._sleep = sleep
+        self._client_lock = threading.Lock()
 
     @property
     def available(self) -> bool:
@@ -137,19 +139,21 @@ class OpenAICompatibleProvider:
 
     def _get_client(self) -> Any:
         if self._client is None:
-            if not self._api_key:
-                raise LLMError(
-                    f"API key not configured (env {self.cfg.api_key_env} or credentials file)",
-                    code="missing_api_key",
-                )
-            from openai import OpenAI
+            with self._client_lock:
+                if self._client is None:
+                    if not self._api_key:
+                        raise LLMError(
+                            f"API key not configured (env {self.cfg.api_key_env} or credentials file)",
+                            code="missing_api_key",
+                        )
+                    from openai import OpenAI
 
-            self._client = OpenAI(
-                api_key=self._api_key,
-                base_url=self.cfg.base_url,
-                timeout=self.cfg.timeout_s,
-                max_retries=0,
-            )
+                    self._client = OpenAI(
+                        api_key=self._api_key,
+                        base_url=self.cfg.base_url,
+                        timeout=self.cfg.timeout_s,
+                        max_retries=0,
+                    )
         return self._client
 
     def _call(
@@ -168,6 +172,9 @@ class OpenAICompatibleProvider:
             "max_tokens": max_tokens or self.cfg.max_output_tokens,
             "timeout": timeout_s,
         }
+        effort = (getattr(self.cfg, "reasoning_effort", "") or "").strip().lower()
+        if effort and effort != "default":
+            kwargs["reasoning_effort"] = effort
         resp = client.chat.completions.create(**kwargs)
         choice = resp.choices[0] if getattr(resp, "choices", None) else None
         message = getattr(choice, "message", None)

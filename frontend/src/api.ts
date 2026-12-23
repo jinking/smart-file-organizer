@@ -2,6 +2,10 @@
 // session id is an HttpOnly cookie set by POST /api/v1/session.
 
 let csrfToken: string | null = null;
+// Single-flight guard: a page load fires several API calls in parallel. Without
+// it every call would POST /session on its own, each overwriting the shared
+// HttpOnly cookie, and all but the last token would mismatch (CSRF_INVALID).
+let sessionPromise: Promise<string> | null = null;
 
 export class ApiError extends Error {
   status: number;
@@ -26,19 +30,27 @@ export function errorCode(e: unknown): string {
 }
 
 async function createSession(): Promise<string> {
-  const r = await fetch("/api/v1/session", {
-    method: "POST",
-    credentials: "same-origin",
-    headers: { "Content-Type": "application/json" },
-    body: "{}",
-  });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    throw new ApiError(r.status, data?.code || "SESSION_FAILED", data?.message || "无法建立本地会话");
-  }
-  const token = data.csrf_token as string;
-  csrfToken = token;
-  return token;
+  if (sessionPromise) return sessionPromise;
+  sessionPromise = (async () => {
+    try {
+      const r = await fetch("/api/v1/session", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        throw new ApiError(r.status, data?.code || "SESSION_FAILED", data?.message || "无法建立本地会话");
+      }
+      const token = data.csrf_token as string;
+      csrfToken = token;
+      return token;
+    } finally {
+      sessionPromise = null;
+    }
+  })();
+  return sessionPromise;
 }
 
 export async function ensureSession(): Promise<void> {
@@ -46,31 +58,33 @@ export async function ensureSession(): Promise<void> {
 }
 
 export async function api<T>(method: string, path: string, body?: unknown): Promise<T> {
-  await ensureSession();
-  const headers: Record<string, string> = { "X-CSRF-Token": csrfToken as string };
-  if (body !== undefined) headers["Content-Type"] = "application/json";
-  let r = await fetch(path, {
-    method,
-    credentials: "same-origin",
-    headers,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-  });
-  if (r.status === 403) {
-    // Session may have expired (server restarted). Re-create once and retry;
-    // this only re-establishes the local session, it never approves anything.
+  const extra: Record<string, string> = {};
+  if (body !== undefined) extra["Content-Type"] = "application/json";
+  const payload = body !== undefined ? JSON.stringify(body) : undefined;
+
+  let r: Response | null = null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await ensureSession();
+    const usedToken = csrfToken as string;
+    r = await fetch(path, {
+      method,
+      credentials: "same-origin",
+      headers: { ...extra, "X-CSRF-Token": usedToken },
+      body: payload,
+    });
+    if (r.status !== 403) break;
+    // Session may have expired (server restarted) or another tab re-created it.
+    // Re-create once (single-flight) and retry; this only re-establishes the
+    // local session, it never approves anything.
     const peek = await r.clone().json().catch(() => ({}));
-    if (peek?.code === "APPROVAL_REQUIRED" || peek?.code === "CSRF_INVALID") {
+    if (peek?.code !== "APPROVAL_REQUIRED" && peek?.code !== "CSRF_INVALID") break;
+    // If another in-flight call already refreshed the token, just retry with it.
+    if (csrfToken === usedToken) {
       csrfToken = null;
-      const token = await createSession();
-      headers["X-CSRF-Token"] = token;
-      r = await fetch(path, {
-        method,
-        credentials: "same-origin",
-        headers,
-        body: body !== undefined ? JSON.stringify(body) : undefined,
-      });
+      await createSession();
     }
   }
+  if (r === null) throw new ApiError(0, "NETWORK_ERROR", "请求未发送");
   const ct = r.headers.get("content-type") || "";
   const data = ct.includes("application/json") ? await r.json() : await r.text();
   if (!r.ok) {

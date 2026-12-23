@@ -393,7 +393,8 @@ def build_taxonomy_payload(
         "constraints": {
             "max_depth": cfg.classification.max_taxonomy_depth,
             "max_categories": cfg.classification.max_taxonomy_categories,
-            "primary_dimension_examples": ["项目", "文档类型", "主体", "主题"],
+            "primary_dimension_examples": ["资料用途", "主题", "项目", "主体", "文档类型"],
+            "goal_categories_first": "若 user_goal 明确列出目标类别，一级类别必须与其一致",
             "note": "taxonomy draft only; do not output filesystem paths",
         },
     }

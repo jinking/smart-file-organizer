@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -168,10 +169,9 @@ def analyze_task(
                 to_extract.append(f)
         to_extract.sort(key=lambda r: r["relative_path"])
 
-    for f in to_extract:
+    def _extract_one(f: dict[str, Any]) -> None:
         if store.cancel_requested(task_id):
-            store.set_task_state(task_id, TaskState.PAUSED, "CANCELLED_BY_USER")
-            return AnalyzeResult(task_id, TaskState.PAUSED.value, store.task_counts(task_id), "CANCELLED_BY_USER")
+            return
         try:
             ex = extract_file(
                 f,
@@ -196,6 +196,15 @@ def analyze_task(
             store.update_file(f["id"], status=FileStatus.ERROR.value, error=f"EXTRACT_FAILED:{reason}")
         else:
             store.update_file(f["id"], status=FileStatus.EXTRACTED.value, error=None)
+
+    extract_workers = max(1, min(int(getattr(cfg.extraction, "max_workers", 4) or 1), 16))
+    if to_extract:
+        if extract_workers == 1 or len(to_extract) == 1:
+            for f in to_extract:
+                _extract_one(f)
+        else:
+            with ThreadPoolExecutor(max_workers=extract_workers, thread_name_prefix="sfo-extract") as pool:
+                list(pool.map(_extract_one, to_extract))
 
     if store.cancel_requested(task_id):
         store.set_task_state(task_id, TaskState.PAUSED, "CANCELLED_BY_USER")
@@ -226,14 +235,13 @@ def analyze_task(
             if ex_row is not None and ex_row["extraction_status"] != ExtractionStatus.FAILED.value:
                 candidates.append(f)
 
-    for f in candidates:
+    def _profile_one(f: dict[str, Any]) -> None:
         if store.cancel_requested(task_id):
-            store.set_task_state(task_id, TaskState.PAUSED, "CANCELLED_BY_USER")
-            return AnalyzeResult(task_id, TaskState.PAUSED.value, store.task_counts(task_id), "CANCELLED_BY_USER")
+            return
         ex_row = store.get_extraction(f["id"])
         if ex_row is None:  # pragma: no cover - defensive
             store.update_file(f["id"], status=FileStatus.ERROR.value, error="EXTRACT_FAILED:missing_extraction")
-            continue
+            return
         try:
             outcome = profile_file(
                 store=store,
@@ -248,7 +256,7 @@ def analyze_task(
             store.update_file(
                 f["id"], status=FileStatus.ERROR.value, error=f"MODEL_FAILED:{exc.code}:{str(exc)[:200]}"
             )
-            continue
+            return
         except Exception as exc:  # noqa: BLE001 - single file isolation
             store.log_llm_call(
                 task_id=task_id, file_id=f["id"], kind="document_profile",
@@ -258,7 +266,7 @@ def analyze_task(
                 f["id"], status=FileStatus.ERROR.value,
                 error=f"MODEL_FAILED:internal:{type(exc).__name__}:{str(exc)[:160]}",
             )
-            continue
+            return
         store.save_profile(
             DocumentProfile(
                 file_id=f["id"],
@@ -272,6 +280,19 @@ def analyze_task(
             )
         )
         store.update_file(f["id"], status=FileStatus.PROFILED.value, error=None)
+
+    prof_workers = max(1, min(int(getattr(cfg.llm, "max_concurrency", 6) or 1), 16))
+    if candidates:
+        if prof_workers == 1 or len(candidates) == 1:
+            for f in candidates:
+                _profile_one(f)
+        else:
+            with ThreadPoolExecutor(max_workers=prof_workers, thread_name_prefix="sfo-profile") as pool:
+                list(pool.map(_profile_one, candidates))
+
+    if store.cancel_requested(task_id):
+        store.set_task_state(task_id, TaskState.PAUSED, "CANCELLED_BY_USER")
+        return AnalyzeResult(task_id, TaskState.PAUSED.value, store.task_counts(task_id), "CANCELLED_BY_USER")
 
     files = store.list_files(task_id)
     pending = any(f["status"] == FileStatus.EXTRACTED.value for f in files)

@@ -192,6 +192,9 @@ def test_t18_ocr_failure_degrades_explicitly(tmp_path):
 
 def test_t16_cancel_mid_run_and_resume_without_duplicate_calls(tmp_path):
     src, cfg, store = _setup(tmp_path)
+    # "no calls after cancel" is only exact with a single worker; in-flight
+    # parallel calls finish before the pool stops.
+    cfg.llm.max_concurrency = 1
     holder = {}
 
     def responder(payload, schema, n):
@@ -217,6 +220,9 @@ def test_t16_cancel_mid_run_and_resume_without_duplicate_calls(tmp_path):
 
 def test_t16_crash_mid_run_resumes_from_checkpoint(tmp_path):
     src, cfg, store = _setup(tmp_path)
+    # Deterministic "crash on call #2" semantics require one worker; parallel
+    # profiling is covered by test_parallel_profiling_profiles_every_file_once.
+    cfg.llm.max_concurrency = 1
 
     def crash_on_second(payload, schema, n):
         if n == 2:
@@ -241,6 +247,31 @@ def test_t16_crash_mid_run_resumes_from_checkpoint(tmp_path):
     # re-running a completed task is a no-op with no extra calls
     res3 = analyze_task(store, cfg, task["id"], provider=provider2, ocr_client=FakeOCR())
     assert res3.state == "REVIEW_READY" and len(provider2.calls) == 7
+
+
+def test_parallel_profiling_profiles_every_file_once(tmp_path):
+    src, cfg, store = _setup(tmp_path)
+    cfg.llm.max_concurrency = 4
+    cfg.extraction.max_workers = 4
+    provider = FakeProvider()
+    ocr = FakeOCR(["医疗设备采购合同 编号 HT-2026-001"])
+    before = snapshot_tree(src)
+
+    task = create_task(store, cfg, src, goal="整理医疗设备采购资料")
+    res = analyze_task(store, cfg, task["id"], provider=provider, ocr_client=ocr, consent_remote=True)
+
+    assert res.state == "REVIEW_READY"
+    assert res.counts["profiles"] == 8
+    # each profiled file is sent exactly once even under concurrency
+    ids = [c["payload"]["file_id"] for c in provider.calls if c["task"] == "document_profile"]
+    assert len(ids) == 8 and len(set(ids)) == 8
+    # per-thread SQLite connections: every profile is persisted and readable
+    files = store.list_files(task["id"])
+    profiled = [f for f in files if f["status"] == "PROFILED"]
+    assert len(profiled) == 8
+    for f in profiled:
+        assert store.get_profile(f["id"]) is not None
+    assert snapshot_tree(src) == before
 
 
 def test_empty_source_directory(tmp_path):

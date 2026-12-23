@@ -1,0 +1,22 @@
+# P5 运行命令与退出码记录（run_id=p5_20261222）
+
+所有命令工作目录：`/Users/huangjinjin/WorkBuddy/spaces/2026_12_22_11-45-07/smart-file-organizer-v1`
+
+| # | 阶段 | 命令 | exit code |
+|---|---|---|---|
+| 1 | 数据集准备（只读清点 ~/Downloads → 脱敏筛选 → 锁定标签 → dev/blind） | `.venv/bin/python scripts/p5_prepare.py --source ~/Downloads --run-id p5_20261222` | 0 |
+| 2 | 提示词/评估口径开发集冒烟迭代（p5_smoke 6 份 dev 样本） | `.venv/bin/python scripts/p5_run.py --split dev --run-id p5_smoke`（及 review_execute/evaluate） | 0（见 p5_smoke） |
+| 3 | 全量测试（提示词修订 + tests/p5 新增后） | `.venv/bin/python -m pytest -q --basetemp=.pytest_tmp/run_<ts>` | 0（199 passed, 4 deselected） |
+| 4 | dev 真实运行（分析→分类体系→归类） | `.venv/bin/python scripts/p5_run.py --split dev --run-id p5_20261222` | PENDING |
+| 5 | blind 真实运行（分析→分类体系→归类） | `.venv/bin/python scripts/p5_run.py --split blind --run-id p5_20261222` | PENDING |
+| 6 | dev 代理审核 + 隔离副本执行校验 | `.venv/bin/python scripts/p5_review_execute.py --split dev --run-id p5_20261222` | PENDING |
+| 7 | blind 代理审核 + 隔离副本执行校验 | `.venv/bin/python scripts/p5_review_execute.py --split blind --run-id p5_20261222` | PENDING |
+| 8 | 指标计算（Q-01..Q-10） | `.venv/bin/python scripts/p5_evaluate.py --run-id p5_20261222` | PENDING |
+| 9 | 报告生成 | `.venv/bin/python scripts/p5_report.py --run-id p5_20261222` | PENDING |
+| 10 | 验收自检（含隐私/密钥扫描） | `.venv/bin/python scripts/p5_verify.py --run-id p5_20261222` | PENDING |
+| 11 | 真实工作台 UI 截图（dev 数据） | `node scripts/p5_ui_shots.mjs http://127.0.0.1:8771 artifacts/acceptance/p5_20261222/screenshots <task_id> p5dev` | PENDING |
+
+说明：
+- 第 4/5 步启动后曾因提示词修订重启一次（中断时尚未产生任何 profile，`p5_run.py` 从 SQLite 断点续跑，无重复模型调用）。
+- 第 4/5 步运行期间本机休眠约 12 小时，唤醒后进程自动继续（日志中 21:32 → 09:29 的空档为休眠，不计入端到端耗时统计以外的任何指标）。
+- 评审为脚本化代理审核策略（`scripts/p5_review_execute.py`），不是金总本人点击；未对 `~/Downloads` 做任何写入，执行仅在隔离副本目录与独立目标目录内进行。

@@ -77,6 +77,7 @@ def compute_cache_key(
         "model": cfg.llm.model,
         "base_url": cfg.llm.base_url,
         "temperature": 0,
+        "reasoning_effort": getattr(cfg.llm, "reasoning_effort", ""),
         "max_output_tokens": cfg.llm.max_output_tokens,
         "input_token_budget": cfg.llm.input_token_budget,
         "privacy_policy_version": POLICY_VERSION,

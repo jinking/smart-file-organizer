@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -24,14 +25,27 @@ def _row(row: Any) -> dict[str, Any] | None:
 class Store:
     def __init__(self, db_path: str | Path) -> None:
         self.db_path = Path(db_path)
-        self.conn = connect(self.db_path)
+        # One SQLite connection per thread: analysis workers run in a thread
+        # pool and must not share a sqlite3 connection (check_same_thread).
+        self._local = threading.local()
         self.applied_migrations = migrate(self.conn)
 
+    @property
+    def conn(self):
+        conn = getattr(self._local, "conn", None)
+        if conn is None:
+            conn = connect(self.db_path)
+            self._local.conn = conn
+        return conn
+
     def close(self) -> None:
-        try:
-            self.conn.close()
-        except Exception:  # pragma: no cover - defensive
-            pass
+        conn = getattr(self._local, "conn", None)
+        if conn is not None:
+            try:
+                conn.close()
+            except Exception:  # pragma: no cover - defensive
+                pass
+            self._local.conn = None
 
     # ------------------------------------------------------------------ tasks
     def create_task(

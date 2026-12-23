@@ -33,3 +33,6 @@ frontend/dist/
 # Large or generated artifacts (acceptance summaries are kept explicitly)
 benchmarks/synthetic/**/generated/
 artifacts/**/tmp/
+
+# P5 sandbox smoke run (scratch, not part of acceptance evidence)
+artifacts/acceptance/p5_smoke/

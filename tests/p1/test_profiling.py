@@ -1,6 +1,7 @@
 """T-07 + SEC-13/14/15: sampler, privacy, evidence validation, profiler contracts."""
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 from types import SimpleNamespace
@@ -372,6 +373,8 @@ def test_cache_key_sensitive_to_prompt_schema_model_and_payload(tmp_path):
     assert compute_cache_key(**{**kw, "schema_ver": "s2"}) != k0
     cfg2 = make_cfg(tmp_path, llm={"model": "another-model"})
     assert compute_cache_key(**{**kw, "cfg": cfg2}) != k0
+    cfg_effort = copy.deepcopy(kw["cfg"]); cfg_effort.llm.reasoning_effort = "low"
+    assert compute_cache_key(**{**kw, "cfg": cfg_effort}) != k0
     # different payload (context) -> different key
     ex2 = _extraction([_seg("s1", "内容 B")])
     base2 = build_payload(file_rec, ex2, budget_tokens=2500)

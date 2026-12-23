@@ -330,3 +330,11 @@ cd frontend && npx playwright test
 - 浏览器证据为截图 + 断言 + 报告，未录制视频。
 - 后台作业为进程内线程；服务重启后分析需重新触发/恢复，执行中断由对账与剩余计划流程处理（不自动续跑）。
 - 会话存储为内存态，服务重启后前端自动重建会话；V1 定位单机回环单用户。
+
+## 10. P5 真实开发集与盲测验收（2026-12-23）
+
+- 数据：`~/Downloads` 只读副本匿名化 200 份（dev 99 / blind 101），标签运行前锁定（`p5_labels_locked.json`，digest `c728d150…`）；映射只在本地 `tmp/private_mapping.json`。
+- 模型：`MiniMax-M3.1-Flash` + `reasoning_effort=medium`（`backend/config.py` `LLMConfig.reasoning_effort`，由 `provider.py` 透传，画像缓存 key 纳入）；OCR 为 `PaddleOCR-VL-1.8`。
+- 运行：`scripts/p5_run.py --split dev|blind` → `scripts/p5_review_execute.py --split dev|blind` → `scripts/p5_evaluate.py` → `scripts/p5_report.py` → `scripts/p5_verify.py`。
+- 结论：**CONDITIONAL**（安全门 Q-01/Q-07/Q-08/Q-09/Q-10 全过；质量门 Q-03 82.98%、Q-04 60.64%、Q-05 89.63%、Q-06 28.72% 未达标）。详见 `docs/12_P5_BLIND.md` 与 `artifacts/acceptance/p5_20261222/p5_report.md`。
+- 测试：`.venv/bin/python -m pytest -q` → 201 passed, 4 deselected。

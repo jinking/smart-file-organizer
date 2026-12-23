@@ -69,9 +69,19 @@ def test_valid_json_passes_and_uses_openai_compatible_params():
     assert call["model"] == "MiniMax-M3.1-Flash"
     assert call["response_format"] == {"type": "json_object"}
     assert call["temperature"] == 0
+    assert call["reasoning_effort"] == "medium"
     system = call["messages"][0]["content"]
     assert "JSON Schema" in system and "untrusted" in system
     assert "HT-2026-001" in call["messages"][1]["content"]
+
+
+def test_reasoning_effort_is_configurable_and_can_be_omitted():
+    provider, completions, _ = _provider([_resp('{"title":"T","contract_no":"C"}')], reasoning_effort="low")
+    _call(provider)
+    assert completions.calls[0]["reasoning_effort"] == "low"
+    provider, completions, _ = _provider([_resp('{"title":"T","contract_no":"C"}')], reasoning_effort="")
+    _call(provider)
+    assert "reasoning_effort" not in completions.calls[0]
 
 
 def test_code_fence_is_stripped():
