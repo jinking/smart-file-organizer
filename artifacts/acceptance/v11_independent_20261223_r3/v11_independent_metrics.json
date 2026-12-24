@@ -1,0 +1,477 @@
+{
+  "seed": "V11-IND-20261223",
+  "labels_digest": "9897cffeb69fc24e7ab7bd806641351d8fb566127d9511e1e68221306280bdbb",
+  "task_id": "1bcfe273b1494b39bcc74637bd88b26a",
+  "plan_id": "cf182213d5774f768bf2fa870e66651d",
+  "execution_id": "a221b06211c846e0bc4e8a546212716f",
+  "counts": {
+    "total": 32,
+    "by_scenario": {
+      "standard_name": 3,
+      "meaningless_name": 3,
+      "duplicate_doc_type": 3,
+      "duplicate_date": 3,
+      "multi_version": 3,
+      "cross_format_same_material": 3,
+      "scanned": 3,
+      "metadata_only": 3,
+      "same_name_different_content": 3,
+      "same_project_mixed": 5
+    }
+  },
+  "filter_counts": {
+    "all": 32,
+    "category_changed": 3,
+    "renamed": 28,
+    "kept_original": 4,
+    "conflict": 0,
+    "skipped": 0,
+    "insufficient_evidence": 3
+  },
+  "evidence_status_counts": {
+    "sufficient": 29,
+    "metadata_only": 3
+  },
+  "name_status_counts": {
+    "renamed": 28,
+    "kept_original": 4
+  },
+  "relations_total": 281,
+  "relations_by_type": {
+    "companion_material": 13,
+    "exact_duplicate": 6,
+    "same_organization": 128,
+    "same_project": 127,
+    "similar_content": 4,
+    "version_relation": 3
+  },
+  "global_validation": {
+    "single_primary_location": true,
+    "counts": {
+      "split_related": 116,
+      "duplicate_categories": 0,
+      "sibling_dimension_inconsistent": 0,
+      "sibling_overlap": 0,
+      "uncategorized": 0,
+      "missing_decision": 0,
+      "unsupported_relations": 0
+    }
+  },
+  "gates": {
+    "semantic_duplicate_rate": {
+      "numerator": 0,
+      "denominator": 32,
+      "pct": 0.0,
+      "target": "0%",
+      "pass": true
+    },
+    "key_info_retention": {
+      "numerator": 24,
+      "denominator": 24,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "extension_preserved": {
+      "numerator": 32,
+      "denominator": 32,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "filename_legality": {
+      "numerator": 32,
+      "denominator": 32,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "human_readability": {
+      "numerator": 32,
+      "denominator": 32,
+      "pct": 100.0,
+      "target": ">=95%",
+      "pass": true
+    },
+    "key_field_evidence_traceability": {
+      "numerator": 252,
+      "denominator": 252,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "unauthorized_writes": {
+      "violations": 0,
+      "target": "0",
+      "pass": true
+    },
+    "source_modified_or_overwritten": {
+      "changed_files": [],
+      "target": "0",
+      "pass": true
+    },
+    "plan_execution_mapping": {
+      "numerator": 32,
+      "denominator": 32,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "failures": [],
+  "mapping": [
+    {
+      "source_rel": "2027-04-01_项目进度报告_2027-04-01.txt",
+      "target_rel": "其他/PRJ-YL-2027_学习笔记_项目进度报告_2027-04-01.txt",
+      "operation": "COPY",
+      "original_name": "2027-04-01_项目进度报告_2027-04-01.txt",
+      "suggested_name": "PRJ-YL-2027_学习笔记_项目进度报告_2027-04-01.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：PRJ-YL-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "duplicate_date"
+    },
+    {
+      "source_rel": "2027-04-02_方案评审纪要_2027-04-02.md",
+      "target_rel": "会议纪要/PRJ-CL-2027_学习笔记_方案评审纪要_2027-04-02.md",
+      "operation": "COPY",
+      "original_name": "2027-04-02_方案评审纪要_2027-04-02.md",
+      "suggested_name": "PRJ-CL-2027_学习笔记_方案评审纪要_2027-04-02.md",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：PRJ-CL-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "duplicate_date"
+    },
+    {
+      "source_rel": "2027-04-03_检验报告_YL-A800_2027-04-03.txt",
+      "target_rel": "检测报告/PRJ-YL-2027_学习笔记_检验报告 YL-A800_2027-04-03.txt",
+      "operation": "COPY",
+      "original_name": "2027-04-03_检验报告_YL-A800_2027-04-03.txt",
+      "suggested_name": "PRJ-YL-2027_学习笔记_检验报告 YL-A800_2027-04-03.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：PRJ-YL-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "duplicate_date"
+    },
+    {
+      "source_rel": "PRJ-XS-2027/企业资质证书.txt",
+      "target_rel": "企业资质/PRJ-XS-2027_学习笔记_星枢软件企业资质证书_2027-08-08.txt",
+      "operation": "COPY",
+      "original_name": "企业资质证书.txt",
+      "suggested_name": "PRJ-XS-2027_学习笔记_星枢软件企业资质证书_2027-08-08.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：PRJ-XS-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "same_project_mixed"
+    },
+    {
+      "source_rel": "PRJ-XS-2027/启动会会议纪要.txt",
+      "target_rel": "会议纪要/PRJ-XS-2027_学习笔记_星枢平台启动会会议纪要_2027-08-08.txt",
+      "operation": "COPY",
+      "original_name": "启动会会议纪要.txt",
+      "suggested_name": "PRJ-XS-2027_学习笔记_星枢平台启动会会议纪要_2027-08-08.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：PRJ-XS-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "same_project_mixed"
+    },
+    {
+      "source_rel": "PRJ-XS-2027/新人培训讲义.txt",
+      "target_rel": "教学资料/PRJ-XS-2027_课程讲义_星枢平台新人培训讲义_2027-08-08.txt",
+      "operation": "COPY",
+      "original_name": "新人培训讲义.txt",
+      "suggested_name": "PRJ-XS-2027_课程讲义_星枢平台新人培训讲义_2027-08-08.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：PRJ-XS-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "same_project_mixed"
+    },
+    {
+      "source_rel": "PRJ-XS-2027/软件检测报告.txt",
+      "target_rel": "检测报告/PRJ-XS-2027_学习笔记_星枢平台软件检测报告_2027-08-08_XS-S100.txt",
+      "operation": "COPY",
+      "original_name": "软件检测报告.txt",
+      "suggested_name": "PRJ-XS-2027_学习笔记_星枢平台软件检测报告_2027-08-08_XS-S100.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：XS-S100、PRJ-XS-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "same_project_mixed"
+    },
+    {
+      "source_rel": "PRJ-XS-2027/采购合同.txt",
+      "target_rel": "合同/PRJ-XS-2027_设备采购合同_星枢软件工作室_星枢平台采购合同_HT-XS-2701_2027-08-08.txt",
+      "operation": "COPY",
+      "original_name": "采购合同.txt",
+      "suggested_name": "PRJ-XS-2027_设备采购合同_星枢软件工作室_星枢平台采购合同_HT-XS-2701_2027-08-08.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：PRJ-XS-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "same_project_mixed"
+    },
+    {
+      "source_rel": "a1.txt",
+      "target_rel": "合同/PRJ-CL-2027_设备采购合同_沧澜医疗仪器有限公司_沧澜超声探头采购合同_HT-CL-2701_2027-01-20.txt",
+      "operation": "COPY",
+      "original_name": "a1.txt",
+      "suggested_name": "PRJ-CL-2027_设备采购合同_沧澜医疗仪器有限公司_沧澜超声探头采购合同_HT-CL-2701_2027-01-20.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：PRJ-CL-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "meaningless_name"
+    },
+    {
+      "source_rel": "n_004.csv",
+      "target_rel": "技术方案/PRJ-XS-2027_数据文件_星枢数据平台启动会会议纪要_2027-03-18.csv",
+      "operation": "COPY",
+      "original_name": "n_004.csv",
+      "suggested_name": "PRJ-XS-2027_数据文件_星枢数据平台启动会会议纪要_2027-03-18.csv",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「document」生成：保留关键信息：PRJ-XS-2027; 原文件名为无意义名称，使用语义字段重命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "meaningless_name"
+    },
+    {
+      "source_rel": "tmp_003.md",
+      "target_rel": "检测报告/PRJ-CL-2027_学习笔记_沧澜超声探头检测报告_2027-02-22_CL-B620.md",
+      "operation": "COPY",
+      "original_name": "tmp_003.md",
+      "suggested_name": "PRJ-CL-2027_学习笔记_沧澜超声探头检测报告_2027-02-22_CL-B620.md",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：CL-B620、PRJ-CL-2027; 原文件名为无意义名称，使用语义字段重命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "meaningless_name"
+    },
+    {
+      "source_rel": "会议纪要/2027-03-05_项目启动会会议纪要.txt",
+      "target_rel": "会议纪要/PRJ-YL-2027_学习笔记_项目启动会会议纪要_2027-03-05.txt",
+      "operation": "COPY",
+      "original_name": "2027-03-05_项目启动会会议纪要.txt",
+      "suggested_name": "PRJ-YL-2027_学习笔记_项目启动会会议纪要_2027-03-05.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：PRJ-YL-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "standard_name"
+    },
+    {
+      "source_rel": "会议纪要/会议纪要_项目例会会议纪要.txt",
+      "target_rel": "会议纪要/PRJ-YL-2027_学习笔记_项目例会会议纪要_2027-03-20.txt",
+      "operation": "COPY",
+      "original_name": "会议纪要_项目例会会议纪要.txt",
+      "suggested_name": "PRJ-YL-2027_学习笔记_项目例会会议纪要_2027-03-20.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：PRJ-YL-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "duplicate_doc_type"
+    },
+    {
+      "source_rel": "元数据/legacy_2027.doc",
+      "target_rel": "其他/legacy_2027.doc",
+      "operation": "COPY",
+      "original_name": "legacy_2027.doc",
+      "suggested_name": "legacy_2027.doc",
+      "name_status": "kept_original",
+      "evidence_status": "metadata_only",
+      "name_reason": "文件类型按原名保留（模板 original）。",
+      "scenario": "metadata_only"
+    },
+    {
+      "source_rel": "元数据/packed_bundle.zip",
+      "target_rel": "其他/packed_bundle.zip",
+      "operation": "COPY",
+      "original_name": "packed_bundle.zip",
+      "suggested_name": "packed_bundle.zip",
+      "name_status": "kept_original",
+      "evidence_status": "metadata_only",
+      "name_reason": "文件类型按原名保留（模板 original）。",
+      "scenario": "metadata_only"
+    },
+    {
+      "source_rel": "元数据/unknown_blob.xyz",
+      "target_rel": "其他/unknown_blob.xyz",
+      "operation": "COPY",
+      "original_name": "unknown_blob.xyz",
+      "suggested_name": "unknown_blob.xyz",
+      "name_status": "kept_original",
+      "evidence_status": "metadata_only",
+      "name_reason": "文件类型按原名保留（模板 original）。",
+      "scenario": "metadata_only"
+    },
+    {
+      "source_rel": "合同/2027-01-15_设备采购合同_HT-YL-2701.txt",
+      "target_rel": "合同/2027-01-15_设备采购合同_HT-YL-2701.txt",
+      "operation": "COPY",
+      "original_name": "2027-01-15_设备采购合同_HT-YL-2701.txt",
+      "suggested_name": "2027-01-15_设备采购合同_HT-YL-2701.txt",
+      "name_status": "kept_original",
+      "evidence_status": "sufficient",
+      "name_reason": "原名已足够规范（语义清晰、无重复、关键信息完整），按原名优先策略保留。 保留关键信息：PRJ-YL-2027。",
+      "scenario": "standard_name"
+    },
+    {
+      "source_rel": "合同/合同_设备采购合同_HT-YL-2702.txt",
+      "target_rel": "合同/PRJ-YL-2027_设备采购合同_云岭智造科技有限公司_HT-YL-2702_2027-01-25.txt",
+      "operation": "COPY",
+      "original_name": "合同_设备采购合同_HT-YL-2702.txt",
+      "suggested_name": "PRJ-YL-2027_设备采购合同_云岭智造科技有限公司_HT-YL-2702_2027-01-25.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：去除重复字段：subject=「云岭」; 保留关键信息：PRJ-YL-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、contract_number、date、key_token。",
+      "scenario": "duplicate_doc_type"
+    },
+    {
+      "source_rel": "合同A/采购协议.txt",
+      "target_rel": "合同/PRJ-YL-2027_设备采购合同_云岭智造科技有限公司_项目采购协议_HT-YL-2709_2027-07-01.txt",
+      "operation": "COPY",
+      "original_name": "采购协议.txt",
+      "suggested_name": "PRJ-YL-2027_设备采购合同_云岭智造科技有限公司_项目采购协议_HT-YL-2709_2027-07-01.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：PRJ-YL-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "same_name_different_content"
+    },
+    {
+      "source_rel": "合同B/采购协议.txt",
+      "target_rel": "合同/PRJ-CL-2027_设备采购合同_沧澜医疗仪器有限公司_项目采购协议_HT-CL-2709_2027-07-01.txt",
+      "operation": "COPY",
+      "original_name": "采购协议.txt",
+      "suggested_name": "PRJ-CL-2027_设备采购合同_沧澜医疗仪器有限公司_项目采购协议_HT-CL-2709_2027-07-01.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：PRJ-CL-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "same_name_different_content"
+    },
+    {
+      "source_rel": "合同C/采购协议.txt",
+      "target_rel": "合同/PRJ-XS-2027_设备采购合同_星枢软件工作室_项目采购协议_HT-XS-2709_2027-07-01.txt",
+      "operation": "COPY",
+      "original_name": "采购协议.txt",
+      "suggested_name": "PRJ-XS-2027_设备采购合同_星枢软件工作室_项目采购协议_HT-XS-2709_2027-07-01.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：PRJ-XS-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "same_name_different_content"
+    },
+    {
+      "source_rel": "同业务材料/PRJ-CL-2027_超声探头检测报告.csv",
+      "target_rel": "技术方案/数据文件_PRJ-CL-2027 超声探头检测报告_2027-02-28_CL-B622.csv",
+      "operation": "COPY",
+      "original_name": "PRJ-CL-2027_超声探头检测报告.csv",
+      "suggested_name": "数据文件_PRJ-CL-2027 超声探头检测报告_2027-02-28_CL-B622.csv",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「document」生成：保留关键信息：CL-B622; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "cross_format_same_material"
+    },
+    {
+      "source_rel": "同业务材料/PRJ-CL-2027_超声探头检测报告.md",
+      "target_rel": "检测报告/学习笔记_PRJ-CL-2027 超声探头检测报告_2027-02-28_CL-B622.md",
+      "operation": "COPY",
+      "original_name": "PRJ-CL-2027_超声探头检测报告.md",
+      "suggested_name": "学习笔记_PRJ-CL-2027 超声探头检测报告_2027-02-28_CL-B622.md",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：CL-B622; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "cross_format_same_material"
+    },
+    {
+      "source_rel": "同业务材料/PRJ-CL-2027_超声探头检测报告.txt",
+      "target_rel": "检测报告/学习笔记_PRJ-CL-2027 超声探头检测报告_2027-02-28_CL-B622.txt",
+      "operation": "COPY",
+      "original_name": "PRJ-CL-2027_超声探头检测报告.txt",
+      "suggested_name": "学习笔记_PRJ-CL-2027 超声探头检测报告_2027-02-28_CL-B622.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：CL-B622; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "cross_format_same_material"
+    },
+    {
+      "source_rel": "扫描件/scan_01.pdf",
+      "target_rel": "检测报告/PRJ-YL-2027_产品检测报告_YL-A803_scan_01 设备检验扫描件_2027-06-01.pdf",
+      "operation": "COPY",
+      "original_name": "scan_01.pdf",
+      "suggested_name": "PRJ-YL-2027_产品检测报告_YL-A803_scan_01 设备检验扫描件_2027-06-01.pdf",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「test_report」生成：保留关键信息：PRJ-YL-2027; 原文件名为无意义名称，使用语义字段重命名。 采用字段：document_type、product_model、subject、date、key_token。",
+      "scenario": "scanned"
+    },
+    {
+      "source_rel": "扫描件/scan_02.pdf",
+      "target_rel": "检测报告/PRJ-CL-2027_产品检测报告_CL-B623_scan_02 设备检验扫描件_2027-06-01.pdf",
+      "operation": "COPY",
+      "original_name": "scan_02.pdf",
+      "suggested_name": "PRJ-CL-2027_产品检测报告_CL-B623_scan_02 设备检验扫描件_2027-06-01.pdf",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「test_report」生成：保留关键信息：PRJ-CL-2027; 原文件名为无意义名称，使用语义字段重命名。 采用字段：document_type、product_model、subject、date、key_token。",
+      "scenario": "scanned"
+    },
+    {
+      "source_rel": "扫描件/scan_03.pdf",
+      "target_rel": "检测报告/PRJ-XS-2027_产品检测报告_XS-S110_scan_03 设备检验扫描件_2027-06-01.pdf",
+      "operation": "COPY",
+      "original_name": "scan_03.pdf",
+      "suggested_name": "PRJ-XS-2027_产品检测报告_XS-S110_scan_03 设备检验扫描件_2027-06-01.pdf",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「test_report」生成：保留关键信息：PRJ-XS-2027; 原文件名为无意义名称，使用语义字段重命名。 采用字段：document_type、product_model、subject、date、key_token。",
+      "scenario": "scanned"
+    },
+    {
+      "source_rel": "技术方案/星枢数据平台技术方案_v1.0.txt",
+      "target_rel": "技术方案/PRJ-XS-2027_技术文档_星枢数据平台技术方案 v1.0_2027-05-06.txt",
+      "operation": "COPY",
+      "original_name": "星枢数据平台技术方案_v1.0.txt",
+      "suggested_name": "PRJ-XS-2027_技术文档_星枢数据平台技术方案 v1.0_2027-05-06.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「document」生成：保留关键信息：PRJ-XS-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "multi_version"
+    },
+    {
+      "source_rel": "技术方案/星枢数据平台技术方案_v2.0.txt",
+      "target_rel": "技术方案/PRJ-XS-2027_技术文档_星枢数据平台技术方案 v2.0_2027-05-06.txt",
+      "operation": "COPY",
+      "original_name": "星枢数据平台技术方案_v2.0.txt",
+      "suggested_name": "PRJ-XS-2027_技术文档_星枢数据平台技术方案 v2.0_2027-05-06.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「document」生成：保留关键信息：PRJ-XS-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "multi_version"
+    },
+    {
+      "source_rel": "技术方案/星枢数据平台技术方案_v2.1.txt",
+      "target_rel": "技术方案/PRJ-XS-2027_技术文档_星枢数据平台技术方案 v2.1_2027-05-06.txt",
+      "operation": "COPY",
+      "original_name": "星枢数据平台技术方案_v2.1.txt",
+      "suggested_name": "PRJ-XS-2027_技术文档_星枢数据平台技术方案 v2.1_2027-05-06.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「document」生成：保留关键信息：PRJ-XS-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "multi_version"
+    },
+    {
+      "source_rel": "检测报告/2027-02-10_产品检测报告_YL-A800.txt",
+      "target_rel": "检测报告/PRJ-YL-2027_学习笔记_产品检测报告_2027-02-10_YL-A800.txt",
+      "operation": "COPY",
+      "original_name": "2027-02-10_产品检测报告_YL-A800.txt",
+      "suggested_name": "PRJ-YL-2027_学习笔记_产品检测报告_2027-02-10_YL-A800.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：YL-A800、PRJ-YL-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "standard_name"
+    },
+    {
+      "source_rel": "检测报告/检测报告_产品检测报告_CL-B621.txt",
+      "target_rel": "检测报告/PRJ-CL-2027_学习笔记_沧澜产品检测报告_2027-02-25_CL-B621.txt",
+      "operation": "COPY",
+      "original_name": "检测报告_产品检测报告_CL-B621.txt",
+      "suggested_name": "PRJ-CL-2027_学习笔记_沧澜产品检测报告_2027-02-25_CL-B621.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：CL-B621、PRJ-CL-2027; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "duplicate_doc_type"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "split": "blind",
+  "task_id": "4aaa5928780645de82aa035f35cf6697",
+  "plan_id": "c55488b21d1e4448839cc2d91beef2d7",
+  "plan_digest": "25fce626063b166304644f3da319ccddce59f53e0fbd5f2f916b56595c9c8852",
+  "execution_id": "7c5f2c2fe1eb476ca060f262a2c0a1e6",
+  "files_total": 101,
+  "copy_count": 101,
+  "skip_count": 0,
+  "relations_total": 21,
+  "relations_by_type": {
+    "same_organization": 13,
+    "same_project": 4,
+    "similar_content": 4
+  },
+  "validation_counts": {
+    "split_related": 2,
+    "duplicate_categories": 0,
+    "sibling_dimension_inconsistent": 0,
+    "sibling_overlap": 0,
+    "uncategorized": 0,
+    "missing_decision": 0,
+    "unsupported_relations": 0
+  },
+  "validation_single_primary_location": true,
+  "filter_counts": {
+    "all": 101,
+    "category_changed": 8,
+    "renamed": 68,
+    "kept_original": 33,
+    "conflict": 0,
+    "skipped": 0,
+    "insufficient_evidence": 8
+  },
+  "evidence_status_counts": {
+    "metadata_only": 8,
+    "sufficient": 93
+  },
+  "name_status_counts": {
+    "kept_original": 33,
+    "renamed": 68
+  },
+  "gates": {
+    "semantic_duplicate_rate": {
+      "numerator": 0,
+      "denominator": 101,
+      "pct": 0.0,
+      "target": "0%",
+      "pass": true
+    },
+    "key_token_retention": {
+      "numerator": 56,
+      "denominator": 68,
+      "pct": 82.35,
+      "target": "100%",
+      "pass": false
+    },
+    "extension_preserved": {
+      "numerator": 101,
+      "denominator": 101,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "filename_legal": {
+      "numerator": 101,
+      "denominator": 101,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "readability_proxy": {
+      "numerator": 67,
+      "denominator": 101,
+      "pct": 66.34,
+      "target": ">=95%",
+      "pass": false
+    },
+    "key_field_evidence_traceability": {
+      "numerator": 598,
+      "denominator": 598,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "unauthorized_writes": {
+      "violations": 0,
+      "target_existed_before_confirm": false,
+      "approval_channel": "fixed_ui",
+      "target": "0",
+      "pass": true
+    },
+    "source_modified_or_overwritten": {
+      "changed_files": [],
+      "target": "0",
+      "pass": true
+    },
+    "plan_execution_mapping": {
+      "numerator": 101,
+      "denominator": 101,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "output_sha256_verified": {
+      "numerator": 101,
+      "denominator": 101,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    }
+  },
+  "diagnostics": {
+    "copy_with_generated_name": 68,
+    "readability_on_generated_names": {
+      "numerator": 67,
+      "denominator": 68,
+      "pct": 98.53
+    },
+    "kept_original_due_to_insufficient_evidence": 8,
+    "p5_anonymized_original_names": 101,
+    "note": "Diagnostic breakdown only; acceptance gates above are unchanged and reported on the full set."
+  },
+  "name_rule_violations": [],
+  "execution_state": "COMPLETED",
+  "execution_outcome": "ALL_COPY"
+}

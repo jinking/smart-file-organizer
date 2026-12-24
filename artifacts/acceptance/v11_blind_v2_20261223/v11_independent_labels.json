@@ -1,0 +1,372 @@
+{
+  "seed": "V11-BLIND-V2-20261223",
+  "goal": "按业务用途与文档类型整理项目资料：合同、检测报告、企业资质、会议纪要、教学资料、技术方案、其他。",
+  "annotation": "pre-registered before run; derived from newly authored case definitions; never edited after evaluation",
+  "note": "Synthetic independent set with offline deterministic provider/OCR; not a real-model blind test.",
+  "counts": {
+    "total": 32,
+    "by_scenario": {
+      "standard_name": 3,
+      "meaningless_name": 3,
+      "duplicate_doc_type": 3,
+      "duplicate_date": 3,
+      "multi_version": 3,
+      "cross_format_same_material": 3,
+      "scanned": 3,
+      "metadata_only": 3,
+      "same_name_different_content": 3,
+      "same_project_mixed": 5
+    }
+  },
+  "files": [
+    {
+      "relative_path": "合同/2028-03-11_精密件采购合同_HT-BC-2801.txt",
+      "scenario": "standard_name",
+      "sha256": "8f96335e65c2e50fafa2b3264529eef353fe30b67e60731bd22f0f2bb365d0d6",
+      "must_keep": [
+        "HT-BC-2801"
+      ],
+      "forbid": [
+        "合同_合同"
+      ],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "检测报告/2028-04-12_设备检验报告_BC-M900.txt",
+      "scenario": "standard_name",
+      "sha256": "af584adf09434b938841632af9c4410b12cf6d7648d03493adec860d88019c38",
+      "must_keep": [
+        "BC-M900"
+      ],
+      "forbid": [
+        "检测报告_检测报告"
+      ],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "会议纪要/2028-05-13_质量复盘会议纪要.txt",
+      "scenario": "standard_name",
+      "sha256": "0ceb9dc5dd4d5f8de71c2f77ab786bc898bb76075342043c3dc2e680e7ff3326",
+      "must_keep": [
+        "质量复盘"
+      ],
+      "forbid": [
+        "会议纪要_会议纪要"
+      ],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "zz01.txt",
+      "scenario": "meaningless_name",
+      "sha256": "8f29125612aba01226316b05e73c459e44b21d638f12bfd942fd03eb90ed9ae3",
+      "must_keep": [
+        "HT-HX-2802"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "dump_88.md",
+      "scenario": "meaningless_name",
+      "sha256": "9e0879c690e21c6b9863aca7a1fb4fc79d9326752288a1c015852792f2d97839",
+      "must_keep": [
+        "HX-R310"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "q_09.csv",
+      "scenario": "meaningless_name",
+      "sha256": "1efa5ef13a3f6380c6a52b8f9b9092bf2fadfd3b083e537d6b9b8edd9ba4624b",
+      "must_keep": [
+        "岚图实验室"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "合同/合同_精密件采购合同_HT-BC-2803.txt",
+      "scenario": "duplicate_doc_type",
+      "sha256": "cc30c189240dfdb5bfad24251a8247729b5a05753ae533524fb6789ff78eeb7e",
+      "must_keep": [
+        "HT-BC-2803"
+      ],
+      "forbid": [
+        "合同_合同"
+      ],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "检测报告/检测报告_试剂检验报告_HX-R311.txt",
+      "scenario": "duplicate_doc_type",
+      "sha256": "ce25e59474e63544d40df594381c7061b15e86825e4fce6a501cfeeb01039d6f",
+      "must_keep": [
+        "HX-R311"
+      ],
+      "forbid": [
+        "检测报告_检测报告"
+      ],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "会议纪要/会议纪要_季度评审会议纪要.txt",
+      "scenario": "duplicate_doc_type",
+      "sha256": "3f245393e42446f2ae721e023b64b527de406f695118cd1c06553258d6c85093",
+      "must_keep": [
+        "季度评审"
+      ],
+      "forbid": [
+        "会议纪要_会议纪要"
+      ],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "2028-06-01_产线进度报告_2028-06-01.txt",
+      "scenario": "duplicate_date",
+      "sha256": "6d54a4cafc0c8aa1bd2f920bb3e0c9729949cdd12aeb1a92ff859b114b0ef5cd",
+      "must_keep": [],
+      "forbid": [],
+      "date_once": "2028-06-01",
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "2028-06-02_合规评审纪要_2028-06-02.txt",
+      "scenario": "duplicate_date",
+      "sha256": "adc76b873a2b39d23cf3cd3709238415e8789504d2c8ec02de65b0248b939cc5",
+      "must_keep": [],
+      "forbid": [],
+      "date_once": "2028-06-02",
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "2028-06-03_检验报告 BC-M901_2028-06-03.txt",
+      "scenario": "duplicate_date",
+      "sha256": "da0ad8c8d1c9cbebf292177d4e3d9ab3d70d02c001fc05e9b043fb875cb3ae51",
+      "must_keep": [
+        "BC-M901"
+      ],
+      "forbid": [],
+      "date_once": "2028-06-03",
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "技术方案/岚图数据架构方案_Release1.txt",
+      "scenario": "multi_version",
+      "sha256": "d20e77ad1f5a144513da5cdb872bf6dbd1703e65507e7c64f15387c229111895",
+      "must_keep": [
+        "Release1"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "技术方案/岚图数据架构方案_Release2.txt",
+      "scenario": "multi_version",
+      "sha256": "86af90544deaf8d66bb143c00f6dbe1f55508cc2c8ad5124a0ee78f793eaaf57",
+      "must_keep": [
+        "Release2"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "技术方案/岚图数据架构方案_Release3.txt",
+      "scenario": "multi_version",
+      "sha256": "86fcde99d5662402c022fbdc79cee38742a9f8e475e32d68d5e795b749e92bc9",
+      "must_keep": [
+        "Release3"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "同业务材料/HXS-2802_试剂检验报告.txt",
+      "scenario": "cross_format_same_material",
+      "sha256": "c80c439b9a101cd85a6f1db23a4d530eb2b559f2b0302cb4cba85f780405939d",
+      "must_keep": [
+        "HX-R312"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "同业务材料/HXS-2802_试剂检验报告.md",
+      "scenario": "cross_format_same_material",
+      "sha256": "c80c439b9a101cd85a6f1db23a4d530eb2b559f2b0302cb4cba85f780405939d",
+      "must_keep": [
+        "HX-R312"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "同业务材料/HXS-2802_试剂检验报告.csv",
+      "scenario": "cross_format_same_material",
+      "sha256": "c80c439b9a101cd85a6f1db23a4d530eb2b559f2b0302cb4cba85f780405939d",
+      "must_keep": [
+        "HX-R312"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "扫描件/sheet_1.pdf",
+      "scenario": "scanned",
+      "sha256": "a69544b4e4f632ed403c72c9d4f5bacd7d94a539f02936d5c39aecb725d9d6e1",
+      "must_keep": [
+        "BC-M902"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "扫描件/sheet_2.pdf",
+      "scenario": "scanned",
+      "sha256": "a69544b4e4f632ed403c72c9d4f5bacd7d94a539f02936d5c39aecb725d9d6e1",
+      "must_keep": [
+        "HX-R313"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "扫描件/sheet_3.pdf",
+      "scenario": "scanned",
+      "sha256": "a69544b4e4f632ed403c72c9d4f5bacd7d94a539f02936d5c39aecb725d9d6e1",
+      "must_keep": [
+        "LT-D78"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "元数据/legacy_2028.doc",
+      "scenario": "metadata_only",
+      "sha256": "b856fdcd46e28b1b0bfa901040f76e5a6917a54b459fd4b48ea280e8c8460dff",
+      "must_keep": [],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "metadata_only"
+    },
+    {
+      "relative_path": "元数据/opaque_blob.dat",
+      "scenario": "metadata_only",
+      "sha256": "cd6816b77f68d70001fc3eaa4d42bdd67cb5973b3151cc5292ecc02a3daac6ab",
+      "must_keep": [],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "metadata_only"
+    },
+    {
+      "relative_path": "元数据/material_pack.zip",
+      "scenario": "metadata_only",
+      "sha256": "69c3e2d292402f36f501845fd354a800b3aab3d2240d39ed248a5bdafb63b0c4",
+      "must_keep": [],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "metadata_only"
+    },
+    {
+      "relative_path": "North/框架协议.txt",
+      "scenario": "same_name_different_content",
+      "sha256": "5861cb4d1991347d3fa1fb5ceb5cd3ad98548cd559e4d80e3205bff344b1b69a",
+      "must_keep": [
+        "HT-BC-2809"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "South/框架协议.txt",
+      "scenario": "same_name_different_content",
+      "sha256": "bfd88c88d87ae57df4df99a0720ad0447a0aa9c4e9f96fa21a8ab510f6df13e0",
+      "must_keep": [
+        "HT-HX-2809"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "West/框架协议.txt",
+      "scenario": "same_name_different_content",
+      "sha256": "71e6e5e07f886e0474972fbed584b29fbca924885d1b440777519b402dc40079",
+      "must_keep": [
+        "HT-LT-2809"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "LTD-2803/采购合同.txt",
+      "scenario": "same_project_mixed",
+      "sha256": "86aad3ae3472fd7fe48b225b2fe2018f31a3e8e497234a00a2a211ef10b1481a",
+      "must_keep": [
+        "HT-LT-2801"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "LTD-2803/项目启动会纪要.txt",
+      "scenario": "same_project_mixed",
+      "sha256": "3d027d9b9a0271d078720f5e9ecd5411df1ef47e754a8f4f0ec4836023d7948d",
+      "must_keep": [],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "LTD-2803/软件检验报告.txt",
+      "scenario": "same_project_mixed",
+      "sha256": "26287b620adad6db44242392b7f54b5f0bc2c8d0bbaba4363d536834f004d4e5",
+      "must_keep": [
+        "LT-D77"
+      ],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "LTD-2803/企业资质证书.txt",
+      "scenario": "same_project_mixed",
+      "sha256": "a04f3ce5737c764761fe72e555bcdfbc689e84b93c3454ab8f0ff702e1fceb5e",
+      "must_keep": [],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    },
+    {
+      "relative_path": "LTD-2803/操作培训讲义.txt",
+      "scenario": "same_project_mixed",
+      "sha256": "97a4c5ba554c041d9bfdc7540c975de5e08dee8bb6f2f306e84d817650ba63f5",
+      "must_keep": [],
+      "forbid": [],
+      "date_once": null,
+      "expected_evidence": "sufficient"
+    }
+  ],
+  "labels_digest": "bbeebb84ae26a241862d666f36fa78a7f38122c25a8575215b615d8cf67d99fa"
+}

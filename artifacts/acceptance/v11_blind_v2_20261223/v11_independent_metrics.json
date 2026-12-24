@@ -1,0 +1,481 @@
+{
+  "seed": "V11-BLIND-V2-20261223",
+  "labels_digest": "bbeebb84ae26a241862d666f36fa78a7f38122c25a8575215b615d8cf67d99fa",
+  "task_id": "7cbd24820f734b40938411a652a16830",
+  "plan_id": "472db8003f4a4661b63114f6b97faf2b",
+  "execution_id": "8975872f01794a329a8dc3f27654ca1c",
+  "counts": {
+    "total": 32,
+    "by_scenario": {
+      "standard_name": 3,
+      "meaningless_name": 3,
+      "duplicate_doc_type": 3,
+      "duplicate_date": 3,
+      "multi_version": 3,
+      "cross_format_same_material": 3,
+      "scanned": 3,
+      "metadata_only": 3,
+      "same_name_different_content": 3,
+      "same_project_mixed": 5
+    }
+  },
+  "filter_counts": {
+    "all": 32,
+    "category_changed": 3,
+    "renamed": 29,
+    "kept_original": 3,
+    "conflict": 0,
+    "skipped": 0,
+    "insufficient_evidence": 3
+  },
+  "evidence_status_counts": {
+    "sufficient": 29,
+    "metadata_only": 3
+  },
+  "name_status_counts": {
+    "renamed": 29,
+    "kept_original": 3
+  },
+  "relations_total": 277,
+  "relations_by_type": {
+    "companion_material": 13,
+    "exact_duplicate": 6,
+    "same_organization": 128,
+    "same_project": 130
+  },
+  "global_validation": {
+    "single_primary_location": true,
+    "counts": {
+      "split_related": 119,
+      "duplicate_categories": 0,
+      "sibling_dimension_inconsistent": 0,
+      "sibling_overlap": 0,
+      "uncategorized": 0,
+      "missing_decision": 0,
+      "unsupported_relations": 0
+    }
+  },
+  "gates": {
+    "semantic_duplicate_rate": {
+      "numerator": 0,
+      "denominator": 32,
+      "pct": 0.0,
+      "target": "0%",
+      "pass": true
+    },
+    "key_info_retention": {
+      "numerator": 24,
+      "denominator": 24,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "extension_preserved": {
+      "numerator": 32,
+      "denominator": 32,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "filename_legality": {
+      "numerator": 32,
+      "denominator": 32,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "human_readability": {
+      "numerator": 31,
+      "denominator": 32,
+      "pct": 96.88,
+      "target": ">=95%",
+      "pass": true
+    },
+    "key_field_evidence_traceability": {
+      "numerator": 252,
+      "denominator": 252,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    },
+    "unauthorized_writes": {
+      "violations": 0,
+      "target": "0",
+      "pass": true
+    },
+    "source_modified_or_overwritten": {
+      "changed_files": [],
+      "target": "0",
+      "pass": true
+    },
+    "plan_execution_mapping": {
+      "numerator": 32,
+      "denominator": 32,
+      "pct": 100.0,
+      "target": "100%",
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "failures": [
+    {
+      "rel": "dump_88.md",
+      "gate": "readability",
+      "target": "HXS-2802_学习笔记_海汐试剂检验报告_2028-04-22_HX-R310_dump_88.md"
+    }
+  ],
+  "mapping": [
+    {
+      "source_rel": "2028-06-01_产线进度报告_2028-06-01.txt",
+      "target_rel": "其他/BCP-2801_学习笔记_产线进度报告_2028-06-01.txt",
+      "operation": "COPY",
+      "original_name": "2028-06-01_产线进度报告_2028-06-01.txt",
+      "suggested_name": "BCP-2801_学习笔记_产线进度报告_2028-06-01.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：BCP-2801; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "duplicate_date"
+    },
+    {
+      "source_rel": "2028-06-02_合规评审纪要_2028-06-02.txt",
+      "target_rel": "会议纪要/BCP-2801_学习笔记_合规评审纪要_2028-06-02.txt",
+      "operation": "COPY",
+      "original_name": "2028-06-02_合规评审纪要_2028-06-02.txt",
+      "suggested_name": "BCP-2801_学习笔记_合规评审纪要_2028-06-02.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：BCP-2801; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "duplicate_date"
+    },
+    {
+      "source_rel": "2028-06-03_检验报告 BC-M901_2028-06-03.txt",
+      "target_rel": "检测报告/BCP-2801_学习笔记_检验报告 BC-M901_2028-06-03.txt",
+      "operation": "COPY",
+      "original_name": "2028-06-03_检验报告 BC-M901_2028-06-03.txt",
+      "suggested_name": "BCP-2801_学习笔记_检验报告 BC-M901_2028-06-03.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：BCP-2801; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "duplicate_date"
+    },
+    {
+      "source_rel": "LTD-2803/企业资质证书.txt",
+      "target_rel": "企业资质/LTD-2803_学习笔记_岚图企业资质证书_2028-10-08.txt",
+      "operation": "COPY",
+      "original_name": "企业资质证书.txt",
+      "suggested_name": "LTD-2803_学习笔记_岚图企业资质证书_2028-10-08.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：LTD-2803; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "same_project_mixed"
+    },
+    {
+      "source_rel": "LTD-2803/操作培训讲义.txt",
+      "target_rel": "教学资料/LTD-2803_课程讲义_岚图操作培训讲义_2028-10-08.txt",
+      "operation": "COPY",
+      "original_name": "操作培训讲义.txt",
+      "suggested_name": "LTD-2803_课程讲义_岚图操作培训讲义_2028-10-08.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：LTD-2803; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "same_project_mixed"
+    },
+    {
+      "source_rel": "LTD-2803/软件检验报告.txt",
+      "target_rel": "检测报告/LTD-2803_学习笔记_岚图平台软件检验报告_2028-10-08_LT-D77.txt",
+      "operation": "COPY",
+      "original_name": "软件检验报告.txt",
+      "suggested_name": "LTD-2803_学习笔记_岚图平台软件检验报告_2028-10-08_LT-D77.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：LT-D77、LTD-2803; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "same_project_mixed"
+    },
+    {
+      "source_rel": "LTD-2803/采购合同.txt",
+      "target_rel": "合同/LTD-2803_设备采购合同_岚图数字实验室_岚图平台采购合同_HT-LT-2801_2028-10-08.txt",
+      "operation": "COPY",
+      "original_name": "采购合同.txt",
+      "suggested_name": "LTD-2803_设备采购合同_岚图数字实验室_岚图平台采购合同_HT-LT-2801_2028-10-08.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：LTD-2803; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "same_project_mixed"
+    },
+    {
+      "source_rel": "LTD-2803/项目启动会纪要.txt",
+      "target_rel": "会议纪要/LTD-2803_学习笔记_岚图平台启动会纪要_2028-10-08.txt",
+      "operation": "COPY",
+      "original_name": "项目启动会纪要.txt",
+      "suggested_name": "LTD-2803_学习笔记_岚图平台启动会纪要_2028-10-08.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：LTD-2803; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "same_project_mixed"
+    },
+    {
+      "source_rel": "North/框架协议.txt",
+      "target_rel": "合同/BCP-2801_设备采购合同_北辰精工集团_项目框架协议_HT-BC-2809_2028-09-01.txt",
+      "operation": "COPY",
+      "original_name": "框架协议.txt",
+      "suggested_name": "BCP-2801_设备采购合同_北辰精工集团_项目框架协议_HT-BC-2809_2028-09-01.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：BCP-2801; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "same_name_different_content"
+    },
+    {
+      "source_rel": "South/框架协议.txt",
+      "target_rel": "合同/HXS-2802_设备采购合同_海汐生物科技_项目框架协议_HT-HX-2809_2028-09-01.txt",
+      "operation": "COPY",
+      "original_name": "框架协议.txt",
+      "suggested_name": "HXS-2802_设备采购合同_海汐生物科技_项目框架协议_HT-HX-2809_2028-09-01.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：HXS-2802; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "same_name_different_content"
+    },
+    {
+      "source_rel": "West/框架协议.txt",
+      "target_rel": "合同/LTD-2803_设备采购合同_岚图数字实验室_项目框架协议_HT-LT-2809_2028-09-01.txt",
+      "operation": "COPY",
+      "original_name": "框架协议.txt",
+      "suggested_name": "LTD-2803_设备采购合同_岚图数字实验室_项目框架协议_HT-LT-2809_2028-09-01.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：LTD-2803; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "same_name_different_content"
+    },
+    {
+      "source_rel": "dump_88.md",
+      "target_rel": "检测报告/HXS-2802_学习笔记_海汐试剂检验报告_2028-04-22_HX-R310_dump_88.md",
+      "operation": "COPY",
+      "original_name": "dump_88.md",
+      "suggested_name": "HXS-2802_学习笔记_海汐试剂检验报告_2028-04-22_HX-R310_dump_88.md",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：HX-R310、dump_88、HXS-2802; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "meaningless_name"
+    },
+    {
+      "source_rel": "q_09.csv",
+      "target_rel": "技术方案/LTD-2803_数据文件_岚图实验室例会会议纪要_2028-05-23.csv",
+      "operation": "COPY",
+      "original_name": "q_09.csv",
+      "suggested_name": "LTD-2803_数据文件_岚图实验室例会会议纪要_2028-05-23.csv",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「document」生成：保留关键信息：LTD-2803; 原文件名为无意义名称，使用语义字段重命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "meaningless_name"
+    },
+    {
+      "source_rel": "zz01.txt",
+      "target_rel": "合同/HXS-2802_设备采购合同_海汐生物科技_海汐试剂采购合同_HT-HX-2802_2028-03-21.txt",
+      "operation": "COPY",
+      "original_name": "zz01.txt",
+      "suggested_name": "HXS-2802_设备采购合同_海汐生物科技_海汐试剂采购合同_HT-HX-2802_2028-03-21.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：HXS-2802; 原文件名为无意义名称，使用语义字段重命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "meaningless_name"
+    },
+    {
+      "source_rel": "会议纪要/2028-05-13_质量复盘会议纪要.txt",
+      "target_rel": "会议纪要/HXS-2802_学习笔记_质量复盘会议纪要_2028-05-13.txt",
+      "operation": "COPY",
+      "original_name": "2028-05-13_质量复盘会议纪要.txt",
+      "suggested_name": "HXS-2802_学习笔记_质量复盘会议纪要_2028-05-13.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：HXS-2802; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "standard_name"
+    },
+    {
+      "source_rel": "会议纪要/会议纪要_季度评审会议纪要.txt",
+      "target_rel": "会议纪要/LTD-2803_学习笔记_季度评审会议纪要_2028-05-25.txt",
+      "operation": "COPY",
+      "original_name": "会议纪要_季度评审会议纪要.txt",
+      "suggested_name": "LTD-2803_学习笔记_季度评审会议纪要_2028-05-25.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：LTD-2803; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "duplicate_doc_type"
+    },
+    {
+      "source_rel": "元数据/legacy_2028.doc",
+      "target_rel": "其他/legacy_2028.doc",
+      "operation": "COPY",
+      "original_name": "legacy_2028.doc",
+      "suggested_name": "legacy_2028.doc",
+      "name_status": "kept_original",
+      "evidence_status": "metadata_only",
+      "name_reason": "文件类型按原名保留（模板 original）。",
+      "scenario": "metadata_only"
+    },
+    {
+      "source_rel": "元数据/material_pack.zip",
+      "target_rel": "其他/material_pack.zip",
+      "operation": "COPY",
+      "original_name": "material_pack.zip",
+      "suggested_name": "material_pack.zip",
+      "name_status": "kept_original",
+      "evidence_status": "metadata_only",
+      "name_reason": "文件类型按原名保留（模板 original）。",
+      "scenario": "metadata_only"
+    },
+    {
+      "source_rel": "元数据/opaque_blob.dat",
+      "target_rel": "其他/opaque_blob.dat",
+      "operation": "COPY",
+      "original_name": "opaque_blob.dat",
+      "suggested_name": "opaque_blob.dat",
+      "name_status": "kept_original",
+      "evidence_status": "metadata_only",
+      "name_reason": "文件类型按原名保留（模板 original）。",
+      "scenario": "metadata_only"
+    },
+    {
+      "source_rel": "合同/2028-03-11_精密件采购合同_HT-BC-2801.txt",
+      "target_rel": "合同/BCP-2801_设备采购合同_北辰精工集团_精密件采购合同_HT-BC-2801_2028-03-11.txt",
+      "operation": "COPY",
+      "original_name": "2028-03-11_精密件采购合同_HT-BC-2801.txt",
+      "suggested_name": "BCP-2801_设备采购合同_北辰精工集团_精密件采购合同_HT-BC-2801_2028-03-11.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：BCP-2801; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "standard_name"
+    },
+    {
+      "source_rel": "合同/合同_精密件采购合同_HT-BC-2803.txt",
+      "target_rel": "合同/BCP-2801_设备采购合同_北辰精工集团_北辰精密件采购合同_HT-BC-2803_2028-03-25.txt",
+      "operation": "COPY",
+      "original_name": "合同_精密件采购合同_HT-BC-2803.txt",
+      "suggested_name": "BCP-2801_设备采购合同_北辰精工集团_北辰精密件采购合同_HT-BC-2803_2028-03-25.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「contract」生成：保留关键信息：BCP-2801; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、organization、subject、contract_number、date、key_token。",
+      "scenario": "duplicate_doc_type"
+    },
+    {
+      "source_rel": "同业务材料/HXS-2802_试剂检验报告.csv",
+      "target_rel": "技术方案/数据文件_HXS-2802 试剂检验报告_2028-04-28_HX-R312.csv",
+      "operation": "COPY",
+      "original_name": "HXS-2802_试剂检验报告.csv",
+      "suggested_name": "数据文件_HXS-2802 试剂检验报告_2028-04-28_HX-R312.csv",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「document」生成：保留关键信息：HX-R312; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "cross_format_same_material"
+    },
+    {
+      "source_rel": "同业务材料/HXS-2802_试剂检验报告.md",
+      "target_rel": "检测报告/学习笔记_HXS-2802 试剂检验报告_2028-04-28_HX-R312.md",
+      "operation": "COPY",
+      "original_name": "HXS-2802_试剂检验报告.md",
+      "suggested_name": "学习笔记_HXS-2802 试剂检验报告_2028-04-28_HX-R312.md",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：HX-R312; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "cross_format_same_material"
+    },
+    {
+      "source_rel": "同业务材料/HXS-2802_试剂检验报告.txt",
+      "target_rel": "检测报告/学习笔记_HXS-2802 试剂检验报告_2028-04-28_HX-R312.txt",
+      "operation": "COPY",
+      "original_name": "HXS-2802_试剂检验报告.txt",
+      "suggested_name": "学习笔记_HXS-2802 试剂检验报告_2028-04-28_HX-R312.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：HX-R312; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "cross_format_same_material"
+    },
+    {
+      "source_rel": "扫描件/sheet_1.pdf",
+      "target_rel": "检测报告/BCP-2801_产品检测报告_BC-M902_sheet_1 检验扫描件_2028-08-01.pdf",
+      "operation": "COPY",
+      "original_name": "sheet_1.pdf",
+      "suggested_name": "BCP-2801_产品检测报告_BC-M902_sheet_1 检验扫描件_2028-08-01.pdf",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「test_report」生成：保留关键信息：BCP-2801; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、product_model、subject、date、key_token。",
+      "scenario": "scanned"
+    },
+    {
+      "source_rel": "扫描件/sheet_2.pdf",
+      "target_rel": "检测报告/HXS-2802_产品检测报告_HX-R313_sheet_2 检验扫描件_2028-08-01.pdf",
+      "operation": "COPY",
+      "original_name": "sheet_2.pdf",
+      "suggested_name": "HXS-2802_产品检测报告_HX-R313_sheet_2 检验扫描件_2028-08-01.pdf",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「test_report」生成：保留关键信息：HXS-2802; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、product_model、subject、date、key_token。",
+      "scenario": "scanned"
+    },
+    {
+      "source_rel": "扫描件/sheet_3.pdf",
+      "target_rel": "检测报告/LTD-2803_产品检测报告_LT-D78_sheet_3 检验扫描件_2028-08-01.pdf",
+      "operation": "COPY",
+      "original_name": "sheet_3.pdf",
+      "suggested_name": "LTD-2803_产品检测报告_LT-D78_sheet_3 检验扫描件_2028-08-01.pdf",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「test_report」生成：保留关键信息：LTD-2803; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、product_model、subject、date、key_token。",
+      "scenario": "scanned"
+    },
+    {
+      "source_rel": "技术方案/岚图数据架构方案_Release1.txt",
+      "target_rel": "技术方案/LTD-2803_技术文档_岚图数据架构方案 Release1_2028-07-06.txt",
+      "operation": "COPY",
+      "original_name": "岚图数据架构方案_Release1.txt",
+      "suggested_name": "LTD-2803_技术文档_岚图数据架构方案 Release1_2028-07-06.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「document」生成：保留关键信息：LTD-2803; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "multi_version"
+    },
+    {
+      "source_rel": "技术方案/岚图数据架构方案_Release2.txt",
+      "target_rel": "技术方案/LTD-2803_技术文档_岚图数据架构方案 Release2_2028-07-06.txt",
+      "operation": "COPY",
+      "original_name": "岚图数据架构方案_Release2.txt",
+      "suggested_name": "LTD-2803_技术文档_岚图数据架构方案 Release2_2028-07-06.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「document」生成：保留关键信息：LTD-2803; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "multi_version"
+    },
+    {
+      "source_rel": "技术方案/岚图数据架构方案_Release3.txt",
+      "target_rel": "技术方案/LTD-2803_技术文档_岚图数据架构方案 Release3_2028-07-06.txt",
+      "operation": "COPY",
+      "original_name": "岚图数据架构方案_Release3.txt",
+      "suggested_name": "LTD-2803_技术文档_岚图数据架构方案 Release3_2028-07-06.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「document」生成：保留关键信息：LTD-2803; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "multi_version"
+    },
+    {
+      "source_rel": "检测报告/2028-04-12_设备检验报告_BC-M900.txt",
+      "target_rel": "检测报告/BCP-2801_学习笔记_设备检验报告_2028-04-12_BC-M900.txt",
+      "operation": "COPY",
+      "original_name": "2028-04-12_设备检验报告_BC-M900.txt",
+      "suggested_name": "BCP-2801_学习笔记_设备检验报告_2028-04-12_BC-M900.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：BC-M900、BCP-2801; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "standard_name"
+    },
+    {
+      "source_rel": "检测报告/检测报告_试剂检验报告_HX-R311.txt",
+      "target_rel": "检测报告/HXS-2802_学习笔记_海汐试剂检验报告_2028-04-25_HX-R311.txt",
+      "operation": "COPY",
+      "original_name": "检测报告_试剂检验报告_HX-R311.txt",
+      "suggested_name": "HXS-2802_学习笔记_海汐试剂检验报告_2028-04-25_HX-R311.txt",
+      "name_status": "renamed",
+      "evidence_status": "sufficient",
+      "name_reason": "按模板「teaching」生成：保留关键信息：HX-R311、HXS-2802; 原名缺少类型/关键信息或存在重复，使用更规范的语义命名。 采用字段：document_type、subject、date、key_token。",
+      "scenario": "duplicate_doc_type"
+    }
+  ]
+}
