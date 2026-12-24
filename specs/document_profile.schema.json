@@ -172,7 +172,10 @@
             "type": "string",
             "enum": [
               "TEXT_SEGMENT",
-              "METADATA"
+              "OCR",
+              "METADATA",
+              "FILENAME_INFERENCE",
+              "USER_CONFIRMATION"
             ]
           },
           "source_ref": {
@@ -186,6 +189,12 @@
           "locator": {
             "type": "string",
             "minLength": 1
+          },
+          "file_id": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -205,6 +214,33 @@
       "items": {
         "type": "string"
       }
+    },
+    "file_format": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "business_category": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "content_parsed": {
+      "type": "boolean"
+    },
+    "extraction_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "field_sources": {
+      "type": "object"
+    },
+    "source_file": {
+      "type": "object"
     }
   },
   "required": [

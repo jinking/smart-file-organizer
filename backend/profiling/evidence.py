@@ -29,6 +29,8 @@ ALLOWED_FIELDS = {
     "dates.expiry_date", "identifiers", "identifiers.document_number",
     "identifiers.contract_number", "version", "keywords", "basis", "evidence",
     "needs_review", "review_reasons",
+    # V1.1 semantic separation fields
+    "file_format", "business_category", "content_parsed", "field_sources", "source_file",
 }
 
 # Leaf names models commonly use for nested fields; normalized to canonical paths.
@@ -152,14 +154,15 @@ def validate_profile(
     for ev in data.get("evidence", []) or []:
         raw_field = str(ev.get("field", ""))
         field_name = FIELD_ALIASES.get(raw_field, raw_field)
-        source = ev.get("source")
+        source = str(ev.get("source") or "")
         source_ref = str(ev.get("source_ref", ""))
         quote = str(ev.get("quote", ""))
         locator = str(ev.get("locator", ""))
         reason: str | None = None
+        actual_source = source
         if field_name not in ALLOWED_FIELDS:
             reason = "UNKNOWN_FIELD"
-        elif source == "TEXT_SEGMENT":
+        elif source in ("TEXT_SEGMENT", "OCR"):
             if meta_only or not seg_map:
                 reason = "TEXT_EVIDENCE_NOT_ALLOWED"
             elif source_ref not in seg_map:
@@ -167,11 +170,17 @@ def validate_profile(
             else:
                 seg = seg_map[source_ref]
                 qn = normalize(quote)
+                method = str(seg.get("source_method") or "").lower()
+                is_ocr_seg = "ocr" in method or "paddle" in method or "image" in method
                 if not qn or qn not in normalize(seg.get("text", "")):
                     reason = "QUOTE_NOT_FOUND"
                 elif normalize(locator) != normalize(seg.get("locator", "")):
                     reason = "LOCATOR_MISMATCH"
-        elif source == "METADATA":
+                elif source == "OCR" and not is_ocr_seg:
+                    reason = "OCR_SOURCE_MISMATCH"
+                else:
+                    actual_source = "OCR" if is_ocr_seg else "TEXT_SEGMENT"
+        elif source in ("METADATA", "FILENAME_INFERENCE"):
             # accept both "original_name" and "metadata.original_name" references
             meta_ref = source_ref[len("metadata."):] if source_ref.startswith("metadata.") else source_ref
             if meta_ref not in metadata:
@@ -184,6 +193,15 @@ def validate_profile(
                     reason = "QUOTE_NOT_FOUND"
                 elif normalize(locator) not in (normalize(meta_ref), normalize(f"metadata.{meta_ref}")):
                     reason = "LOCATOR_MISMATCH"
+                else:
+                    # A reference to original_name is filename inference, not generic metadata.
+                    if meta_ref == "original_name":
+                        actual_source = "FILENAME_INFERENCE"
+                    else:
+                        actual_source = "METADATA"
+        elif source == "USER_CONFIRMATION":
+            # user confirmation is server-recorded only; model output cannot claim it.
+            reason = "USER_CONFIRMATION_NOT_ALLOWED"
         else:
             reason = "UNKNOWN_SOURCE"
 
@@ -194,10 +212,11 @@ def validate_profile(
             valid_evidence.append(
                 {
                     "field": field_name,
-                    "source": source,
+                    "source": actual_source,
                     "source_ref": source_ref,
                     "quote": quote,
                     "locator": locator,
+                    "file_id": file_id,
                 }
             )
 
@@ -322,14 +341,18 @@ def enforce_key_field_traceability(
         if field == "document_type":
             meta_ev = _meta_evidence(field, "detected_type", metadata)
             if meta_ev is not None:
+                meta_ev["source"] = "METADATA"
+                meta_ev["file_id"] = data.get("file_id")
                 evidence.append(meta_ev)
                 added.append({"field": field, "source": "METADATA:detected_type"})
                 continue
         if field == "title":
             meta_ev = _meta_evidence(field, "original_name", metadata)
             if meta_ev is not None:
+                meta_ev["source"] = "FILENAME_INFERENCE"
+                meta_ev["file_id"] = data.get("file_id")
                 evidence.append(meta_ev)
-                added.append({"field": field, "source": "METADATA:original_name"})
+                added.append({"field": field, "source": "FILENAME_INFERENCE:original_name"})
                 continue
         data[field] = None
         cleared.append(field)

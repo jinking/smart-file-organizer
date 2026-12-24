@@ -128,13 +128,15 @@ def build_payload(
         text = clean(seg.get("text", ""))
         if not text.strip():
             continue
-        segments.append(
-            {
-                "segment_id": seg["segment_id"],
-                "locator": seg["locator"],
-                "text": text,
-            }
-        )
+        item = {
+            "segment_id": seg["segment_id"],
+            "locator": seg["locator"],
+            "text": text,
+        }
+        # Preserve extraction method so validate_profile can distinguish OCR evidence.
+        if seg.get("source_method"):
+            item["source_method"] = seg["source_method"]
+        segments.append(item)
 
     original_chars = sum(len(s["text"]) for s in segments)
     total_tokens = sum(estimate_tokens(s["text"]) for s in segments)

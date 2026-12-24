@@ -168,7 +168,10 @@ def test_evidence_valid_profile_passes_untouched():
         prof, file_id="f1", segments=payload["segments"], metadata=payload["metadata"],
         extraction_status="SUCCESS",
     )
-    assert out["evidence"] == prof["evidence"]
+    # V1.1: every valid evidence item is preserved and server-attached with file_id
+    stripped = [{k: v for k, v in e.items() if k != "file_id"} for e in out["evidence"]]
+    assert stripped == prof["evidence"]
+    assert all(e.get("file_id") == "f1" for e in out["evidence"])
     assert ev.invalid == [] and out["needs_review"] is False
     assert out["identifiers"]["contract_number"] == "HT-2026-001"
 
@@ -213,7 +216,9 @@ def test_evidence_metadata_only_rejects_text_and_adjusts_basis():
     )
     assert out["basis"] == "METADATA"
     assert "BASIS_ADJUSTED_TO_METADATA" in out["review_reasons"]
-    assert all(e["source"] == "METADATA" for e in out["evidence"])
+    # V1.1: metadata-only evidence may only come from METADATA or FILENAME_INFERENCE
+    assert all(e["source"] in ("METADATA", "FILENAME_INFERENCE") for e in out["evidence"])
+    assert any(e["source"] == "FILENAME_INFERENCE" for e in out["evidence"])
     assert any(i["reason"] == "TEXT_EVIDENCE_NOT_ALLOWED" for i in ev.invalid)
 
 

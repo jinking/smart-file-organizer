@@ -21,6 +21,7 @@ from backend.profiling.evidence import (
 from backend.profiling.privacy import POLICY_VERSION
 from backend.profiling.prompts import load_prompt
 from backend.profiling.sampler import SAMPLER_VERSION, PayloadBundle, build_payload
+from backend.profiling.semantics import SEMANTIC_POLICY_VERSION, enrich_profile_semantics
 
 PROFILE_TASK = "document_profile"
 SCHEMA_PATH = Path(__file__).resolve().parents[2] / "specs" / "document_profile.schema.json"
@@ -89,6 +90,7 @@ def compute_cache_key(
         "privacy_policy_version": POLICY_VERSION,
         "deterministic_rule_version": RULE_VERSION,
         "trace_policy_version": TRACE_POLICY_VERSION,
+        "semantic_policy_version": SEMANTIC_POLICY_VERSION,
     }
     canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
@@ -236,6 +238,14 @@ def profile_file(
         segments=bundle.payload["segments"],
         metadata=bundle.payload["metadata"],
     )
+    semantic = enrich_profile_semantics(
+        validated,
+        file_rec=file_rec,
+        extraction=extraction,
+        segments=bundle.payload["segments"],
+        metadata=bundle.payload["metadata"],
+        deterministic_meta=deterministic_meta,
+    )
     usage = resp.usage or {}
     meta = {
         "task": PROFILE_TASK,
@@ -250,6 +260,7 @@ def profile_file(
         "evidence_validation": ev.to_dict(),
         "deterministic_type": deterministic_meta,
         "traceability": trace,
+        "semantics": semantic,
         "usage": usage,
         "latency_s": resp.latency_s,
         "attempts": resp.attempts,
