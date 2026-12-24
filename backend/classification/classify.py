@@ -33,6 +33,7 @@ from backend.classification.deterministic import (
 from backend.classification.errors import ClassificationError
 from backend.classification.features import tokenize
 from backend.classification.normalize import NormalizedLabels, normalize_profile_labels
+from backend.classification.relations import refresh_task_relations
 from backend.config import AppConfig
 from backend.domain.models import new_id
 from backend.llm.provider import LLMError, LLMProvider, build_llm_provider
@@ -1045,6 +1046,8 @@ def classify_task(
     )
     changed += collisions["changed"]
     decisions = store.list_decisions(task_id, taxonomy_row["id"])
+    # V1.1: evidence-backed cross-file relations + global classification validation.
+    rel_out = refresh_task_relations(store, task_id, persist=True)
     new_revision = int(task["revision"])
     if changed:
         new_revision = store.bump_task_revision(task_id, phase="REVIEW")
@@ -1058,6 +1061,8 @@ def classify_task(
         "model_used": [m for m in model_names if m],
         "llm": store.llm_call_stats(task_id),
         "names": collisions["names"],
+        "relations": (rel_out.get("validation") or {}).get("relations") or {"total": len(rel_out["relations"]), "by_type": {}},
+        "global_validation": rel_out.get("validation"),
     }
 
 

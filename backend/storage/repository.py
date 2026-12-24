@@ -1008,6 +1008,92 @@ class Store:
         self.conn.execute(f"UPDATE execution_items SET {cols} WHERE id = ?", [*fields.values(), item_id])
         self.conn.commit()
 
+    # --------------------------------------------------- relations / validation
+    def replace_file_relations(self, task_id: str, taxonomy_version: int, relations: list[dict[str, Any]]) -> int:
+        """Replace all discovered relations for a task atomically (app DB only)."""
+        self.conn.execute("DELETE FROM file_relations WHERE task_id = ?", (task_id,))
+        for rel in relations:
+            self.conn.execute(
+                """INSERT OR REPLACE INTO file_relations
+                   (id, task_id, taxonomy_version, relation_type, file_a, file_b, fingerprint,
+                    summary, evidence_json, detail_json, created_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    rel["id"],
+                    task_id,
+                    int(taxonomy_version),
+                    rel["relation_type"],
+                    rel["file_a"],
+                    rel["file_b"],
+                    rel["fingerprint"],
+                    rel.get("summary") or "",
+                    json.dumps(rel.get("evidence") or [], ensure_ascii=False),
+                    json.dumps(rel.get("detail") or {}, ensure_ascii=False),
+                    rel.get("created_at") or utc_now(),
+                ),
+            )
+        self.conn.commit()
+        return len(relations)
+
+    def list_file_relations(self, task_id: str, file_id: str | None = None) -> list[dict[str, Any]]:
+        if file_id:
+            rows = self.conn.execute(
+                "SELECT * FROM file_relations WHERE task_id = ? AND (file_a = ? OR file_b = ?) ORDER BY relation_type, file_a, file_b",
+                (task_id, file_id, file_id),
+            ).fetchall()
+        else:
+            rows = self.conn.execute(
+                "SELECT * FROM file_relations WHERE task_id = ? ORDER BY relation_type, file_a, file_b",
+                (task_id,),
+            ).fetchall()
+        out = []
+        for r in rows:
+            d = dict(r)
+            out.append(
+                {
+                    "id": d["id"],
+                    "task_id": d["task_id"],
+                    "taxonomy_version": d["taxonomy_version"],
+                    "relation_type": d["relation_type"],
+                    "file_a": d["file_a"],
+                    "file_b": d["file_b"],
+                    "files": [d["file_a"], d["file_b"]],
+                    "fingerprint": d["fingerprint"],
+                    "summary": d["summary"],
+                    "evidence": json.loads(d["evidence_json"] or "[]"),
+                    "detail": json.loads(d["detail_json"] or "{}"),
+                    "created_at": d["created_at"],
+                }
+            )
+        return out
+
+    def save_global_validation(self, task_id: str, taxonomy_id: str, payload: dict[str, Any], taxonomy_version: int = 0) -> str:
+        vid = new_id()
+        self.conn.execute(
+            """INSERT INTO global_validations (id, task_id, taxonomy_id, taxonomy_version, payload_json, created_at)
+               VALUES (?, ?, ?, ?, ?, ?)""",
+            (vid, task_id, taxonomy_id, int(taxonomy_version), json.dumps(payload, ensure_ascii=False), utc_now()),
+        )
+        self.conn.commit()
+        return vid
+
+    def latest_global_validation(self, task_id: str) -> dict[str, Any] | None:
+        row = self.conn.execute(
+            "SELECT * FROM global_validations WHERE task_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1",
+            (task_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        d = dict(row)
+        return {
+            "id": d["id"],
+            "task_id": d["task_id"],
+            "taxonomy_id": d["taxonomy_id"],
+            "taxonomy_version": d["taxonomy_version"],
+            "payload": json.loads(d["payload_json"] or "{}"),
+            "created_at": d["created_at"],
+        }
+
     # ------------------------------------------------------------------ counts
     def task_counts(self, task_id: str) -> dict[str, Any]:
         files = self.list_files(task_id)
