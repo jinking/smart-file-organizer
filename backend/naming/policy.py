@@ -14,18 +14,28 @@ ALLOWED_FIELDS = (
     "date",
     "document_type",
     "title",
+    "subject",
     "organization",
     "document_number",
+    "contract_number",
+    "project",
     "product_model",
+    "version",
     "original_name",
 )
 
+# V1.1 templates are deterministic field lists.  Redundant fields (a document
+# type already present in the subject, a date already in the title, an
+# organisation already in the folder path, ...) are removed at render time by
+# backend.naming.naming, never by the model.  Key fields (numbers, models,
+# versions, project) are never dropped by deduplication or length fitting.
 DEFAULT_TEMPLATES: dict[str, list[str]] = {
-    "document": ["date", "document_type", "title"],
-    "contract": ["date", "document_type", "organization", "document_number"],
-    "test_report": ["date", "document_type", "product_model"],
-    "qualification": ["organization", "document_type"],
-    "meeting_minutes": ["date", "document_type", "title"],
+    "document": ["document_type", "subject", "date"],
+    "contract": ["document_type", "organization", "subject", "contract_number", "date"],
+    "test_report": ["document_type", "product_model", "subject", "date"],
+    "qualification": ["organization", "document_type", "subject"],
+    "meeting_minutes": ["document_type", "subject", "date"],
+    "teaching": ["document_type", "subject", "version", "date"],
     "original": ["original_name"],
 }
 
@@ -197,4 +207,12 @@ def select_template_key(policy: dict[str, Any], profile: dict[str, Any] | None, 
         return pick("qualification")
     if any(k in dt for k in ("会议纪要", "会议记录", "纪要")):
         return pick("meeting_minutes")
+    if any(
+        k in dt
+        for k in (
+            "试卷", "试题", "习题", "真题", "练习题", "讲义", "学案", "教案", "教材",
+            "课程标准", "知识地图", "教程", "学习笔记", "课件", "复习资料", "学习资料",
+        )
+    ):
+        return pick("teaching")
     return pick("document")

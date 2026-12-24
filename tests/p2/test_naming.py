@@ -95,8 +95,8 @@ def test_template_selection_and_rendering() -> None:
     )
     r = suggest_base_name(original_name="设备采购合同.docx", profile=contract, policy=policy)
     assert r["template"] == "contract"
-    assert r["fields_used"] == ["date", "document_type", "organization", "document_number"]
-    assert r["name"] == "2026-12-01_医疗设备采购合同_上海明远医疗设备有限公司_HT-2026-001.docx"
+    assert r["fields_used"] == ["document_type", "organization", "contract_number", "date"]
+    assert r["name"] == "医疗设备采购合同_上海明远医疗设备有限公司_HT-2026-001_2026-12-01.docx"
 
     # missing date is omitted, no placeholder and no fabricated value
     contract_no_date = make_profile(**dict(contract, dates={"issue_date": None, "signed_date": None, "expiry_date": None}))
@@ -112,7 +112,7 @@ def test_template_selection_and_rendering() -> None:
     )
     r3 = suggest_base_name(original_name="scan.pdf", profile=report, policy=policy)
     assert r3["template"] == "test_report"
-    assert r3["name"] == "2026-11-05_产品检测报告_XH-9000.pdf"
+    assert r3["name"] == "产品检测报告_XH-9000_2026-11-05.pdf"
 
     qual = make_profile(
         "x",
@@ -131,7 +131,8 @@ def test_template_selection_and_rendering() -> None:
     )
     r5 = suggest_base_name(original_name="notes.txt", profile=minutes, policy=policy)
     assert r5["template"] == "meeting_minutes"
-    assert r5["name"] == "2026-12-01_会议纪要_项目启动会会议纪要.txt"
+    # title already contains the document type and date stays at the end (V1.1 template)
+    assert r5["name"] == "会议纪要_项目启动会_2026-12-01.txt"
 
     # ordinary document: date omitted when missing
     doc = make_profile("x", document_type="普通文档", title="", dates={"issue_date": None, "signed_date": None, "expiry_date": None})
@@ -164,6 +165,7 @@ def test_illegal_chars_in_fields_are_sanitized_and_extension_kept() -> None:
     assert r["name"].endswith(".pdf")
     for ch in '/:*?"<>|':
         assert ch not in r["name"]
+    assert r["name"] == "采购_合同_2026_年度_计划_2026-01-02.pdf"
     assert "采购_合同" in r["name"]
 
 
@@ -184,9 +186,9 @@ def test_resolve_names_collision_stable_suffix_and_unicode() -> None:
     res = resolve_names(entries, policy=policy)
     by_id = {r["file_id"]: r for r in res}
     # sorted by relative_path: f1 keeps base, f2 -> _02, f3 -> _03
-    assert by_id["f1"]["name"] == "2026-12-01_医疗设备采购合同_星河公司_HT-1.pdf"
-    assert by_id["f2"]["name"] == "2026-12-01_医疗设备采购合同_星河公司_HT-1_02.pdf"
-    assert by_id["f3"]["name"] == "2026-12-01_医疗设备采购合同_星河公司_HT-1_03.pdf"
+    assert by_id["f1"]["name"] == "医疗设备采购合同_星河公司_HT-1_2026-12-01.pdf"
+    assert by_id["f2"]["name"] == "医疗设备采购合同_星河公司_HT-1_2026-12-01_02.pdf"
+    assert by_id["f3"]["name"] == "医疗设备采购合同_星河公司_HT-1_2026-12-01_03.pdf"
     assert by_id["f2"]["collision"] and by_id["f2"]["renamed"]
     assert by_id["f3"]["renamed"]
     # preview consistency: same inputs -> same output

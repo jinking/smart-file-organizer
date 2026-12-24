@@ -1,8 +1,17 @@
-"""Deterministic naming engine (P2, T-12).
+"""Deterministic naming engine (P2 T-12, upgraded in V1.1).
 
 The model only provides structured profile fields; templates are field lists
-from a whitelist and are rendered by plain string joining. Missing fields are
-omitted, never fabricated. Filesystem mtime is never used as a date.
+from a whitelist and are rendered by plain string joining.  V1.1 adds:
+
+- semantic field deduplication (inside the name and against the folder path);
+- detection of document type / date / subject already present in the title;
+- original-name preference when the existing filename is already standard;
+- preservation of key business tokens (numbers, models, projects, versions);
+- evidence-sufficiency guard (METADATA-only / no content evidence keeps original);
+- a deterministic naming quality evaluator used by tests and the review UI.
+
+Filesystem mtime is never used as a date.  Missing fields are omitted, never
+fabricated.  User overrides always take priority over automatic suggestions.
 """
 from __future__ import annotations
 
@@ -28,8 +37,42 @@ _WINDOWS_RESERVED = {"CON", "PRN", "AUX", "NUL"} | {f"COM{i}" for i in range(1, 
     f"LPT{i}" for i in range(1, 10)
 }
 _DATE_RE = re.compile(r"(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})\s*日?")
+_DATE_ANY_RE = re.compile(r"\d{4}\s*[-/.年]\s*\d{1,2}\s*[-/.月]\s*\d{1,2}\s*日?")
 _WS = re.compile(r"\s+")
 _UNDERSCORES = re.compile(r"_{2,}")
+_PUNCT_RE = re.compile(r"[\s_\-—–·•,，、.。/\\:：;；'\"“”‘’()（）\[\]【】{}<>《》]+")
+_EDGE_PUNCT = re.compile(r"^[\s_\-—–·•,，、.。/\\:：;；()（）\[\]【】]+|[\s_\-—–·•,，、.。/\\:：;；()（）\[\]【】]+$")
+
+# Key business fields are never removed by deduplication or length fitting.
+KEY_FIELDS = {"document_number", "contract_number", "product_model", "version", "project"}
+_NON_KEY_TEXT_FIELDS = {"document_type", "subject", "title", "organization", "date"}
+
+_GENERIC_WORDS = {
+    "产品", "文档", "文件", "报告", "合同", "扫描件", "资料", "附件", "正文", "内容",
+    "材料", "通用", "图片", "图像", "副本", "拷贝", "新建", "未命名", "无标题",
+    "测试", "测试文档", "示例", "示例文档", "样本", "样本文档", "临时", "临时文件",
+    "待定", "未知", "其他", "杂项", "归档",
+}
+_DOC_TYPE_PREFIXES = (
+    "产品", "企业", "公司", "单位", "普通", "通用", "项目", "年度", "季度", "月度",
+    "正式", "标准", "电子", "综合", "日常", "一般",
+)
+_GENERIC_NAME_RE = re.compile(
+    r"^(?:"
+    r"img|dsc|dscn|dcim|pxl|screenshot|screen[ _-]?shot|scan|scanned|document|doc|file|"
+    r"photo|image|picture|pic|mmexport|wx_camera_|微信图片|微信截图|图片|截图|扫描件|扫描|"
+    r"新建|未命名|无标题|资料|副本|copy|untitled|new"
+    r")[-_ ]?\d*$",
+    re.IGNORECASE,
+)
+_RANDOM_ID_RE = re.compile(r"^[a-z]{1,3}[-_]?\d{2,10}$", re.IGNORECASE)
+_HEX_RE = re.compile(r"^[0-9a-f]{12,}$", re.IGNORECASE)
+_COPY_SUFFIX_RE = re.compile(r"(?:\s*\(\d+\)|[-_ ]?副本(?:\s*\d+)?|[-_ ]?copy(?:\s*\d+)?)$", re.IGNORECASE)
+_CODE_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9])([A-Za-z]{1,8}[-_/]?\d{2,}(?:[-_/][A-Za-z0-9]{1,8})*)(?![A-Za-z0-9])"
+)
+_VERSION_TOKEN_RE = re.compile(r"(?i)(?<![A-Za-z0-9])v\d+(?:\.\d+){0,3}(?![A-Za-z0-9])")
+_CN_VERSION_RE = re.compile(r"第[一二三四五六七八九十\d]+版")
 
 
 def split_name(name: str) -> tuple[str, str]:
@@ -76,7 +119,7 @@ def fit_filename(stem: str, extension: str, max_len: int) -> str:
     allowed = max_len - len(extension)
     s = stem
     if len(s) > allowed:
-        s = s[:allowed].rstrip(" .")
+        s = s[:allowed].rstrip(" ._")
     if not s:
         s = "file"
     return s + extension
@@ -94,6 +137,133 @@ def format_date(value: Any) -> str | None:
         return None
 
 
+def _norm(text: Any) -> str:
+    t = unicodedata.normalize("NFKC", str(text or "")).casefold()
+    return _PUNCT_RE.sub("", t)
+
+
+def _remove_ci(text: str, needle: str) -> str:
+    if not needle:
+        return text
+    return re.sub(re.escape(needle), " ", text, flags=re.IGNORECASE)
+
+
+def is_generic_stem(stem: str) -> bool:
+    """True for meaningless / camera / copy / anonymised names that carry no business meaning."""
+    raw = unicodedata.normalize("NFKC", str(stem or "")).strip()
+    if not raw:
+        return True
+    t = _COPY_SUFFIX_RE.sub("", raw).strip(" ._-()（）")
+    if not t:
+        return True
+    low = t.casefold()
+    core = _norm(t)
+    if not core:
+        return True
+    if re.fullmatch(r"[\d\s._-]+", t):
+        return True
+    if _HEX_RE.match(core) or re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", low):
+        return True
+    if _GENERIC_NAME_RE.match(t):
+        return True
+    if _RANDOM_ID_RE.match(t) and len(t) <= 8:
+        return True
+    if "微信图片" in t or "screenshot" in low or "屏幕截图" in t:
+        return True
+    return False
+
+
+def extract_key_tokens(
+    profile: dict[str, Any] | None,
+    original_stem: str = "",
+    title: str = "",
+) -> list[str]:
+    """Business-critical tokens that a suggested name must not lose.
+
+    Explicit profile identifiers / models / version are always included.  Code
+    patterns are only mined from a meaningful original stem or title, never
+    from generic anonymous names like d0002.
+    """
+    tokens: list[str] = []
+
+    def add(value: Any) -> None:
+        if not isinstance(value, str):
+            return
+        raw = value.strip()
+        if not raw:
+            return
+        safe = sanitize_component(raw, max_len=48, fallback="")
+        if not safe:
+            return
+        ns = _norm(safe)
+        if len(ns) < 3:
+            return
+        if any(_norm(x) == ns for x in tokens):
+            return
+        tokens.append(safe)
+
+    p = profile or {}
+    ids = p.get("identifiers") or {}
+    add(ids.get("contract_number"))
+    add(ids.get("document_number"))
+    ents = p.get("entities") or {}
+    for m in ents.get("models") or []:
+        add(m)
+    for prod in ents.get("products") or []:
+        s = str(prod or "")
+        if re.search(r"\d", s) and re.search(r"[A-Za-z]", s):
+            add(s)
+    add(p.get("version"))
+
+    sources: list[str] = []
+    if original_stem and not is_generic_stem(original_stem):
+        sources.append(original_stem)
+    if title and not is_generic_stem(str(title)):
+        sources.append(str(title))
+    for source in sources:
+        for m in _CODE_TOKEN_RE.finditer(source):
+            add(m.group(1))
+        for m in _VERSION_TOKEN_RE.finditer(source):
+            add(m.group(0))
+        for m in _CN_VERSION_RE.finditer(source):
+            add(m.group(0))
+    # Remove tokens that are only a date representation.
+    return [t for t in tokens if not _DATE_RE.fullmatch(t.strip())]
+
+
+def derive_subject(
+    title: str | None,
+    document_type: str | None,
+    date: str | None,
+    organizations: list[str] | None = None,
+) -> str | None:
+    """Extract the subject from a title by removing embedded type/date/org."""
+    if not isinstance(title, str) or not title.strip():
+        return None
+    t = unicodedata.normalize("NFKC", title).strip()
+    t = _DATE_ANY_RE.sub(" ", t)
+    if isinstance(document_type, str) and document_type.strip():
+        t = _remove_ci(t, document_type.strip())
+    for org in organizations or []:
+        if isinstance(org, str) and len(org.strip()) >= 3:
+            t = _remove_ci(t, org.strip())
+    t = _EDGE_PUNCT.sub("", t)
+    t = _WS.sub(" ", t).strip()
+    t = t.strip(" ._-")
+    if not t:
+        return None
+    tn = _norm(t)
+    if len(tn) < 2:
+        return None
+    if _norm(document_type) and tn == _norm(document_type):
+        return None
+    if tn in {_norm(w) for w in _GENERIC_WORDS}:
+        return None
+    if date and tn == _norm(date):
+        return None
+    return t
+
+
 def field_values(profile: dict[str, Any] | None, original_name: str) -> dict[str, str | None]:
     """Extract whitelist field values from the profile; missing values stay None."""
     stem, _ext = split_name(original_name)
@@ -101,9 +271,13 @@ def field_values(profile: dict[str, Any] | None, original_name: str) -> dict[str
         "date": None,
         "document_type": None,
         "title": None,
+        "subject": None,
         "organization": None,
         "document_number": None,
+        "contract_number": None,
+        "project": None,
         "product_model": None,
+        "version": None,
         "original_name": stem,
     }
     if not profile:
@@ -116,16 +290,422 @@ def field_values(profile: dict[str, Any] | None, original_name: str) -> dict[str
     title = profile.get("title")
     values["title"] = title.strip() if isinstance(title, str) and title.strip() else None
     ents = profile.get("entities") or {}
-    orgs = ents.get("organizations") or []
-    values["organization"] = orgs[0].strip() if orgs and isinstance(orgs[0], str) and orgs[0].strip() else None
+    orgs = [o.strip() for o in (ents.get("organizations") or []) if isinstance(o, str) and o.strip()]
+    values["organization"] = orgs[0] if orgs else None
     ids = profile.get("identifiers") or {}
     num = ids.get("contract_number") or ids.get("document_number")
     values["document_number"] = num.strip() if isinstance(num, str) and num.strip() else None
+    cnum = ids.get("contract_number")
+    values["contract_number"] = cnum.strip() if isinstance(cnum, str) and cnum.strip() else None
+    projects = ents.get("projects") or []
+    prj = projects[0].strip() if projects and isinstance(projects[0], str) and projects[0].strip() else None
+    values["project"] = prj
     models = ents.get("models") or []
     products = ents.get("products") or []
     pm = (models[0] if models else None) or (products[0] if products else None)
     values["product_model"] = pm.strip() if isinstance(pm, str) and pm.strip() else None
+    ver = profile.get("version")
+    values["version"] = ver.strip() if isinstance(ver, str) and ver.strip() else None
+    values["subject"] = derive_subject(values["title"], values["document_type"], values["date"], orgs)
     return values
+
+
+def has_sufficient_content_evidence(profile: dict[str, Any] | None) -> bool:
+    """Renaming requires evidence from content/OCR/user confirmation, never metadata alone."""
+    if not profile:
+        return False
+    basis = str(profile.get("basis") or "")
+    if basis == "METADATA":
+        return False
+    for ev in profile.get("evidence") or []:
+        if isinstance(ev, dict) and str(ev.get("source") or "") in ("TEXT_SEGMENT", "OCR", "USER_CONFIRMATION"):
+            return True
+    return False
+
+
+def _folder_segments(folder: str | None) -> list[str]:
+    return [s for s in str(folder or "").replace("\\", "/").split("/") if s.strip()]
+
+
+def _dedupe_parts(
+    parts: list[tuple[str, str]],
+    folder_segments: list[str],
+    removed: list[dict[str, Any]],
+) -> list[tuple[str, str, str]]:
+    """Remove redundant fields: folder duplicates first, then cross-field duplicates."""
+    result: list[tuple[str, str, str]] = []
+    folder_norms = [(fs, _norm(fs)) for fs in folder_segments]
+    for field, raw in parts:
+        val = sanitize_component(str(raw or ""), max_len=120, fallback="")
+        if not val:
+            continue
+        nv = _norm(val)
+        if not nv:
+            continue
+        is_key = field in KEY_FIELDS
+        if not is_key:
+            hit = next((fs for fs, nf in folder_norms if nf and (nv == nf or (len(nv) >= 2 and nv in nf))), None)
+            if hit is not None:
+                removed.append({"field": field, "value": val, "reason": "folder_duplicate", "against": hit})
+                continue
+        skip = False
+        kept: list[tuple[str, str, str]] = []
+        for rf, rv, rn in result:
+            r_is_key = rf in KEY_FIELDS
+            if nv == rn:
+                if is_key and not r_is_key:
+                    removed.append({"field": rf, "value": rv, "reason": "semantic_duplicate", "against": val})
+                    continue
+                removed.append({"field": field, "value": val, "reason": "semantic_duplicate", "against": rv})
+                skip = True
+                break
+            if len(nv) >= 2 and nv in rn:
+                if is_key and not r_is_key:
+                    # Key field (version/number/model) is embedded in a longer title/subject:
+                    # keep the key field and strip only the duplicate substring from the text.
+                    trimmed = _remove_ci(rv, val).strip(" ._-·,，、|_｜:：")
+                    if trimmed and _norm(trimmed) != rn:
+                        removed.append({"field": rf, "value": rv, "reason": "semantic_duplicate_trimmed", "against": val})
+                        kept.append((rf, trimmed, _norm(trimmed)))
+                    else:
+                        removed.append({"field": rf, "value": rv, "reason": "semantic_duplicate", "against": val})
+                    continue
+                removed.append({"field": field, "value": val, "reason": "semantic_duplicate", "against": rv})
+                skip = True
+                break
+            if len(rn) >= 2 and rn in nv:
+                if r_is_key or is_key:
+                    removed.append({"field": field, "value": val, "reason": "semantic_duplicate", "against": rv})
+                    skip = True
+                    break
+                # existing shorter non-key value is subsumed by the longer new value
+                removed.append({"field": rf, "value": rv, "reason": "semantic_duplicate", "against": val})
+                continue
+            kept.append((rf, rv, rn))
+        if skip:
+            continue
+        result = kept + [(field, val, nv)]
+    return result
+
+
+def _critical_key_tokens(profile: dict[str, Any] | None, key_tokens: list[str]) -> list[str]:
+    """Business-critical identifiers: project/contract numbers, models, versions."""
+    p = profile or {}
+    ids = p.get("identifiers") or {}
+    ents = p.get("entities") or {}
+    raw = [
+        ids.get("project_number"),
+        ids.get("contract_number"),
+        ids.get("document_number"),
+        p.get("version"),
+        *(ents.get("models") or []),
+    ]
+    out: list[str] = []
+    for val in raw:
+        if val and str(val) not in out:
+            out.append(str(val))
+    for tok in key_tokens:
+        if (
+            _CODE_TOKEN_RE.fullmatch(tok)
+            or _VERSION_TOKEN_RE.fullmatch(tok)
+            or _CN_VERSION_RE.fullmatch(tok)
+        ) and tok not in out:
+            out.append(tok)
+    return out
+
+
+def _append_missing_tokens(parts: list[tuple[str, str, str]], key_tokens: list[str]) -> list[str]:
+    added: list[str] = []
+    stem_norm = _norm("".join(v for _, v, _ in parts))
+    for tok in key_tokens:
+        nt = _norm(tok)
+        if nt and nt not in stem_norm:
+            safe = sanitize_component(tok, max_len=48, fallback="")
+            if safe:
+                parts.append(("key_token", safe, _norm(safe)))
+                stem_norm += _norm(safe)
+                added.append(safe)
+    return added
+
+
+def _render_within_limit(
+    parts: list[tuple[str, str, str]],
+    separator: str,
+    allowed_stem: int,
+    removed: list[dict[str, Any]],
+) -> list[tuple[str, str, str]]:
+    """Shorten/fit the stem without dropping key fields or the extension."""
+    parts = list(parts)
+    while parts:
+        joined = separator.join(v for _, v, _ in parts)
+        if len(joined) <= allowed_stem:
+            break
+        overflow = len(joined) - allowed_stem
+        text_idx = [i for i, (f, _v, _n) in enumerate(parts) if f in ("subject", "title")]
+        if text_idx:
+            i = max(text_idx, key=lambda idx: len(parts[idx][1]))
+            f, v, n = parts[i]
+            new_len = len(v) - overflow
+            if new_len >= 2:
+                trimmed = v[:new_len].rstrip(" ._-·,，、")
+                if trimmed:
+                    parts[i] = (f, trimmed, _norm(trimmed))
+                    continue
+            removed.append({"field": f, "value": v, "reason": "length_trim"})
+            parts.pop(i)
+            continue
+        droppable = [
+            i for i, (f, _v, _n) in enumerate(parts) if f not in KEY_FIELDS and f not in ("document_type", "key_token")
+        ]
+        if droppable:
+            i = droppable[-1]
+            removed.append({"field": parts[i][0], "value": parts[i][1], "reason": "length_trim"})
+            parts.pop(i)
+            continue
+        break
+    return parts
+
+
+def evaluate_name_quality(
+    name: str,
+    *,
+    original_name: str | None = None,
+    profile: dict[str, Any] | None = None,
+    folder: str = "",
+    key_tokens: list[str] | None = None,
+    max_len: int = 120,
+) -> dict[str, Any]:
+    """Deterministic quality report for a filename (0-100, no opaque confidence).
+
+    Metrics map directly to the V1.1 acceptance gates: legality, extension
+    preservation, semantic duplicate count, folder duplication, key-token
+    retention and human readability.
+    """
+    raw = str(name or "")
+    orig_stem = split_name(original_name or raw)[0]
+    orig_ext = split_name(original_name or raw)[1]
+    stem, ext = split_name(raw)
+    illegal = any(ch in ILLEGAL_CHARS or ord(ch) < 32 or ord(ch) == 127 for ch in raw)
+    extension_preserved = (original_name is None) or (ext.casefold() == orig_ext.casefold()) or (orig_ext == "" and ext == "")
+    # Split on field separators only: spaces inside titles/models ("ChatGPT 3.5", "GPT Image 2")
+    # belong to one semantic unit, not separate duplicated fields.
+    parts = [p for p in re.split(r"[_·\u00b7]+", stem) if p.strip()]
+    norm_parts = [_norm(p) for p in parts]
+
+    def _semantic_unit(norm: str) -> bool:
+        return len(norm) >= 2 and bool(re.search(r"[\w\u4e00-\u9fff]", norm, re.UNICODE))
+
+    def _is_semantic_duplicate(a: str, b: str) -> bool:
+        if not (_semantic_unit(a) and _semantic_unit(b)):
+            return False
+        if a == b:
+            return True
+        short, long = (a, b) if len(a) <= len(b) else (b, a)
+        if len(short) < 2:
+            return False
+        # Repeated identical words within one segment (e.g. 合同/合同:合同 -> 合同合同合同)
+        if long.count(short) >= 2:
+            return True
+        if len(short) < 4 or len(short) / len(long) < 0.6:
+            return False
+        # Identifier prefix + numeric/suffix model (e.g. GPT / GPT-4o) are distinct key tokens.
+        if long.startswith(short) and re.match(r"^(?:\d|[a-z]*\d)", long[len(short):], re.IGNORECASE):
+            return False
+        return short in long
+
+    duplicates: list[list[str]] = []
+    for i in range(len(parts)):
+        for j in range(i + 1, len(parts)):
+            if _is_semantic_duplicate(norm_parts[i], norm_parts[j]):
+                duplicates.append([parts[i], parts[j]])
+    folder_dups: list[list[str]] = []
+    for p, np in zip(parts, norm_parts):
+        for fs in _folder_segments(folder):
+            nf = _norm(fs)
+            if nf and np and (np == nf or (len(np) >= 2 and np in nf)):
+                folder_dups.append([p, fs])
+                break
+    tokens = key_tokens if key_tokens is not None else extract_key_tokens(profile or {}, orig_stem, str((profile or {}).get("title") or ""))
+    stem_norm = _norm(stem)
+    missing_tokens = [t for t in tokens if _norm(t) and _norm(t) not in stem_norm]
+    doc_type = str((profile or {}).get("document_type") or "")
+    has_doc_type = _doc_type_present(doc_type, stem_norm)
+    generic = is_generic_stem(stem)
+    meaningful = [
+        p for p in parts
+        if len(_norm(p)) >= 2 and not is_generic_stem(p) and not re.fullmatch(r"[\d.\-_]+", p)
+    ]
+    issues: list[str] = []
+    score = 100
+    if not raw.strip():
+        score = 0
+        issues.append("EMPTY")
+    if illegal:
+        score -= 100
+        issues.append("ILLEGAL_CHARACTERS")
+    if not extension_preserved:
+        score -= 100
+        issues.append("EXTENSION_CHANGED")
+    if len(raw) > max_len:
+        score -= 20
+        issues.append("TOO_LONG")
+    if generic:
+        score -= 55
+        issues.append("GENERIC_NAME")
+    if duplicates:
+        score -= 25 * len(duplicates)
+        issues.append("SEMANTIC_DUPLICATE")
+    if folder_dups:
+        score -= 15 * len(folder_dups)
+        issues.append("FOLDER_DUPLICATE")
+    if len(_norm(stem)) < 2:
+        score -= 30
+        issues.append("TOO_SHORT")
+    if missing_tokens:
+        score -= 20 * len(missing_tokens)
+        issues.append("KEY_TOKEN_MISSING")
+    if doc_type and not has_doc_type:
+        score -= 10
+        issues.append("DOCUMENT_TYPE_MISSING")
+    if len(parts) > 6:
+        score -= 10
+        issues.append("TOO_MANY_SEGMENTS")
+    if not meaningful:
+        score -= 25
+        issues.append("NOT_READABLE")
+    if re.search(r"_{2,}", stem) or stem != stem.strip(" ._"):
+        score -= 10
+        issues.append("FORMATTING")
+    score = max(0, min(100, score))
+    readable = (
+        bool(meaningful)
+        and not generic
+        and not illegal
+        and len(parts) <= 6
+        and len(_norm(stem)) >= 4
+        and len(raw) <= max_len
+    )
+    return {
+        "score": score,
+        "legal": not illegal,
+        "extension_preserved": extension_preserved,
+        "semantic_duplicate_count": len(duplicates),
+        "duplicates": duplicates,
+        "folder_duplicate": len(folder_dups),
+        "folder_duplicates": folder_dups,
+        "key_tokens_preserved": not missing_tokens,
+        "key_tokens_missing": missing_tokens,
+        "has_document_type": has_doc_type,
+        "generic": generic,
+        "readable": readable,
+        "meaningful_segments": len(meaningful),
+        "length": len(raw),
+        "issues": issues,
+    }
+
+
+def assess_original_name(
+    original_name: str,
+    profile: dict[str, Any] | None,
+    *,
+    folder: str = "",
+    max_len: int = 120,
+) -> dict[str, Any]:
+    """Judge whether the original filename is already standard enough to keep."""
+    stem, _ext = split_name(original_name)
+    key_tokens = extract_key_tokens(profile, stem, str((profile or {}).get("title") or ""))
+    q = evaluate_name_quality(original_name, original_name=original_name, profile=profile, folder=folder, key_tokens=key_tokens, max_len=max_len)
+    doc_type = str((profile or {}).get("document_type") or "")
+    dates = (profile or {}).get("dates") or {}
+    date = format_date(dates.get("signed_date")) or format_date(dates.get("issue_date"))
+    stem_norm = _norm(stem)
+    has_type = _doc_type_present(doc_type, stem_norm)
+    has_date = bool(date and _norm(date) in stem_norm)
+    has_date_like = bool(_DATE_ANY_RE.search(stem))
+    standard = (
+        not q["generic"]
+        and q["readable"]
+        and q["legal"]
+        and q["semantic_duplicate_count"] == 0
+        and q["folder_duplicate"] == 0
+        and not q["key_tokens_missing"]
+        and q["length"] <= max_len
+        and (has_type if doc_type else q["meaningful_segments"] >= 1)
+    )
+    return {
+        **q,
+        "standard": standard,
+        "has_document_type": has_type,
+        "has_date": has_date or has_date_like,
+        "key_tokens": key_tokens,
+    }
+
+
+def _doc_type_core(doc_type: str) -> str:
+    n = _norm(doc_type)
+    for prefix in _DOC_TYPE_PREFIXES:
+        pn = _norm(prefix)
+        if pn and n.startswith(pn) and len(n) > len(pn) + 1:
+            n = n[len(pn):]
+            break
+    return n
+
+
+def _doc_type_present(doc_type: str | None, stem_norm: str) -> bool:
+    """True when the document type (or its core word) already appears in the stem."""
+    if not doc_type or not stem_norm:
+        return False
+    n = _norm(doc_type)
+    if not n:
+        return False
+    if n in stem_norm:
+        return True
+    core = _doc_type_core(doc_type)
+    return len(core) >= 2 and core in stem_norm
+
+
+def _field_evidence(profile: dict[str, Any] | None, fields: list[str]) -> dict[str, list[dict[str, Any]]]:
+    if not profile:
+        return {}
+    evs = [e for e in (profile.get("evidence") or []) if isinstance(e, dict)]
+    aliases = {
+        "subject": ("title", "subject"),
+        "title": ("title", "subject"),
+        "document_type": ("document_type",),
+        "date": ("dates.issue_date", "dates.signed_date", "dates.expiry_date", "date"),
+        "organization": ("entities.organizations", "organization"),
+        "document_number": ("identifiers.document_number", "identifiers.contract_number", "document_number"),
+        "contract_number": ("identifiers.contract_number", "identifiers.document_number", "contract_number"),
+        "product_model": ("entities.models", "entities.products", "product_model"),
+        "version": ("version",),
+        "project": ("entities.projects", "project"),
+    }
+    out: dict[str, list[dict[str, Any]]] = {}
+    wanted = list(dict.fromkeys(fields))
+    for f in wanted:
+        names = aliases.get(f, (f,))
+        hits = []
+        for ev in evs:
+            ef = str(ev.get("field") or "")
+            if ef in names or any(ef.startswith(n + ".") or n.startswith(ef + ".") for n in names):
+                hits.append(
+                    {
+                        "field": ef,
+                        "source": ev.get("source"),
+                        "source_ref": ev.get("source_ref"),
+                        "quote": ev.get("quote"),
+                        "locator": ev.get("locator"),
+                    }
+                )
+        if hits:
+            out[f] = hits[:3]
+    return out
+
+
+def _evidence_sources(profile: dict[str, Any] | None) -> list[str]:
+    if not profile:
+        return []
+    return list(dict.fromkeys(str(e.get("source")) for e in (profile.get("evidence") or []) if isinstance(e, dict) and e.get("source")))
 
 
 def suggest_base_name(
@@ -134,45 +714,184 @@ def suggest_base_name(
     profile: dict[str, Any] | None,
     policy: dict[str, Any],
     file_rec: dict[str, Any] | None = None,
+    folder: str = "",
 ) -> dict[str, Any]:
     """Render one candidate filename (no collision handling yet)."""
     file_rec = file_rec or {"original_name": original_name, "detected_type": None}
     templates = policy.get("templates") or {}
+    limits = policy.get("limits") or {}
+    max_len = int(limits.get("max_component_length", 120))
     template_key = select_template_key(policy, profile, file_rec)
     template = list(templates.get(template_key) or ["original_name"])
     values = field_values(profile, original_name)
-    parts: list[str] = []
-    fields_used: list[str] = []
+    orig_stem, extension = split_name(original_name)
+    key_tokens = extract_key_tokens(profile, orig_stem, str((profile or {}).get("title") or ""))
+    removed: list[dict[str, Any]] = []
+    reason_codes: list[str] = []
+
+    why_sources = _evidence_sources(profile)
+    fields_ev = _field_evidence(profile, template)
+
+    def original_result(code: str, text: str, *, fallback: bool = False) -> dict[str, Any]:
+        stem_safe = sanitize_component(orig_stem, max_len=max_len, fallback=(orig_stem or "file"))
+        final = fit_filename(stem_safe, extension, max_len)
+        stem_final = final[: len(final) - len(extension)] if extension else final
+        q = evaluate_name_quality(final, original_name=original_name, profile=profile, folder=folder, key_tokens=key_tokens, max_len=max_len)
+        return {
+            "template": template_key if template_key != "original" else "original",
+            "template_fields": template,
+            "fields_used": ["original_name"],
+            "field_values": values,
+            "parts": [stem_final],
+            "stem": stem_final,
+            "extension": extension,
+            "name": final,
+            "base_name": final,
+            "fallback": fallback,
+            "kept_original": True,
+            "strategy": "keep_original",
+            "reason_codes": [code, *reason_codes],
+            "reason_text": text,
+            "field_evidence": fields_ev,
+            "evidence_sources": why_sources,
+            "quality": q,
+            "original_quality": q,
+            "dedup_removed": removed,
+            "key_tokens": key_tokens,
+            "key_tokens_added": [],
+            "subject": values.get("subject"),
+            "evidence_sufficient": has_sufficient_content_evidence(profile),
+        }
+
+    # 1) No profile / metadata-only / code/archive/unknown -> keep original name.
+    if not profile:
+        return original_result("KEEP_ORIGINAL_NO_PROFILE", "缺少语义画像，按原名保留。", fallback=True)
+    if template_key == "original":
+        return original_result("KEEP_ORIGINAL_ORIGINAL_TEMPLATE", "文件类型按原名保留（模板 original）。")
+    if not has_sufficient_content_evidence(profile):
+        return original_result("KEEP_ORIGINAL_EVIDENCE_INSUFFICIENT", "证据不足（仅元数据或缺少正文/OCR 证据），保留原文件名。")
+
+    # 2) Render template parts with semantic + folder deduplication.
+    parts: list[tuple[str, str]] = []
+    missing_fields: list[str] = []
     for f in template:
+        if f == "original_name":
+            continue
         v = values.get(f)
         if v:
-            parts.append(v)
-            fields_used.append(f)
-    fallback = False
+            parts.append((f, v))
+        else:
+            missing_fields.append(f)
+    if missing_fields:
+        reason_codes.append("MISSING_FIELDS_OMITTED")
     if not parts:
-        fallback = True
-        parts = [values["original_name"] or original_name]
-        fields_used = ["original_name"]
-        template_key = "original" if "original" in templates else template_key
+        return original_result("KEEP_ORIGINAL_NO_FIELDS", "画像缺少可用命名字段，保留原文件名。", fallback=True)
+
+    folder_segments = _folder_segments(folder)
+    deduped = _dedupe_parts(parts, folder_segments, removed)
+    if not deduped:
+        return original_result("KEEP_ORIGINAL_ALL_DEDUPED", "模板字段均与目录或彼此重复，保留原文件名。", fallback=True)
+    critical_tokens = _critical_key_tokens(profile, key_tokens)
+    added_tokens = _append_missing_tokens(deduped, key_tokens)
+
     separator = policy.get("separator", "_")
-    limits = policy.get("limits") or {}
-    max_len = int(limits.get("max_component_length", 120))
-    _stem, extension = split_name(original_name)
-    raw_stem = separator.join(parts)
-    stem = sanitize_component(raw_stem, max_len=max_len, fallback=(values["original_name"] or "file"))
-    # fit within component limit including extension
+    allowed_stem = max(1, max_len - len(extension))
+    fitted = _render_within_limit(deduped, separator, allowed_stem, removed)
+    # If length fitting dropped a critical identifier, prepend it so trimming sacrifices
+    # ordinary subject words instead of a version / contract number / product model.
+    fitted_norm = _norm(separator.join(v for _, v, _ in fitted))
+    missing_critical = [t for t in critical_tokens if _norm(t) and _norm(t) not in fitted_norm]
+    if missing_critical:
+        front = [("key_token", t, _norm(t)) for t in missing_critical]
+        fitted = _render_within_limit(front + fitted, separator, allowed_stem, removed)
+        added_tokens = list(dict.fromkeys([*added_tokens, *missing_critical]))
+    raw_stem = separator.join(v for _, v, _ in fitted)
+    stem = sanitize_component(raw_stem, max_len=allowed_stem, fallback=(values["original_name"] or "file"))
     final = fit_filename(stem, extension, max_len)
     stem_final = final[: len(final) - len(extension)] if extension else final
+    used_fields = list(dict.fromkeys([f for f, _, _ in fitted if f != "key_token"]))
+    if added_tokens:
+        used_fields.append("key_token")
+
+    original_assessment = assess_original_name(original_name, profile, folder=folder, max_len=max_len)
+    suggested_q = evaluate_name_quality(final, original_name=original_name, profile=profile, folder=folder, key_tokens=key_tokens, max_len=max_len)
+
+    if removed:
+        for r in removed:
+            reason_codes.append(f"DEDUP_{r['reason'].upper()}:{r['field']}")
+        uniq = []
+        for r in removed:
+            txt = f"{r['field']}=「{r['value']}」"
+            if txt not in uniq:
+                uniq.append(txt)
+        reason_codes = list(dict.fromkeys(reason_codes))
+        reason_text_dedup = "去除重复字段：" + "、".join(uniq)
+    else:
+        reason_text_dedup = ""
+    reason_parts: list[str] = []
+    if reason_text_dedup:
+        reason_parts.append(reason_text_dedup)
+    if added_tokens:
+        reason_codes.append("KEY_TOKENS_PRESERVED")
+        reason_parts.append("保留关键信息：" + "、".join(added_tokens))
+
+    # 3) Original-name preference: already standard and not worse than suggestion.
+    if (
+        original_assessment["standard"]
+        and original_assessment["score"] >= suggested_q["score"]
+        and not suggested_q["key_tokens_missing"]
+    ):
+        txt = "原名已足够规范（语义清晰、无重复、关键信息完整），按原名优先策略保留。"
+        if reason_parts:
+            txt += " " + "；".join(reason_parts) + "。"
+        res = original_result("KEEP_ORIGINAL_ALREADY_STANDARD", txt)
+        res["template"] = template_key
+        res["template_fields"] = template
+        res["original_quality"] = original_assessment
+        res["suggested_candidate"] = final
+        res["suggested_template"] = template_key
+        res["suggested_quality"] = suggested_q
+        return res
+
+    if not original_assessment["standard"]:
+        if original_assessment["generic"]:
+            reason_codes.append("GENERIC_ORIGINAL_REPLACED")
+            reason_parts.append("原文件名为无意义名称，使用语义字段重命名")
+        else:
+            reason_codes.append("ORIGINAL_IMPROVED")
+            reason_parts.append("原名缺少类型/关键信息或存在重复，使用更规范的语义命名")
+
+    primary = "; ".join(reason_parts) if reason_parts else "按模板字段生成规范名称"
+    reason_text = f"按模板「{template_key}」生成：{primary}。"
+    if used_fields:
+        reason_text += " 采用字段：" + "、".join(used_fields) + "。"
+    if not reason_codes:
+        reason_codes.append("TEMPLATE_RENDERED")
+
     return {
         "template": template_key,
         "template_fields": template,
-        "fields_used": fields_used,
+        "fields_used": used_fields,
         "field_values": values,
-        "parts": parts,
+        "parts": [v for _, v, _ in fitted],
         "stem": stem_final,
         "extension": extension,
         "name": final,
-        "fallback": fallback,
+        "base_name": final,
+        "fallback": False,
+        "kept_original": False,
+        "strategy": "suggested",
+        "reason_codes": list(dict.fromkeys(reason_codes)),
+        "reason_text": reason_text,
+        "field_evidence": _field_evidence(profile, [*used_fields, "subject", "document_type"]),
+        "evidence_sources": why_sources,
+        "quality": suggested_q,
+        "original_quality": original_assessment,
+        "dedup_removed": removed,
+        "key_tokens": key_tokens,
+        "key_tokens_added": added_tokens,
+        "subject": values.get("subject"),
+        "evidence_sufficient": True,
     }
 
 
@@ -223,9 +942,11 @@ def resolve_names(
         if folder:
             allowed = max(12, min(comp_limit, path_limit - len(folder) - 1))
         override = e.get("override_name")
+        profile = e.get("profile")
         if override:
             stem, ext = _sanitize_user_override(str(override), e["original_name"], allowed)
             name = fit_filename(stem, ext, allowed)
+            q = evaluate_name_quality(name, original_name=e["original_name"], profile=profile, folder=folder, max_len=allowed)
             res = {
                 "template": "user_override",
                 "template_fields": [],
@@ -237,14 +958,28 @@ def resolve_names(
                 "name": name,
                 "base_name": name,
                 "fallback": False,
+                "kept_original": False,
+                "strategy": "user_override",
+                "reason_codes": ["USER_OVERRIDE"],
+                "reason_text": "用户手动命名优先于自动建议。",
+                "field_evidence": {},
+                "evidence_sources": [],
+                "quality": q,
+                "original_quality": q,
+                "dedup_removed": [],
+                "key_tokens": [],
+                "key_tokens_added": [],
+                "subject": None,
+                "evidence_sufficient": has_sufficient_content_evidence(profile),
                 "override": True,
             }
         else:
             res = suggest_base_name(
                 original_name=e["original_name"],
-                profile=e.get("profile"),
+                profile=profile,
                 policy=policy,
                 file_rec=e.get("file_rec"),
+                folder=folder,
             )
             # respect the path budget (long folder -> shorter allowed name)
             if len(res["name"]) > allowed:
@@ -252,6 +987,7 @@ def resolve_names(
                 fitted = fit_filename(stem2, ext2, allowed)
                 res["stem"] = fitted[: len(fitted) - len(ext2)] if ext2 else fitted
                 res["name"] = fitted
+                res["reason_codes"] = list(dict.fromkeys([*res["reason_codes"], "LENGTH_FIT"]))
             res["base_name"] = res["name"]
             res["override"] = False
         res["file_id"] = e["file_id"]
@@ -263,6 +999,8 @@ def resolve_names(
         res["conflict_reason"] = None
         res["collision_group_size"] = 1
         res["_allowed"] = allowed
+        res["_original_name"] = e["original_name"]
+        res["_profile"] = profile
         out.append(res)
 
     groups: dict[str, list[dict[str, Any]]] = {}
@@ -282,7 +1020,6 @@ def resolve_names(
                 r["conflict_reason"] = "NAME_CONFLICT_USER_OVERRIDE"
             continue
         group.sort(key=lambda r: (r["relative_path"], r["file_id"]))
-        # first member keeps its base name; others get stable suffixes
         for idx, r in enumerate(group):
             if idx == 0:
                 continue
@@ -299,7 +1036,16 @@ def resolve_names(
                     break
                 n += 1
     for r in out:
-        r.pop("_allowed", None)
+        r["quality"] = evaluate_name_quality(
+            r["name"],
+            original_name=r["_original_name"],
+            profile=r["_profile"],
+            folder=r["folder"],
+            key_tokens=r.get("key_tokens"),
+            max_len=r["_allowed"],
+        )
+        for hidden in ("_allowed", "_original_name", "_profile"):
+            r.pop(hidden, None)
     return out
 
 

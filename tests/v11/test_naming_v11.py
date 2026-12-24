@@ -1,0 +1,199 @@
+"""V1.1 naming engine: semantic dedup, original-name preference, key fields, quality."""
+from __future__ import annotations
+
+from backend.naming.naming import (
+    assess_original_name,
+    evaluate_name_quality,
+    extract_key_tokens,
+    resolve_names,
+    suggest_base_name,
+)
+from backend.naming.policy import default_policy_dict, select_template_key
+from tests.p2.util import make_profile
+
+
+def _policy(**over):
+    p = default_policy_dict()
+    p.update(over)
+    return p
+
+
+def _contract(**kw):
+    base = dict(
+        document_type="医疗设备采购合同",
+        title="医疗设备采购合同",
+        dates={"issue_date": "2026-11-20", "signed_date": "2026-12-01", "expiry_date": None},
+        entities={"organizations": ["上海明远医疗设备有限公司"], "persons": [], "projects": [], "products": [], "models": ["XH-9000"]},
+        identifiers={"document_number": None, "contract_number": "HT-2026-001"},
+    )
+    base.update(kw)
+    return make_profile("x", **base)
+
+
+def test_templates_cover_new_document_kinds() -> None:
+    policy = _policy()
+    assert select_template_key(policy, make_profile("x", document_type="医疗设备采购合同"), {}) == "contract"
+    assert select_template_key(policy, make_profile("x", document_type="产品检测报告"), {}) == "test_report"
+    assert select_template_key(policy, make_profile("x", document_type="企业资质证书"), {}) == "qualification"
+    assert select_template_key(policy, make_profile("x", document_type="会议纪要"), {}) == "meeting_minutes"
+    assert select_template_key(policy, make_profile("x", document_type="期中试卷"), {}) == "teaching"
+    assert select_template_key(policy, make_profile("x", document_type="课程讲义"), {}) == "teaching"
+    assert select_template_key(policy, make_profile("x", document_type="普通文档"), {}) == "document"
+    assert select_template_key(policy, make_profile("x", basis="METADATA", document_type="合同"), {}) == "original"
+
+
+def test_semantic_dedup_folder_and_cross_field() -> None:
+    # document_type repeats the folder name; title repeats the document type
+    prof = make_profile(
+        "x",
+        document_type="合同",
+        title="医疗设备采购合同",
+        dates={"issue_date": None, "signed_date": "2026-12-01", "expiry_date": None},
+        entities={"organizations": ["星河公司"], "persons": [], "projects": [], "products": [], "models": []},
+        identifiers={"document_number": None, "contract_number": "HT-1"},
+    )
+    r = suggest_base_name(original_name="合同.pdf", profile=prof, policy=_policy(), folder="合同")
+    assert r["name"] == "星河公司_医疗设备采购_HT-1_2026-12-01.pdf"
+    assert r["quality"]["semantic_duplicate_count"] == 0
+    assert r["quality"]["folder_duplicate"] == 0
+    reasons = {d["reason"] for d in r["dedup_removed"]}
+    assert "folder_duplicate" in reasons
+    # subject derived from title that already contains document type and date
+    prof2 = make_profile(
+        "x",
+        document_type="会议纪要",
+        title="2026-12-01 项目启动会会议纪要",
+        dates={"issue_date": "2026-12-01", "signed_date": None, "expiry_date": None},
+    )
+    r2 = suggest_base_name(original_name="notes.txt", profile=prof2, policy=_policy(), folder="会议纪要")
+    assert r2["name"] == "项目启动会_2026-12-01.txt"
+    assert "会议纪要" not in r2["name"]
+    assert r2["quality"]["semantic_duplicate_count"] == 0
+
+
+def test_key_fields_preserved_under_length_pressure() -> None:
+    policy = _policy(limits={"max_component_length": 48, "max_path_length": 240})
+    prof = _contract(title="医疗设备采购合同" + "很长的标题内容" * 8)
+    r = suggest_base_name(original_name="scan.pdf", profile=prof, policy=policy)
+    assert r["name"].endswith(".pdf")
+    for key in ("HT-2026-001", "XH-9000"):
+        assert key in r["name"]
+    assert len(r["name"]) <= 48
+    # long subject is trimmed, key fields are not dropped
+    assert r["quality"]["key_tokens_preserved"] is True
+
+
+def test_original_name_preferred_when_already_standard() -> None:
+    prof = make_profile(
+        "x",
+        document_type="产品检测报告",
+        dates={"issue_date": "2026-11-05", "signed_date": None, "expiry_date": None},
+        entities={"organizations": [], "persons": [], "projects": [], "products": [], "models": ["XH-9000"]},
+    )
+    r = suggest_base_name(original_name="XH-9000检测报告_2026-11-05.pdf", profile=prof, policy=_policy())
+    assert r["kept_original"] is True
+    assert r["strategy"] == "keep_original"
+    assert r["name"] == "XH-9000检测报告_2026-11-05.pdf"
+    assert "KEEP_ORIGINAL_ALREADY_STANDARD" in r["reason_codes"]
+    assert r["reason_text"]
+    # assessment exposes document type/date detection
+    a = assess_original_name("XH-9000检测报告_2026-11-05.pdf", prof)
+    assert a["standard"] is True and a["has_document_type"] and a["has_date"]
+
+
+def test_meaningless_original_is_renamed() -> None:
+    prof = _contract()
+    for original in ("d0002.docx", "scan.pdf", "IMG_0001.png", "新建文档.docx"):
+        r = suggest_base_name(original_name=original, profile=prof, policy=_policy())
+        assert r["kept_original"] is False, original
+        assert r["name"].endswith("." + original.rsplit(".", 1)[1])
+        assert "HT-2026-001" in r["name"]
+        assert "GENERIC_ORIGINAL_REPLACED" in r["reason_codes"] or "ORIGINAL_IMPROVED" in r["reason_codes"]
+
+
+def test_metadata_evidence_insufficient_keeps_original() -> None:
+    prof = _contract(basis="METADATA")
+    r = suggest_base_name(original_name="legacy.doc", profile=prof, policy=_policy(), file_rec={"original_name": "legacy.doc", "detected_type": "doc"})
+    assert r["kept_original"] is True
+    assert r["name"] == "legacy.doc"
+    assert "KEEP_ORIGINAL" in " ".join(r["reason_codes"])
+    assert r["evidence_sufficient"] is False
+
+
+def test_user_override_priority_and_conflict() -> None:
+    prof = _contract()
+    res = resolve_names(
+        [
+            {"file_id": "a", "relative_path": "a/x.docx", "original_name": "x.docx", "profile": prof, "folder": "合同", "override_name": "手工命名"},
+            {"file_id": "b", "relative_path": "b/y.docx", "original_name": "y.docx", "profile": prof, "folder": "合同", "override_name": "同名.pdf"},
+            {"file_id": "c", "relative_path": "c/z.docx", "original_name": "z.docx", "profile": prof, "folder": "合同", "override_name": "同名.pdf"},
+        ],
+        policy=_policy(),
+    )
+    by = {r["file_id"]: r for r in res}
+    assert by["a"]["name"] == "手工命名.docx"
+    assert by["a"]["override"] is True and by["a"]["template"] == "user_override"
+    assert by["a"]["strategy"] == "user_override"
+    assert by["b"]["conflict"] and by["c"]["conflict"]
+    assert by["b"]["name"] == by["c"]["name"] == "同名.pdf"
+    assert by["b"]["conflict_reason"] == "NAME_CONFLICT_USER_OVERRIDE"
+
+
+def test_quality_evaluator_reports_gates() -> None:
+    prof = _contract()
+    good = evaluate_name_quality("医疗设备采购合同_星河公司_HT-2026-001_2026-12-01.pdf", original_name="x.pdf", profile=prof, folder="合同", key_tokens=["HT-2026-001"])
+    assert good["legal"] and good["extension_preserved"]
+    assert good["semantic_duplicate_count"] == 0 and good["folder_duplicate"] == 0
+    assert good["key_tokens_preserved"] is True and good["readable"] is True
+    bad = evaluate_name_quality("合同/合同:合同_合同_副本.pdf", original_name="x.pdf", profile=prof, folder="合同", key_tokens=["HT-2026-001"])
+    assert bad["legal"] is False
+    assert bad["extension_preserved"] is True  # same extension
+    assert evaluate_name_quality("x.txt", original_name="x.pdf")["extension_preserved"] is False
+    assert bad["semantic_duplicate_count"] >= 1
+    assert bad["folder_duplicate"] >= 1
+    assert bad["key_tokens_preserved"] is False
+    assert bad["score"] == 0
+
+
+def test_version_token_regex_has_no_capture_group_regression() -> None:
+    """Regression for 99-file dev set: _VERSION_TOKEN_RE has no capture group."""
+    prof = make_profile("x", document_type="技术报告", title="系统升级说明 v1.2", version=None)
+    tokens = extract_key_tokens(prof, "system_upgrade_v1.2", "系统升级说明 v1.2")
+    assert "v1.2" in tokens
+
+
+def test_quality_does_not_flag_distinct_code_tokens_or_symbols_as_duplicates() -> None:
+    """Regression for 99-file dev set: '+', GPT/GPT-4o and short Chinese substrings."""
+    prof = make_profile("x", document_type="普通文档")
+    for name in (
+        "为什么 ∠AFE=60°_全等 + 内角和 + 邻补角.png",
+        "GPT Image 2 创作实战指南_GPT-4o_CLIP_DALL-E 3_2026年5月.md",
+        "习题集_2025 年 315 省考整理题目（不含 12.8 省考）.pdf",
+    ):
+        q = evaluate_name_quality(name, original_name="d0001.bin", profile=prof)
+        assert q["semantic_duplicate_count"] == 0, (name, q["duplicates"])
+    q_dup = evaluate_name_quality("合同_合同.pdf", original_name="x.pdf", profile=prof)
+    assert q_dup["semantic_duplicate_count"] == 1
+
+
+def test_version_embedded_in_title_is_preserved() -> None:
+    """Regression for 99-file dev set: version embedded in a long title must survive dedup/length trimming."""
+    prof = make_profile("x", document_type="学习笔记", title="个人系统｜跨学科候选工具目录 v0.1", version="v0.1")
+    r = suggest_base_name(original_name="notes.docx", profile=prof, policy=_policy(), folder="")
+    assert "v0.1" in r["name"]
+    assert r["quality"]["key_tokens_preserved"] is True
+
+
+def test_critical_version_survives_title_only_template_and_length_pressure() -> None:
+    prof = make_profile("x", document_type="学习笔记", title="个人系统｜跨学科候选工具目录 v0.1", version="v0.1")
+    policy = _policy(templates={"document": ["date", "document_type", "title"]})
+    r = suggest_base_name(original_name="notes.docx", profile=prof, policy=policy, folder="学习笔记与教程")
+    assert "v0.1" in r["name"]
+    assert r["quality"]["key_tokens_preserved"] is True
+
+
+def test_six_segment_contract_name_is_readable() -> None:
+    prof = _contract()
+    name = "PRJ-XS-2027_设备采购合同_星枢软件工作室_星枢平台采购合同_HT-XS-2701_2027-08-08.txt"
+    q = evaluate_name_quality(name, original_name="采购协议.txt", profile=prof)
+    assert q["readable"] is True and q["semantic_duplicate_count"] == 0
