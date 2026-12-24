@@ -1,6 +1,6 @@
 # Smart File Organizer V1.1｜专项六验收与最终交付报告
 
-日期：2026-12-23 · 分支：`feat/v1.1-semantic-naming`（基于 `main` `71175e1a9db8ecfacbb9273e64aaa7042eeaf5cb`，目前 0 commit）
+日期：2026-12-23 · 分支：`feat/v1.1-semantic-naming`（基于 `main` `71175e1a9db8ecfacbb9273e64aaa7042eeaf5cb`，已按专项提交 5 个 commit，未推送、未合并）
 
 ## 结论摘要（先说结论）
 
@@ -10,7 +10,7 @@
 2. 独立盲测集 v2 使用**离线确定性 provider/OCR**，虽未参与调优，但**不等同真实模型独立盲测**；任务书要求“未经独立验收，不得宣称 V1.1 正式通过”。
 3. 全局分类校验在独立集上产生 `split_related` 告警（v1 116 条 / v2 119 条，P5 dev 0 / blind 2），属于待产品层决策的残余问题。
 
-功能分支尚未 commit、未推送、未合并 main、未发布正式版本、未修改生产数据。
+功能分支已按专项提交 5 个 commit（见第 11 节），未推送、未合并 main、未发布正式版本、未修改生产数据。
 
 ---
 
@@ -257,8 +257,19 @@ P5 dev 原始文件名已脱敏为 `d0001.docx` 等，目标名如 `招标文件
 | 仓库 | `https://github.com/jinking/smart-file-organizer` |
 | 基线 `main` Commit SHA | `71175e1a9db8ecfacbb9273e64aaa7042eeaf5cb`（`71175e1 P5 retest evidence (run p5_20261223)...`） |
 | 功能分支 | `feat/v1.1-semantic-naming` |
-| 分支 HEAD SHA | `71175e1a9db8ecfacbb9273e64aaa7042eeaf5cb`（与 main 相同，**0 commit**） |
-| 工作区状态 | 22 个修改文件 + 新增源码/测试/脚本/迁移/验收产物，**未 add、未 commit、未 push** |
+| 分支 HEAD | `feat/v1.1-semantic-naming` 最新提交（`git log -1`）；专项提交链见下表，其后另有仅更新本节的 `V1.1-6 docs` 提交 |
+| 工作区状态 | 干净；**未推送远端、未合并 main** |
+| 推送状态 | 远端尚无 `feat/v1.1-semantic-naming`（`git ls-remote` 为空） |
+
+| 阶段 | Commit SHA | 内容 |
+|---|---|---|
+| 专项一 命名引擎 | `267f25d4890c926b7d23543eb61980e5d889998c` | 7 模板、语义去重、关键 token 保护、质量评价器；独立验证 24 passed |
+| 专项二 语义画像 | `c2f942934b722baab47abdaae9255682fa54294e` | 语义分层、字段证据来源、OCR `source_method`；独立验证 26 passed |
+| 专项三 全局关系 | `99c9f4265f8dd3c4b5eee3a7439b2406b8f5dec5` | 6 类关系、全局校验、迁移 004 与回滚文档；独立验证 5 passed |
+| 专项四/五 UI | `58842c3a545465973e2a7ecb3f31a9245afda52a` | 审核工作台与预览页升级、V1.1 API、E2E；独立验证 13 passed |
+| 专项六 测试验收 | `46263c984a8e074e688546637a4e316ab95c6a85` | 回归/独立集脚本、指标、对比报告、12 项交付文档；V1.1 测试 27 passed |
+
+全量 pytest 在 HEAD 复跑：**238 passed, 4 deselected**。
 
 按任务书约束：**未合并 main、未发布正式版本、未修改生产数据**。
 
@@ -273,7 +284,7 @@ P5 dev 原始文件名已脱敏为 `d0001.docx` 等，目标名如 `招标文件
 | R3 | 全局分类 `split_related` 告警 | 独立集 v1 116 条 / v2 119 条（P5 dev 0 / blind 2）；`same_project`/`companion_material`/`version_relation`/`exact_duplicate` 两端落在不同内容分类。当前仅为 warning，不阻塞 COPY | 是否调整“同一项目优先同目录”的归档策略或分类体系维度 |
 | R4 | v2 单条可读性明细失败 | `dump_88.md` → `HXS-2802_学习笔记_海汐试剂检验报告_2028-04-22_HX-R310_dump_88.md`；总体 31/32=96.88% 仍达标 | 是否继续收紧长标题裁剪规则 |
 | R5 | legacy `.doc` 解析 | P5 dev 有 2 份 `.doc`（含 `d0002.doc`）无可用转换器，走 METADATA_ONLY + SKIP；不伪装正文已解析 | 是否引入旧版 Office 转换器 |
-| R6 | 分支未提交 | 全部 V1.1 改动仅在工作区，0 commit、未推送 | 是否按阶段提交并推送功能分支 |
+| R6 | 分支未推送 | 已按 5 个专项本地提交（HEAD `46263c9`），但远端无此分支、未合并 main | 是否推送功能分支 / 是否合并 main 需金总批准 |
 | R7 | 环境 safe-delete 保护 | `--basetemp=.pytest_tmp` 触发批量删除保护导致 127 setup errors；改用全新空 `--basetemp` 后 238 passed，非产品缺陷 | 无需产品改动；后续测试用独立 basetemp |
 
 ### 正式通过判定
