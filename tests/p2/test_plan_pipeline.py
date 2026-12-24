@@ -118,10 +118,11 @@ def test_plan_draft_schema_mapping_digest_and_no_writes(tmp_path) -> None:
     for rel, e in copy_entries.items():
         nm = names[e["file_id"]]
         assert e["target_rel"] == f"{nm['folder']}/{nm['name']}"
+    # V1.1: document type leads, key fields (number/date/model) are kept, folder duplicate removed
     assert copy_entries["合同/设备采购合同.docx"]["target_rel"] == (
-        "合同/2026-12-01_医疗设备采购合同_上海明远医疗设备有限公司_HT-2026-001.docx"
+        "合同/医疗设备采购合同_上海明远医疗设备有限公司_HT-2026-001_2026-12-01_XH-9000.docx"
     )
-    assert copy_entries["会议/项目启动会.docx"]["target_rel"].startswith("会议纪要/2026-12-01_会议纪要_")
+    assert copy_entries["会议/项目启动会.docx"]["target_rel"] == "会议纪要/医疗设备采购项目启动会_2026-12-01.docx"
     assert copy_entries["未知/blob.xyz"]["target_rel"] == "其他资料/未知文件归档.xyz"
     # still no target created and source unchanged
     assert not os.path.lexists(plan2["target_root"])
@@ -455,7 +456,7 @@ def test_end_to_end_pipeline_with_real_scan_and_fake_provider(tmp_path) -> None:
     # verifiable quote (here dates / product model), so only evidence-supported fields reach the name.
     assert copy_entries["合同/采购合同.txt"]["target_rel"] == "合同/医疗设备采购合同_上海明远医疗设备有限公司_HT-2026-001.txt"
     assert copy_entries["报告/检测报告.txt"]["target_rel"] == "检测报告/产品检测报告.txt"
-    assert copy_entries["会议/启动会.txt"]["target_rel"] == "会议纪要/会议纪要_医疗设备采购项目启动会会议纪要.txt"
+    assert copy_entries["会议/启动会.txt"]["target_rel"] == "会议纪要/医疗设备采购项目启动会.txt"
     assert sorted(copy_entries) == ["会议/启动会.txt", "合同/采购合同.txt", "报告/检测报告.txt"]
     assert out["preview"]["skip_by_reason"] == {"PACKAGE_DIRECTORY": 1, "USER_SKIPPED": 2}
     assert out["preview"]["outcome"] == "PARTIAL" and out["preview"]["has_failed_sources"] is True

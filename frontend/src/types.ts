@@ -142,6 +142,33 @@ export interface TaskDetail {
   plan: PlanSummary | null;
   execution: ExecutionSummary | null;
   active_job: Job | null;
+  pending_review_count?: number;
+  execution_blockers?: string[];
+  relations_summary?: { total: number; by_type: Record<string, number> };
+  global_validation?: GlobalValidation | null;
+}
+
+export interface GlobalValidation {
+  version?: string;
+  task_id?: string;
+  taxonomy_version?: number;
+  issues: GlobalValidationIssue[];
+  counts: Record<string, number>;
+  relations: { total: number; by_type: Record<string, number> };
+  checked?: Record<string, number>;
+  single_primary_location: boolean;
+  created_at?: string;
+}
+
+export interface GlobalValidationIssue {
+  code: string;
+  severity: string;
+  message: string;
+  category_ids?: string[];
+  file_ids?: string[];
+  evidence?: EvidenceItem[];
+  relation_id?: string;
+  relation_type?: string;
 }
 
 export interface TaskListItem {
@@ -156,11 +183,15 @@ export interface TaskListItem {
 }
 
 export interface ProfileSummary {
+  file_format?: string | null;
   document_type?: string | null;
+  business_category?: string | null;
   title?: string | null;
   summary?: string | null;
   domain?: string | null;
   business_purpose?: string | null;
+  content_parsed?: boolean;
+  extraction_status?: string | null;
   basis?: string | null;
   needs_review: boolean;
   review_reasons: string[];
@@ -188,6 +219,22 @@ export interface Decision {
   server_fields: Record<string, unknown>;
 }
 
+export interface NameQuality {
+  score?: number;
+  legal?: boolean;
+  extension_preserved?: boolean;
+  semantic_duplicate_count?: number;
+  duplicates?: string[][];
+  folder_duplicate?: number;
+  folder_duplicates?: string[][];
+  key_tokens_preserved?: boolean;
+  key_tokens_missing?: string[];
+  has_document_type?: boolean;
+  readable?: boolean;
+  issues?: string[];
+  length?: number;
+}
+
 export interface NamePreview {
   name: string;
   folder: string;
@@ -200,6 +247,17 @@ export interface NamePreview {
   renamed: boolean;
   conflict: boolean;
   conflict_reason: string | null;
+  kept_original?: boolean;
+  strategy?: string | null;
+  reason_codes?: string[];
+  reason_text?: string;
+  field_evidence?: Record<string, EvidenceItem[]>;
+  evidence_sources?: string[];
+  quality?: NameQuality;
+  original_quality?: NameQuality;
+  dedup_removed?: string[];
+  key_tokens?: string[];
+  evidence_sufficient?: boolean;
 }
 
 export interface FileRow {
@@ -238,6 +296,10 @@ export interface EvidenceItem {
 export interface ProfileRecord {
   file_id: string;
   profile: Record<string, unknown> & {
+    file_format?: string | null;
+    business_category?: string | null;
+    content_parsed?: boolean;
+    extraction_status?: string | null;
     title?: string;
     document_type?: string;
     summary?: string;
@@ -261,6 +323,46 @@ export interface ProfileRecord {
   created_at?: string;
 }
 
+export interface EvidenceSummaryField {
+  field: string;
+  value: unknown;
+  sources: EvidenceItem[];
+  sufficient: boolean;
+}
+
+export interface EvidenceSummary {
+  status: string;
+  label: string;
+  content_parsed: boolean;
+  basis?: string | null;
+  fields: EvidenceSummaryField[];
+  missing_fields: string[];
+}
+
+export interface FileIdentity {
+  file_id: string;
+  original_name: string;
+  relative_path: string;
+  display_name: string;
+  extraction_metadata_name?: string | null;
+  profile_source_file?: Record<string, unknown>;
+  evidence_file_ids: string[];
+  all_correspond: boolean;
+}
+
+export interface FileRelation {
+  id: string;
+  relation_type: string;
+  summary: string;
+  file_a: string;
+  file_b: string;
+  files: { file_id: string; original_name: string | null; relative_path: string | null; category_id?: string | null; category_name?: string | null }[];
+  evidence: EvidenceItem[];
+  metrics?: Record<string, unknown>;
+  created_at?: string;
+  other?: { file_id: string; original_name: string | null; relative_path: string | null; category_id?: string | null; category_name?: string | null };
+}
+
 export interface FileDetail {
   file: {
     file_id: string;
@@ -275,15 +377,21 @@ export interface FileDetail {
     skip_reason: string | null;
     error: string | null;
   };
+  file_identity?: FileIdentity | null;
   extraction: {
     method: string | null;
     status: string | null;
+    metadata_original_name?: string | null;
+    content_parsed?: boolean;
     warnings: string[];
     segments_total: number;
     segments: { segment_id: string; locator: string; source_method: string; text: string; truncated: boolean }[];
     truncated: boolean;
   } | null;
   profile: ProfileRecord | null;
+  evidence_summary?: EvidenceSummary | null;
+  field_confirmations?: Record<string, unknown>;
+  relations?: FileRelation[];
   decision: Decision | null;
   name: NamePreview | null;
   reviews: { action: string; actor: string; timestamp: string; revision: number }[];
@@ -298,9 +406,20 @@ export interface PlanEntry {
   operation: string;
   skip_reason: string | null;
   original_name?: string | null;
+  suggested_name?: string | null;
   category_id?: string | null;
   category_name?: string | null;
   review_state?: string | null;
+  review_reasons?: string[];
+  name_status?: "kept_original" | "renamed" | "manual" | "user_override" | "conflict" | null;
+  kept_original?: boolean;
+  renamed?: boolean;
+  conflict?: boolean;
+  category_changed?: boolean;
+  previous_category_name?: string | null;
+  insufficient_evidence?: boolean;
+  evidence_status?: "sufficient" | "insufficient" | "metadata_only" | "missing";
+  name_reason?: string;
   previous_state?: string | null;
   previous_error?: string | null;
 }
@@ -338,6 +457,7 @@ export interface PlanView {
   execution_id: string | null;
   blockers: string[];
   can_confirm: boolean;
+  filter_counts?: Record<string, number>;
   previous_execution_id?: string;
   unresolved_previous_items?: number;
 }

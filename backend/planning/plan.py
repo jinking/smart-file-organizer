@@ -368,6 +368,14 @@ def build_plan_draft(
                     "review_reasons": dec_by_file[e["file_id"]]["review_reasons"],
                     "template": (names.get(e["file_id"]) or {}).get("template"),
                     "name_override": bool((names.get(e["file_id"]) or {}).get("override")),
+                    "kept_original": bool((names.get(e["file_id"]) or {}).get("kept_original")),
+                    "name_status": (
+                        "conflict" if (names.get(e["file_id"]) or {}).get("conflict")
+                        else "kept_original" if (names.get(e["file_id"]) or {}).get("kept_original")
+                        else "manual" if (names.get(e["file_id"]) or {}).get("override")
+                        else "renamed" if (names.get(e["file_id"]) or {}).get("name")
+                        else None
+                    ),
                 }
                 for e in entries
             ],
@@ -382,6 +390,11 @@ def build_plan_draft(
                     "collision": n["collision"],
                     "renamed": n["renamed"],
                     "conflict": n["conflict"],
+                    "kept_original": n.get("kept_original", False),
+                    "strategy": n.get("strategy"),
+                    "reason_codes": n.get("reason_codes") or [],
+                    "reason_text": n.get("reason_text") or "",
+                    "quality": n.get("quality") or {},
                 }
                 for fid, n in names.items()
             },

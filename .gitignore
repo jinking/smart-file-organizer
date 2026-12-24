@@ -37,3 +37,18 @@ artifacts/**/tmp/
 
 # P5 sandbox smoke run (scratch, not part of acceptance evidence)
 artifacts/acceptance/p5_smoke/
+
+# E2E scratch outputs (acceptance screenshots under p4_20261222 are kept explicitly)
+frontend/e2e-artifacts/
+artifacts/acceptance/p4_e2e_shots/
+
+# V1.1 acceptance: keep summaries/labels only; sandbox copies and intermediate runs are scratch
+artifacts/acceptance/v11_20261223/
+artifacts/acceptance/v11_20261223_r*/
+artifacts/acceptance/v11_independent_20261223/
+artifacts/acceptance/v11_independent_20261223_r2/
+artifacts/acceptance/v11_*/**/dataset/
+artifacts/acceptance/v11_*/**/appdata/
+artifacts/acceptance/v11_*/**/targets/
+# Superseded pytest log that hit the sandbox bulk-delete guard; see pytest_final_clean.txt
+artifacts/acceptance/v11_*/pytest_final.txt

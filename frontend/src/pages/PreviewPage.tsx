@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { errorCode, errorText, formatBytes, fmtTime, get, post, shortSha } from "../api";
-import type { PlanView, TaskDetail } from "../types";
+import type { PlanEntry, PlanView, TaskDetail } from "../types";
 import type { Route } from "../App";
 
 const BLOCKER_LABEL: Record<string, string> = {
@@ -19,12 +19,57 @@ const OUTCOME_LABEL: Record<string, string> = {
   NO_OPERATION: "无操作",
 };
 
+// V1.1 six preview dimensions from backend/api/service.py::get_plan -> filter_counts
+const DIMENSION_FILTERS = [
+  { key: "category_changed", label: "分类变更" },
+  { key: "renamed", label: "文件重命名" },
+  { key: "kept_original", label: "保留原名" },
+  { key: "conflict", label: "文件冲突" },
+  { key: "skipped", label: "跳过项目" },
+  { key: "insufficient_evidence", label: "证据不足" },
+] as const;
+
+const NAME_STATUS_LABEL: Record<string, string> = {
+  renamed: "建议重命名",
+  kept_original: "保留原名",
+  manual: "手动命名",
+  user_override: "人工覆盖",
+  conflict: "命名冲突",
+};
+
+const EVIDENCE_LABEL: Record<string, string> = {
+  sufficient: "证据充分",
+  insufficient: "证据不足",
+  metadata_only: "仅元数据",
+  missing: "无画像",
+};
+
+function matchDimension(e: PlanEntry, dim: string): boolean {
+  switch (dim) {
+    case "category_changed":
+      return Boolean(e.category_changed);
+    case "renamed":
+      return Boolean(e.renamed);
+    case "kept_original":
+      return Boolean(e.kept_original);
+    case "conflict":
+      return Boolean(e.conflict);
+    case "skipped":
+      return e.operation === "SKIP";
+    case "insufficient_evidence":
+      return Boolean(e.insufficient_evidence);
+    default:
+      return true;
+  }
+}
+
 export default function PreviewPage({ taskId, navigate }: { taskId: string; navigate: (r: Route) => void }) {
   const [detail, setDetail] = useState<TaskDetail | null>(null);
   const [view, setView] = useState<PlanView | null>(null);
   const [targetRoot, setTargetRoot] = useState("");
   const [q, setQ] = useState("");
   const [opFilter, setOpFilter] = useState("all");
+  const [dimensionFilter, setDimensionFilter] = useState("all");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -61,6 +106,7 @@ export default function PreviewPage({ taskId, navigate }: { taskId: string; navi
     setError(null);
     setNotice(null);
     setTargetRoot("");
+    setDimensionFilter("all");
     void (async () => {
       const d = await loadDetail();
       if (d) {
@@ -124,13 +170,14 @@ export default function PreviewPage({ taskId, navigate }: { taskId: string; navi
     const needle = q.trim().toLowerCase();
     return entries.filter((e) => {
       if (opFilter !== "all" && e.operation !== opFilter) return false;
+      if (!matchDimension(e, dimensionFilter)) return false;
       if (needle) {
-        const hay = `${e.source_rel} ${e.target_rel || ""} ${e.skip_reason || ""} ${e.category_name || ""}`.toLowerCase();
+        const hay = `${e.source_rel} ${e.target_rel || ""} ${e.original_name || ""} ${e.suggested_name || ""} ${e.name_reason || ""} ${e.skip_reason || ""} ${e.category_name || ""}`.toLowerCase();
         if (!hay.includes(needle)) return false;
       }
       return true;
     });
-  }, [entries, q, opFilter]);
+  }, [entries, q, opFilter, dimensionFilter]);
 
   return (
     <div className="page">
@@ -297,9 +344,36 @@ export default function PreviewPage({ taskId, navigate }: { taskId: string; navi
           </section>
 
           <section className="card">
+            <div className="filter-chips" data-testid="plan-filter-summary">
+              <span className="filter-chips-label">V1.1 校验维度：</span>
+              {DIMENSION_FILTERS.map((f) => (
+                <button
+                  key={f.key}
+                  type="button"
+                  className={`filter-chip ${dimensionFilter === f.key ? "active" : ""}`}
+                  data-testid={`plan-filter-chip-${f.key}`}
+                  onClick={() => setDimensionFilter(dimensionFilter === f.key ? "all" : f.key)}
+                >
+                  {f.label} <b>{view.filter_counts?.[f.key] ?? 0}</b>
+                </button>
+              ))}
+            </div>
             <div className="card-head">
-              <h2>全量文件映射（{entries.length} 项）</h2>
+              <h2>全量文件映射（显示 {filtered.length} / 共 {entries.length} 项）</h2>
               <div className="row gap-sm wrap">
+                <select
+                  data-testid="plan-dimension-filter"
+                  value={dimensionFilter}
+                  onChange={(e) => setDimensionFilter(e.target.value)}
+                  aria-label="维度筛选"
+                >
+                  <option value="all">全部维度</option>
+                  {DIMENSION_FILTERS.map((f) => (
+                    <option key={f.key} value={f.key}>
+                      {f.label} ({view.filter_counts?.[f.key] ?? 0})
+                    </option>
+                  ))}
+                </select>
                 <select data-testid="plan-op-filter" value={opFilter} onChange={(e) => setOpFilter(e.target.value)} aria-label="操作筛选">
                   <option value="all">全部操作</option>
                   <option value="COPY">仅 COPY</option>
@@ -308,14 +382,16 @@ export default function PreviewPage({ taskId, navigate }: { taskId: string; navi
                 <input
                   data-testid="plan-search"
                   type="search"
-                  placeholder="搜索路径 / 分类 / 原因…"
+                  placeholder="搜索路径 / 原文件名 / 建议名 / 理由…"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   aria-label="搜索计划项"
                 />
               </div>
             </div>
-            <div className="hint">筛选仅影响查看，不改变执行范围；执行范围始终是冻结计划中的全部条目。</div>
+            <div className="hint">
+              原始路径 → 目标路径 → 执行操作：每个文件均有明确的 COPY 或 SKIP 状态。筛选仅影响查看，不改变执行范围；执行范围始终是冻结计划中的全部条目，分析、审核与预览均不写入源目录或目标目录。
+            </div>
             <div className="table-scroll">
               <table className="table" data-testid="plan-table">
                 <thead>
@@ -324,9 +400,11 @@ export default function PreviewPage({ taskId, navigate }: { taskId: string; navi
                     <th>操作</th>
                     <th>原路径</th>
                     <th>目标路径</th>
+                    <th>原名 / 建议名与命名理由</th>
                     <th>大小</th>
                     <th>分类</th>
                     <th>审核状态</th>
+                    <th>证据状态</th>
                     <th>跳过原因</th>
                   </tr>
                 </thead>
@@ -341,15 +419,56 @@ export default function PreviewPage({ taskId, navigate }: { taskId: string; navi
                       <td className="mono" data-testid={`plan-target-rel-${i}`}>
                         {e.target_rel || "—"}
                       </td>
+                      <td className="name-compare-cell" data-testid={`plan-name-compare-${i}`}>
+                        <div className="name-compare">
+                          <span className="mono muted" title={e.original_name || ""}>
+                            {e.original_name || "—"}
+                          </span>
+                          <span className="compare-arrow">→</span>
+                          <span className="mono" title={e.suggested_name || ""}>
+                            {e.suggested_name || "—"}
+                          </span>
+                        </div>
+                        <div className="entry-tags">
+                          {e.name_status && (
+                            <span
+                              className={`badge ${e.conflict ? "warn" : e.name_status === "kept_original" ? "ok" : "muted"}`}
+                              data-testid={`plan-name-status-${i}`}
+                            >
+                              {NAME_STATUS_LABEL[e.name_status] || e.name_status}
+                            </span>
+                          )}
+                        </div>
+                        {e.name_reason && (
+                          <div className="small muted" data-testid={`plan-name-reason-${i}`}>
+                            {e.name_reason}
+                          </div>
+                        )}
+                      </td>
                       <td>{formatBytes(e.size)}</td>
-                      <td>{e.category_name || e.category_id || "—"}</td>
+                      <td>
+                        <div>{e.category_name || e.category_id || "—"}</div>
+                        {e.category_changed && (
+                          <span className="badge warn" data-testid={`plan-category-changed-${i}`}>
+                            分类变更{e.previous_category_name ? `：${e.previous_category_name}` : ""}
+                          </span>
+                        )}
+                      </td>
                       <td>{e.review_state || "—"}</td>
+                      <td>
+                        <span
+                          className={`badge ${e.insufficient_evidence ? "warn" : "ok"}`}
+                          data-testid={`plan-evidence-status-${i}`}
+                        >
+                          {EVIDENCE_LABEL[e.evidence_status || ""] || e.evidence_status || "—"}
+                        </span>
+                      </td>
                       <td>{e.skip_reason || "—"}</td>
                     </tr>
                   ))}
                   {filtered.length === 0 && (
-                    <tr>
-                      <td colSpan={8} className="empty">
+                    <tr data-testid="plan-empty">
+                      <td colSpan={10} className="empty">
                         当前筛选条件下没有条目。
                       </td>
                     </tr>

@@ -484,6 +484,19 @@ def create_app(
     def get_file(task_id: str, file_id: str, request: Request, session: LocalSession = Depends(require_session)) -> dict[str, Any]:
         return service.file_detail(ctx, task_id, file_id)
 
+    @app.get("/api/v1/tasks/{task_id}/relations")
+    def get_relations(task_id: str, request: Request, file_id: str | None = None, session: LocalSession = Depends(require_session)) -> dict[str, Any]:
+        store = ctx.store
+        service.require_task(store, task_id)
+        rels = service.relations_view(store, task_id, file_id)
+        return {"task_id": task_id, "file_id": file_id, "relations": rels, "count": len(rels)}
+
+    @app.get("/api/v1/tasks/{task_id}/validation")
+    def get_validation(task_id: str, request: Request, session: LocalSession = Depends(require_session)) -> dict[str, Any]:
+        store = ctx.store
+        service.require_task(store, task_id)
+        return {"task_id": task_id, "validation": service.validation_view(store, task_id)}
+
     @app.get("/api/v1/tasks/{task_id}/reviews")
     def list_reviews(task_id: str, request: Request, session: LocalSession = Depends(require_session)) -> dict[str, Any]:
         store = ctx.store
@@ -569,7 +582,7 @@ def create_app(
                 raise ApiError(422, "INVALID_SCHEMA", "file_ids is required for batch_confirm")
             out = batch_confirm(store, ctx.cfg, task_id, body.file_ids, expected_revision=body.revision)
             return {"action": action, **out}
-        if action not in ("confirm", "set_category", "skip"):
+        if action not in ("confirm", "set_category", "skip", "keep_original", "use_suggestion"):
             raise ApiError(422, "INVALID_ACTION", f"unsupported review action: {body.action}")
         if not body.file_ids:
             raise ApiError(422, "INVALID_SCHEMA", "file_ids is required")
@@ -628,17 +641,107 @@ def create_app(
         if tax is not None:
             decs = {d["file_id"]: d for d in store.list_decisions(plan["task_id"], tax["id"])}
             cat_names = {c["category_id"]: c["name"] for c in tax["taxonomy"].get("categories", [])}
-        files = {f["id"]: f for f in store.list_files(plan["task_id"])}
-        pv["entries"] = [
-            {
-                **e,
-                "original_name": (files.get(e["file_id"]) or {}).get("original_name"),
-                "category_id": (decs.get(e["file_id"]) or {}).get("category_id"),
-                "category_name": cat_names.get((decs.get(e["file_id"]) or {}).get("category_id") or ""),
-                "review_state": (decs.get(e["file_id"]) or {}).get("review_state"),
-            }
-            for e in plan.get("entries", [])
-        ]
+        all_files = store.list_files(plan["task_id"])
+        files = {f["id"]: f for f in all_files}
+        names: dict[str, dict[str, Any]] = {}
+        if tax is not None and decs:
+            from backend.naming.naming import compute_task_names
+            from backend.naming.policy import default_policy_dict
+
+            profiles_all = {f["id"]: store.get_profile(f["id"]) for f in all_files}
+            policy = store.latest_naming_policy(plan["task_id"]) or default_policy_dict(ctx.cfg)
+            names = compute_task_names(
+                files=all_files,
+                profiles=profiles_all,
+                decisions=list(decs.values()),
+                taxonomy=tax["taxonomy"],
+                policy=policy,
+            )
+        conflict_ids = {
+            c.get("file_id") for c in (pv.get("conflicts") or []) if isinstance(c, dict) and c.get("file_id")
+        }
+        enriched_entries = []
+        for e in plan.get("entries", []):
+            fid = e["file_id"]
+            f = files.get(fid) or {}
+            d = decs.get(fid) or {}
+            nm = names.get(fid) or {}
+            sf = d.get("server_fields") or {}
+            prof_row = store.get_profile(fid)
+            prof_data = (prof_row or {}).get("profile") or {}
+            orig_name = f.get("original_name")
+            target_name = None
+            if e.get("target_rel"):
+                target_name = str(e["target_rel"]).rsplit("/", 1)[-1]
+            suggested_name = target_name or nm.get("name")
+            if e.get("skip_reason") == "NAME_CONFLICT" or nm.get("conflict") or fid in conflict_ids:
+                name_status = "conflict"
+            elif nm.get("override"):
+                name_status = "kept_original" if nm.get("name") == orig_name else "manual"
+            elif nm.get("kept_original") or (target_name and orig_name and target_name == orig_name):
+                name_status = "kept_original"
+            elif target_name and orig_name and target_name != orig_name:
+                name_status = "renamed"
+            else:
+                name_status = None
+            kept_original = bool(name_status == "kept_original")
+            renamed = bool(name_status == "renamed")
+            candidates = d.get("candidates") or []
+            top_candidate = candidates[0].get("category_id") if candidates and isinstance(candidates[0], dict) else None
+            category_changed = bool(
+                sf.get("user_override")
+                or (top_candidate and d.get("category_id") and top_candidate != d.get("category_id"))
+            )
+            meta_only = bool(
+                prof_row is None
+                or prof_data.get("content_parsed") is False
+                or str((prof_row or {}).get("basis") or prof_data.get("basis") or "") == "METADATA"
+                or str((prof_row or {}).get("basis") or "") == "METADATA"
+            )
+            insufficient = bool(
+                prof_row is None
+                or meta_only
+                or any(
+                    str(r) in ("METADATA_ONLY_INFERENCE", "LOW_EVIDENCE", "METADATA_ONLY", "LEGACY_OFFICE_NO_CONVERTER", "PARSE_FAILED")
+                    or "METADATA_ONLY" in str(r)
+                    for r in (d.get("review_reasons") or [])
+                )
+            )
+            enriched_entries.append(
+                {
+                    **e,
+                    "original_name": orig_name,
+                    "suggested_name": suggested_name,
+                    "category_id": d.get("category_id"),
+                    "category_name": cat_names.get(d.get("category_id") or ""),
+                    "review_state": d.get("review_state"),
+                    "review_reasons": d.get("review_reasons") or [],
+                    "name_status": name_status,
+                    "kept_original": kept_original,
+                    "renamed": renamed,
+                    "conflict": name_status == "conflict",
+                    "category_changed": category_changed,
+                    "previous_category_name": cat_names.get((sf.get("user_override") or {}).get("previous_category_id") or ""),
+                    "insufficient_evidence": insufficient,
+                    "evidence_status": (
+                        "missing" if prof_row is None
+                        else "metadata_only" if meta_only
+                        else "insufficient" if insufficient
+                        else "sufficient"
+                    ),
+                    "name_reason": nm.get("reason_text") or "",
+                }
+            )
+        pv["entries"] = enriched_entries
+        pv["filter_counts"] = {
+            "all": len(enriched_entries),
+            "category_changed": sum(1 for e in enriched_entries if e["category_changed"]),
+            "renamed": sum(1 for e in enriched_entries if e["renamed"]),
+            "kept_original": sum(1 for e in enriched_entries if e["kept_original"]),
+            "conflict": sum(1 for e in enriched_entries if e["conflict"]),
+            "skipped": sum(1 for e in enriched_entries if e["operation"] == "SKIP"),
+            "insufficient_evidence": sum(1 for e in enriched_entries if e["insufficient_evidence"]),
+        }
         approval = store.get_approval_by_plan(plan_id)
         execution_id = None
         if approval is not None and approval.get("consumed_by_execution_id"):

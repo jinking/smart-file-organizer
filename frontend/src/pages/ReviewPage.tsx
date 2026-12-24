@@ -16,6 +16,12 @@ const REVIEW_LABEL: Record<string, string> = {
 
 const PAGE_SIZE = 100;
 
+const BLOCKER_LABEL: Record<string, string> = {
+  TAXONOMY_NOT_CONFIRMED: "分类体系尚未确认",
+  REVIEW_INCOMPLETE: "仍有待审核或待确认的文件",
+  NAME_CONFLICT: "存在命名冲突",
+};
+
 export default function ReviewPage({ taskId, navigate }: { taskId: string; navigate: (r: Route) => void }) {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [detail, setDetail] = useState<TaskDetail | null>(null);
@@ -140,10 +146,15 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
     }, "命名规则已更新（生成新的命名版本）");
 
   async function itemAction(
-    action: "confirm" | "set_category" | "skip",
+    action: "confirm" | "set_category" | "skip" | "keep_original" | "use_suggestion",
     opts: { category_id?: string | null; name?: string | null },
   ) {
     if (!activeId || !detail) return;
+    const okMessage =
+      action === "confirm" ? "已确认此项" :
+      action === "skip" ? "已跳过此项" :
+      action === "keep_original" ? "已保留原文件名" :
+      action === "use_suggestion" ? "已采用建议文件名" : "已更新分类";
     await simpleAction(
       () =>
         patch(`/api/v1/tasks/${taskId}/reviews`, {
@@ -153,7 +164,7 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
           category_id: opts.category_id ?? null,
           name: opts.name ?? null,
         }),
-      action === "confirm" ? "已确认此项" : action === "skip" ? "已跳过此项" : "已更新分类",
+      okMessage,
     );
   }
 
@@ -211,6 +222,10 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
       if (filter === "skipped" && st !== "SKIPPED") return false;
       if (filter === "unclassified" && st !== "NONE") return false;
       if (filter === "error" && r.file_status !== "ERROR") return false;
+      if (filter === "insufficient" && r.name?.evidence_sufficient !== false) return false;
+      if (filter === "kept_original" && !r.name?.kept_original) return false;
+      if (filter === "renamed" && (!r.name?.renamed || r.name?.kept_original)) return false;
+      if (filter === "conflict" && !r.name?.conflict) return false;
       if (catFilter && r.decision?.category_id !== catFilter) return false;
       if (needle) {
         const hay = `${r.relative_path} ${r.original_name} ${r.profile?.title || ""}`.toLowerCase();
@@ -275,7 +290,9 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
               {decisions && (
                 <>
                   <span className="badge">全部 {decisions.total}</span>
-                  <span className="badge warn">待审核 {decisions.needs_review}</span>
+                  <span className="badge warn" data-testid="pending-review-count">
+                    待审核 {detail.pending_review_count ?? (decisions.needs_review + decisions.proposed + decisions.unclassified)}
+                  </span>
                   <span className="badge ok">已确认 {decisions.confirmed}</span>
                   <span className="badge muted">跳过 {decisions.skipped}</span>
                 </>
@@ -285,6 +302,19 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
           </div>
           <div className="hint">
             源目录：<span className="mono">{detail.source_root}</span> · 原件未修改 · 修改分类、名称、命名规则或跳过项都会使旧计划与旧确认失效
+          </div>
+          <div className="blockers" data-testid="execution-blockers">
+            <b>执行阻塞提示：</b>
+            {(detail.execution_blockers || []).length > 0 ? (
+              <span className="warn-text">{(detail.execution_blockers || []).map((b) => BLOCKER_LABEL[b] || b).join("；")}</span>
+            ) : (
+              <span className="ok-text">无（仍须人工确认整理计划后方可执行）</span>
+            )}
+            {detail.global_validation && (
+              <span className="muted small">
+                　全局校验：有证据关联 {detail.global_validation.relations?.total ?? 0} 条 · 校验问题 {detail.global_validation.issues?.length ?? 0} 项 · 单文件单一主归档位置
+              </span>
+            )}
           </div>
         </section>
       )}
@@ -430,6 +460,10 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
                   <option value="skipped">已跳过</option>
                   <option value="unclassified">未归类</option>
                   <option value="error">解析失败</option>
+                  <option value="insufficient">命名证据不足</option>
+                  <option value="kept_original">保留原名</option>
+                  <option value="renamed">建议重命名</option>
+                  <option value="conflict">命名冲突</option>
                 </select>
                 <input
                   data-testid="search-input"
@@ -473,6 +507,13 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
                           <span title={r.relative_path}>{r.original_name}</span>
                           <span className={`badge review-${st}`}>{REVIEW_LABEL[st] || st}</span>
                           {reasons.length > 0 && <span className="badge warn">{reasons.length} 项异常</span>}
+                          {r.name?.kept_original && <span className="badge ok">保留原名</span>}
+                          {r.name?.evidence_sufficient === false && <span className="badge warn">命名证据不足</span>}
+                        </div>
+                        <div className="file-compare small">
+                          原名 <span className="mono">{r.original_name}</span> → 建议 <span className="mono" data-testid={`suggested-name-${r.file_id}`}>{r.name?.name || r.original_name}</span>
+                          {r.name?.conflict && <span className="warn-text">（命名冲突）</span>}
+                          {r.name?.quality?.semantic_duplicate_count ? <span className="warn-text">（语义重复 {r.name.quality.semantic_duplicate_count}）</span> : null}
                         </div>
                         <div className="file-target mono">→ {r.name?.target_rel || (st === "SKIPPED" ? "（跳过，不复制）" : "（无目标路径）")}</div>
                         {r.file_status === "ERROR" && <div className="warn-text">解析失败：{r.error}</div>}
@@ -504,6 +545,7 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
               busy={busy}
               refreshToken={refreshToken}
               onAction={itemAction}
+              onSelectFile={setActiveId}
             />
           </div>
 
@@ -522,8 +564,11 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
             </button>
             <span className="spacer" />
             {!detail?.review_complete && (
-              <span className="hint" data-testid="review-hint">
-                仍有待审核项：请逐项「设为该分类」或「跳过」后再生成整理计划
+              <span className="hint warn-text" data-testid="review-hint">
+                待审核 {detail?.pending_review_count ?? 0} 项
+                {(detail?.execution_blockers || []).length > 0 &&
+                  ` · 阻塞：${(detail?.execution_blockers || []).map((b) => BLOCKER_LABEL[b] || b).join("；")}`}
+                ，请逐项处理后再生成整理计划
               </span>
             )}
             <button className="primary" data-testid="goto-preview" onClick={() => navigate({ page: "preview", taskId })}>

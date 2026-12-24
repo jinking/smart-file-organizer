@@ -13,6 +13,7 @@ from typing import Any
 from backend.classification.classify import compute_name_collisions, decisions_with_files
 from backend.classification.errors import ClassificationError
 from backend.config import AppConfig
+from backend.domain.models import utc_now
 from backend.naming.policy import ensure_naming_policy
 
 MAX_BATCH = 500
@@ -115,6 +116,16 @@ def batch_confirm(
             d["needs_review"] = False
             sf = dict(d.get("server_fields") or {})
             sf["confirmed_by"] = "batch"
+            fc = dict(sf.get("field_confirmations") or {})
+            fc["business_category"] = {
+                "field": "business_category",
+                "source": "USER_CONFIRMATION",
+                "actor": actor,
+                "file_id": d["file_id"],
+                "category_id": d.get("category_id"),
+                "timestamp": utc_now(),
+            }
+            sf["field_confirmations"] = fc
             d["server_fields"] = sf
             store.upsert_decision(d)
             store.add_review(
@@ -157,9 +168,9 @@ def review_file(
     name: str | None = None,
     actor: str = "local-user",
 ) -> dict[str, Any]:
-    """Explicit single-file review action: confirm | set_category | skip."""
+    """Explicit single-file review action: confirm | set_category | skip | keep_original | use_suggestion."""
     action = (action or "").replace("-", "_")
-    if action not in ("confirm", "set_category", "skip"):
+    if action not in ("confirm", "set_category", "skip", "keep_original", "use_suggestion"):
         raise ClassificationError("INVALID_ACTION", f"unsupported review action: {action}")
     task = _require_task(store, task_id, expected_revision)
     taxonomy = _require_confirmed(store, task_id)
@@ -181,17 +192,14 @@ def review_file(
         if "/" in candidate or "\\" in candidate or any(ord(ch) < 32 for ch in candidate):
             raise ClassificationError("INVALID_NAME", "name override must not contain path separators or control chars")
         override_name = candidate
+    if action == "keep_original":
+        override_name = str(files[file_id]["original_name"])
 
     before = _snapshot(decision)
     sf = dict(decision.get("server_fields") or {})
-    if action == "skip":
-        decision["review_state"] = "SKIPPED"
-        decision["needs_review"] = False
-        decision["review_reasons"] = []
-        sf["user_skipped"] = True
-        if override_name is not None:
-            sf["name_override"] = override_name
-    elif action == "confirm":
+    now = utc_now()
+
+    def _require_confirmable() -> None:
         if decision["review_state"] == "SKIPPED":
             raise ClassificationError("INVALID_REVIEW_STATE", "file is skipped; use set_category to reclassify")
         if decision["needs_review"] or decision["review_reasons"] or decision.get("category_id") is None:
@@ -200,11 +208,29 @@ def review_file(
                 "item needs explicit resolution (set_category or skip) before confirmation",
                 details={"file_id": file_id, "review_reasons": decision["review_reasons"]},
             )
+
+    if action == "skip":
+        decision["review_state"] = "SKIPPED"
+        decision["needs_review"] = False
+        decision["review_reasons"] = []
+        sf["user_skipped"] = True
+        if override_name is not None:
+            sf["name_override"] = override_name
+            sf["name_decision"] = {"choice": "manual", "actor": actor, "timestamp": now}
+    elif action in ("confirm", "keep_original", "use_suggestion"):
+        _require_confirmable()
         decision["review_state"] = "USER_CONFIRMED"
         decision["needs_review"] = False
         sf["confirmed_by"] = actor
-        if override_name is not None:
+        if action == "keep_original":
             sf["name_override"] = override_name
+            sf["name_decision"] = {"choice": "keep_original", "actor": actor, "timestamp": now}
+        elif action == "use_suggestion":
+            sf.pop("name_override", None)
+            sf["name_decision"] = {"choice": "use_suggestion", "actor": actor, "timestamp": now}
+        elif override_name is not None:
+            sf["name_override"] = override_name
+            sf["name_decision"] = {"choice": "manual", "actor": actor, "timestamp": now}
     else:  # set_category
         if not category_id or category_id not in cat_ids:
             raise ClassificationError(
@@ -219,10 +245,38 @@ def review_file(
             "category_id": category_id,
             "previous_category_id": previous,
             "actor": actor,
+            "timestamp": now,
         }
         sf["confirmed_by"] = actor
         if override_name is not None:
             sf["name_override"] = override_name
+            sf["name_decision"] = {"choice": "manual", "actor": actor, "timestamp": now}
+
+    # V1.1: record user confirmation as an explicit evidence source for key fields.
+    fc = dict(sf.get("field_confirmations") or {})
+    if decision.get("category_id"):
+        fc["business_category"] = {
+            "field": "business_category",
+            "source": "USER_CONFIRMATION",
+            "actor": actor,
+            "file_id": file_id,
+            "category_id": decision.get("category_id"),
+            "timestamp": now,
+        }
+    if action == "use_suggestion":
+        fc.pop("document_name", None)
+    elif override_name is not None or sf.get("name_override"):
+        fc["document_name"] = {
+            "field": "document_name",
+            "source": "USER_CONFIRMATION",
+            "actor": actor,
+            "file_id": file_id,
+            "value": sf.get("name_override") or files[file_id]["original_name"],
+            "timestamp": now,
+        }
+    else:
+        fc.pop("document_name", None)
+    sf["field_confirmations"] = fc
     decision["server_fields"] = sf
     revision = store.bump_task_revision(task_id, phase="REVIEW")
     store.upsert_decision(decision)

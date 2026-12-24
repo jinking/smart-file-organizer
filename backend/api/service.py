@@ -5,6 +5,7 @@ import csv
 import io
 from typing import Any
 
+from backend.classification.relations import refresh_task_relations
 from backend.naming.naming import compute_task_names
 from backend.naming.policy import ALLOWED_FIELDS, default_policy_dict
 from backend.planning.plan import plan_preview, summarize_plan
@@ -61,7 +62,11 @@ def _profile_summary(prof: dict[str, Any] | None) -> dict[str, Any] | None:
         return None
     p = prof.get("profile") or {}
     return {
+        "file_format": p.get("file_format"),
         "document_type": p.get("document_type"),
+        "business_category": p.get("business_category"),
+        "content_parsed": p.get("content_parsed"),
+        "extraction_status": p.get("extraction_status"),
         "title": p.get("title"),
         "summary": p.get("summary"),
         "domain": p.get("domain"),
@@ -79,6 +84,176 @@ def _active_taxonomy(store: Any, task_id: str) -> dict[str, Any] | None:
     if confirmed is not None:
         return confirmed
     return store.latest_taxonomy(task_id)
+
+
+KEY_EVIDENCE_FIELDS = (
+    "file_format",
+    "document_type",
+    "business_category",
+    "title",
+    "domain",
+    "dates.signed_date",
+    "dates.issue_date",
+    "identifiers.contract_number",
+    "identifiers.document_number",
+    "version",
+    "entities.models",
+    "entities.organizations",
+    "entities.projects",
+)
+_SOURCE_LABELS = {
+    "TEXT_SEGMENT": "正文提取",
+    "OCR": "OCR",
+    "FILENAME_INFERENCE": "文件名推断",
+    "METADATA": "文件元数据",
+    "USER_CONFIRMATION": "用户确认",
+}
+
+
+def _value_at(obj: Any, path: str) -> Any:
+    cur = obj
+    for part in path.split("."):
+        if not isinstance(cur, dict):
+            return None
+        cur = cur.get(part)
+    return cur
+
+
+def evidence_summary(prof_row: dict[str, Any] | None, decision: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Field-level evidence sufficiency (no score / confidence, only sources)."""
+    prof = (prof_row or {}).get("profile") or {}
+    field_sources = prof.get("field_sources") or {}
+    ev_list = [e for e in (prof.get("evidence") or []) if isinstance(e, dict)]
+    confirmations = {k: v for k, v in ((decision or {}).get("server_fields") or {}).get("field_confirmations", {}).items() if isinstance(v, dict)}
+    fields: list[dict[str, Any]] = []
+    missing: list[str] = []
+    any_content = False
+    any_user = False
+    for path in KEY_EVIDENCE_FIELDS:
+        val = _value_at(prof, path)
+        if val in (None, "", []):
+            continue
+        srcs: list[dict[str, Any]] = []
+        for item in field_sources.get(path) or []:
+            if isinstance(item, dict):
+                srcs.append({"source": item.get("source"), "source_label": _SOURCE_LABELS.get(str(item.get("source") or ""), str(item.get("source") or "")), "quote": item.get("quote"), "locator": item.get("locator"), "file_id": item.get("file_id")})
+        if not srcs:
+            for ev in ev_list:
+                ef = str(ev.get("field") or "")
+                if ef == path or path.startswith(ef + ".") or ("." in path and ef == path.rsplit(".", 1)[0]):
+                    srcs.append({"source": ev.get("source"), "source_label": _SOURCE_LABELS.get(str(ev.get("source") or ""), str(ev.get("source") or "")), "quote": ev.get("quote"), "locator": ev.get("locator"), "file_id": ev.get("file_id")})
+        if path == "business_category" and "business_category" in confirmations:
+            c = confirmations["business_category"]
+            srcs.append({"source": "USER_CONFIRMATION", "source_label": _SOURCE_LABELS["USER_CONFIRMATION"], "quote": str(c.get("category_id") or ""), "locator": "review.user_override", "file_id": c.get("file_id")})
+        for s in srcs:
+            if s["source"] in ("TEXT_SEGMENT", "OCR"):
+                any_content = True
+            if s["source"] == "USER_CONFIRMATION":
+                any_user = True
+        sufficient = bool(srcs)
+        if not sufficient:
+            missing.append(path)
+        fields.append({"field": path, "value": val, "sources": srcs, "sufficient": sufficient})
+    if "document_name" in confirmations:
+        c = confirmations["document_name"]
+        fields.append({"field": "document_name", "value": c.get("value"), "sources": [{"source": "USER_CONFIRMATION", "source_label": _SOURCE_LABELS["USER_CONFIRMATION"], "quote": c.get("value"), "locator": "review.name_override", "file_id": c.get("file_id")}], "sufficient": True})
+        any_user = True
+    content_parsed = bool(prof.get("content_parsed")) if prof else False
+    if prof_row is None:
+        status = "missing"
+    elif not content_parsed:
+        status = "metadata_only"
+    elif missing:
+        status = "insufficient"
+    elif any_user and not any_content:
+        status = "user_confirmed"
+    else:
+        status = "sufficient"
+    labels = {
+        "missing": "无画像",
+        "metadata_only": "仅元数据/文件名推断（未解析正文）",
+        "insufficient": "部分关键字段缺少证据",
+        "user_confirmed": "用户已确认",
+        "sufficient": "正文/OCR 证据充分",
+    }
+    return {"status": status, "label": labels[status], "content_parsed": content_parsed, "basis": prof.get("basis"), "fields": fields, "missing_fields": missing}
+
+
+def _ensure_relations(store: Any, task_id: str) -> list[dict[str, Any]]:
+    rows = store.list_file_relations(task_id)
+    if rows:
+        return rows
+    tax = _active_taxonomy(store, task_id)
+    if tax is None or not store.list_decisions(task_id, tax["id"]):
+        return []
+    files = store.list_files(task_id)
+    if not files or not any(store.get_profile(f["id"]) for f in files):
+        return []
+    refresh_task_relations(store, task_id, persist=True)
+    return store.list_file_relations(task_id)
+
+
+def relations_view(store: Any, task_id: str, file_id: str | None = None) -> list[dict[str, Any]]:
+    rels = _ensure_relations(store, task_id)
+    files = {f["id"]: f for f in store.list_files(task_id)}
+    tax = _active_taxonomy(store, task_id)
+    cat_names: dict[str, str] = {}
+    decs: dict[str, dict[str, Any]] = {}
+    if tax is not None:
+        cat_names = {c["category_id"]: c.get("name") or c["category_id"] for c in tax["taxonomy"].get("categories", [])}
+        decs = {d["file_id"]: d for d in store.list_decisions(task_id, tax["id"])}
+
+    def fobj(fid: str) -> dict[str, Any]:
+        f = files.get(fid) or {}
+        d = decs.get(fid) or {}
+        return {
+            "file_id": fid,
+            "original_name": f.get("original_name"),
+            "relative_path": f.get("relative_path"),
+            "category_id": d.get("category_id"),
+            "category_name": cat_names.get(d.get("category_id") or ""),
+        }
+
+    out = []
+    for r in rels:
+        if file_id and file_id not in (r["file_a"], r["file_b"]):
+            continue
+        item = {
+            "id": r["id"],
+            "relation_type": r["relation_type"],
+            "summary": r["summary"],
+            "file_a": r["file_a"],
+            "file_b": r["file_b"],
+            "files": [fobj(r["file_a"]), fobj(r["file_b"])],
+            "evidence": r.get("evidence") or [],
+            "metrics": (r.get("detail") or {}).get("metrics") or {},
+            "created_at": r.get("created_at"),
+        }
+        if file_id:
+            other = r["file_b"] if r["file_a"] == file_id else r["file_a"]
+            item["other"] = fobj(other)
+        out.append(item)
+    return out
+
+
+def validation_view(store: Any, task_id: str) -> dict[str, Any] | None:
+    row = store.latest_global_validation(task_id)
+    if row is None:
+        tax = _active_taxonomy(store, task_id)
+        if tax is None:
+            return None
+        files = store.list_files(task_id)
+        if not files or not any(store.get_profile(f["id"]) for f in files):
+            return None
+        if not store.list_decisions(task_id, tax["id"]):
+            return None
+        refresh_task_relations(store, task_id, persist=True)
+        row = store.latest_global_validation(task_id)
+    if row is None:
+        return None
+    payload = dict(row.get("payload") or {})
+    payload["created_at"] = row.get("created_at")
+    return payload
 
 
 def task_file_rows(store: Any, cfg: Any, task_id: str) -> list[dict[str, Any]]:
@@ -137,6 +312,17 @@ def task_file_rows(store: Any, cfg: Any, task_id: str) -> list[dict[str, Any]]:
                         "renamed": bool(n.get("renamed")),
                         "conflict": bool(n.get("conflict")),
                         "conflict_reason": n.get("conflict_reason"),
+                        "kept_original": bool(n.get("kept_original")),
+                        "strategy": n.get("strategy"),
+                        "reason_codes": n.get("reason_codes") or [],
+                        "reason_text": n.get("reason_text") or "",
+                        "field_evidence": n.get("field_evidence") or {},
+                        "evidence_sources": n.get("evidence_sources") or [],
+                        "quality": n.get("quality") or {},
+                        "original_quality": n.get("original_quality") or {},
+                        "dedup_removed": n.get("dedup_removed") or [],
+                        "key_tokens": n.get("key_tokens") or [],
+                        "evidence_sufficient": bool(n.get("evidence_sufficient")),
                     }
                     if n
                     else None
@@ -289,6 +475,20 @@ def task_detail(ctx: Any, task_id: str) -> dict[str, Any]:
     active = ctx.jobs.active_for(task_id=task_id)
     from backend.planning.plan import default_target_root
 
+    pending_review_count = dec_counts["proposed"] + dec_counts["needs_review"] + dec_counts["unclassified"]
+    rels = _ensure_relations(store, task_id) if rows else []
+    rel_by_type: dict[str, int] = {}
+    for rel in rels:
+        rel_by_type[rel["relation_type"]] = rel_by_type.get(rel["relation_type"], 0) + 1
+    validation = validation_view(store, task_id) if rows and rels else None
+    execution_blockers: list[str] = []
+    if tax["confirmed"] is None:
+        execution_blockers.append("TAXONOMY_NOT_CONFIRMED")
+    if any((r.get("decision") or {}).get("review_state") not in ("USER_CONFIRMED", "SKIPPED") for r in rows):
+        execution_blockers.append("REVIEW_INCOMPLETE")
+    if any(((r.get("name") or {}).get("conflict") or (r.get("name") or {}).get("collision") and not (r.get("name") or {}).get("renamed")) for r in rows):
+        execution_blockers.append("NAME_CONFLICT")
+
     return {
         "task_id": task["id"],
         "source_root": task["source_root"],
@@ -305,6 +505,10 @@ def task_detail(ctx: Any, task_id: str) -> dict[str, Any]:
         "decisions": dec_counts,
         "taxonomy": tax,
         "review_complete": review_complete,
+        "pending_review_count": pending_review_count,
+        "execution_blockers": execution_blockers,
+        "relations_summary": {"total": len(rels), "by_type": rel_by_type},
+        "global_validation": validation,
         "plan": plan_view,
         "execution": exec_view,
         "active_job": active.to_dict() if active else None,
@@ -340,6 +544,28 @@ def file_detail(ctx: Any, task_id: str, file_id: str) -> dict[str, Any]:
     reviews = [
         r for r in store.list_reviews(task_id) if r.get("subject_id") == file_id
     ][-30:]
+    decision = (row or {}).get("decision")
+    prof_data = (prof or {}).get("profile") or {}
+    meta_obj = (ex or {}).get("metadata") or {}
+    meta_original = meta_obj.get("original_name")
+    source_file = prof_data.get("source_file") or {}
+    ev_file_ids = sorted({str(e.get("file_id")) for e in (prof_data.get("evidence") or []) if isinstance(e, dict) and e.get("file_id")})
+    correspondence_ok = bool(
+        (not ev_file_ids or ev_file_ids == [f["id"]])
+        and (not meta_original or meta_original == f["original_name"])
+        and (not source_file or source_file.get("file_id") in (None, f["id"]))
+        and (not source_file or source_file.get("original_name") in (None, f["original_name"]))
+    )
+    identity = {
+        "file_id": f["id"],
+        "original_name": f["original_name"],
+        "relative_path": f["relative_path"],
+        "display_name": f["original_name"],
+        "extraction_metadata_name": meta_original,
+        "profile_source_file": source_file,
+        "evidence_file_ids": ev_file_ids,
+        "all_correspond": correspondence_ok,
+    }
     return {
         "file": {
             "file_id": f["id"],
@@ -354,10 +580,13 @@ def file_detail(ctx: Any, task_id: str, file_id: str) -> dict[str, Any]:
             "skip_reason": f.get("skip_reason"),
             "error": f.get("error"),
         },
+        "file_identity": identity,
         "extraction": (
             {
                 "method": ex.get("extraction_method"),
                 "status": ex.get("extraction_status"),
+                "metadata_original_name": meta_original,
+                "content_parsed": str(ex.get("extraction_status") or "") not in ("METADATA_ONLY", "UNKNOWN", "FAILED") and total_segments > 0,
                 "warnings": ex.get("warnings") or [],
                 "segments_total": total_segments,
                 "segments": segments,
@@ -367,7 +596,10 @@ def file_detail(ctx: Any, task_id: str, file_id: str) -> dict[str, Any]:
             else None
         ),
         "profile": prof,
-        "decision": (row or {}).get("decision"),
+        "evidence_summary": evidence_summary(prof, {"server_fields": (decision or {}).get("server_fields") or {}}),
+        "field_confirmations": ((decision or {}).get("server_fields") or {}).get("field_confirmations") or {},
+        "relations": relations_view(store, task_id, file_id) if decision is not None else [],
+        "decision": decision,
         "name": (row or {}).get("name"),
         "reviews": reviews,
     }
