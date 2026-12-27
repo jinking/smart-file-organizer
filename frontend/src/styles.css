@@ -1173,3 +1173,35 @@ button.link:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* P2: preview directory-tree view (FR-08) */
+.plan-tree {
+  border: 1px solid var(--border, #ddd);
+  border-radius: 8px;
+  padding: 8px 4px;
+  max-height: 560px;
+  overflow: auto;
+  font-size: 13px;
+}
+.plan-tree-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.plan-tree-row:hover {
+  background: var(--hover-bg, rgba(0, 0, 0, 0.04));
+}
+.plan-tree-file {
+  color: var(--text, #222);
+}
+.segmented {
+  display: inline-flex;
+  gap: 4px;
+}
+.segmented .ghost.active {
+  font-weight: 600;
+  border-color: var(--primary, #2563eb);
+  color: var(--primary, #2563eb);
+}

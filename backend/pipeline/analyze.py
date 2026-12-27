@@ -281,7 +281,7 @@ def analyze_task(
         )
         store.update_file(f["id"], status=FileStatus.PROFILED.value, error=None)
 
-    prof_workers = max(1, min(int(getattr(cfg.llm, "max_concurrency", 6) or 1), 16))
+    prof_workers = max(1, min(int(getattr(cfg.llm, "max_concurrency", 4) or 1), 16))
     if candidates:
         if prof_workers == 1 or len(candidates) == 1:
             for f in candidates:

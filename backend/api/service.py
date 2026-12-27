@@ -5,7 +5,7 @@ import csv
 import io
 from typing import Any
 
-from backend.classification.relations import refresh_task_relations
+from backend.classification.relations import ensure_task_relations
 from backend.naming.naming import compute_task_names
 from backend.naming.policy import ALLOWED_FIELDS, default_policy_dict
 from backend.planning.plan import plan_preview, summarize_plan
@@ -119,6 +119,25 @@ def _value_at(obj: Any, path: str) -> Any:
     return cur
 
 
+_CONTAINER_EVIDENCE_FIELDS = {"dates", "identifiers", "entities"}
+
+
+def _field_source_matches(ev_field: str, path: str) -> bool:
+    """A source proves ``path`` only when it names the exact field (or a leaf alias).
+
+    Container-level evidence (``dates`` / ``identifiers`` / ``entities``) is
+    intentionally NOT accepted as proof for a concrete leaf value.  The
+    profile validator already rejects it for new profiles; this keeps the
+    display of already-stored (legacy) profiles consistent instead of calling
+    an unproven value "sufficient".
+    """
+    if ev_field == path:
+        return True
+    if ev_field in _CONTAINER_EVIDENCE_FIELDS:
+        return False
+    return path.startswith(ev_field + ".") or ("." in path and ev_field == path.rsplit(".", 1)[0])
+
+
 def evidence_summary(prof_row: dict[str, Any] | None, decision: dict[str, Any] | None = None) -> dict[str, Any]:
     """Field-level evidence sufficiency (no score / confidence, only sources)."""
     prof = (prof_row or {}).get("profile") or {}
@@ -140,7 +159,7 @@ def evidence_summary(prof_row: dict[str, Any] | None, decision: dict[str, Any] |
         if not srcs:
             for ev in ev_list:
                 ef = str(ev.get("field") or "")
-                if ef == path or path.startswith(ef + ".") or ("." in path and ef == path.rsplit(".", 1)[0]):
+                if _field_source_matches(ef, path):
                     srcs.append({"source": ev.get("source"), "source_label": _SOURCE_LABELS.get(str(ev.get("source") or ""), str(ev.get("source") or "")), "quote": ev.get("quote"), "locator": ev.get("locator"), "file_id": ev.get("file_id")})
         if path == "business_category" and "business_category" in confirmations:
             c = confirmations["business_category"]
@@ -180,17 +199,8 @@ def evidence_summary(prof_row: dict[str, Any] | None, decision: dict[str, Any] |
 
 
 def _ensure_relations(store: Any, task_id: str) -> list[dict[str, Any]]:
-    rows = store.list_file_relations(task_id)
-    if rows:
-        return rows
-    tax = _active_taxonomy(store, task_id)
-    if tax is None or not store.list_decisions(task_id, tax["id"]):
-        return []
-    files = store.list_files(task_id)
-    if not files or not any(store.get_profile(f["id"]) for f in files):
-        return []
-    refresh_task_relations(store, task_id, persist=True)
-    return store.list_file_relations(task_id)
+    """Read-side relations accessor; recomputes only when invalidated (see relations.ensure_task_relations)."""
+    return ensure_task_relations(store, task_id)
 
 
 def relations_view(store: Any, task_id: str, file_id: str | None = None) -> list[dict[str, Any]]:
@@ -237,18 +247,8 @@ def relations_view(store: Any, task_id: str, file_id: str | None = None) -> list
 
 
 def validation_view(store: Any, task_id: str) -> dict[str, Any] | None:
+    ensure_task_relations(store, task_id)
     row = store.latest_global_validation(task_id)
-    if row is None:
-        tax = _active_taxonomy(store, task_id)
-        if tax is None:
-            return None
-        files = store.list_files(task_id)
-        if not files or not any(store.get_profile(f["id"]) for f in files):
-            return None
-        if not store.list_decisions(task_id, tax["id"]):
-            return None
-        refresh_task_relations(store, task_id, persist=True)
-        row = store.latest_global_validation(task_id)
     if row is None:
         return None
     payload = dict(row.get("payload") or {})
@@ -260,6 +260,9 @@ def task_file_rows(store: Any, cfg: Any, task_id: str) -> list[dict[str, Any]]:
     """All scanned files joined with profile summary, decision and naming preview."""
     files = store.list_files(task_id)
     tax = _active_taxonomy(store, task_id)
+    # Batch profile fetch once per call: the per-file get_profile in the loops
+    # below was 2 N queries (was ~200 SQL statements for a 99-file task).
+    profiles = store.get_profiles([f["id"] for f in files])
     decisions: dict[str, dict[str, Any]] = {}
     names: dict[str, dict[str, Any]] = {}
     cat_paths: dict[str, str] = {}
@@ -270,7 +273,6 @@ def task_file_rows(store: Any, cfg: Any, task_id: str) -> list[dict[str, Any]]:
 
             cat_paths = category_paths(tax["taxonomy"])
             policy = store.latest_naming_policy(task_id) or default_policy_dict(cfg)
-            profiles = {f["id"]: store.get_profile(f["id"]) for f in files}
             names = compute_task_names(
                 files=files,
                 profiles=profiles,
@@ -281,7 +283,7 @@ def task_file_rows(store: Any, cfg: Any, task_id: str) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for f in files:
         d = decisions.get(f["id"])
-        prof = store.get_profile(f["id"])
+        prof = profiles.get(f["id"])
         n = names.get(f["id"])
         folder = (n or {}).get("folder") or (cat_paths.get(d.get("category_id") or "") if d else None)
         target_rel = f"{folder}/{n['name']}" if (n and folder) else (n["name"] if n else None)

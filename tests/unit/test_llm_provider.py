@@ -42,12 +42,15 @@ class _Completions:
         return item
 
 
-def _provider(responses, **cfg_overrides):
+def _provider(responses, rand=None, **cfg_overrides):
     cfg = LLMConfig(**cfg_overrides)
     completions = _Completions(responses)
     client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
     sleeps: list[float] = []
-    provider = OpenAICompatibleProvider(cfg, api_key="test-key", client=client, sleep=sleeps.append)
+    kwargs = {"sleep": sleeps.append}
+    if rand is not None:
+        kwargs["rand"] = rand
+    provider = OpenAICompatibleProvider(cfg, api_key="test-key", client=client, **kwargs)
     return provider, completions, sleeps
 
 
@@ -117,7 +120,10 @@ def test_retryable_error_retries_with_backoff():
     class RateLimitError(Exception):
         status_code = 429
 
-    provider, completions, sleeps = _provider([RateLimitError("429"), _resp('{"title":"T","contract_no":"C"}')])
+    # rand=1.0 reproduces the deterministic base backoff (0.5s) of the old formula.
+    provider, completions, sleeps = _provider(
+        [RateLimitError("429"), _resp('{"title":"T","contract_no":"C"}')], rand=lambda: 1.0
+    )
     res = _call(provider)
     assert res.attempts == 2
     assert len(completions.calls) == 2
@@ -156,7 +162,8 @@ def test_rate_limit_backoff_grows_with_attempts():
         status_code = 429
 
     provider, completions, sleeps = _provider(
-        [RateLimitError("429"), RateLimitError("429"), RateLimitError("429"), _resp('{"title":"T","contract_no":"C"}')]
+        [RateLimitError("429"), RateLimitError("429"), RateLimitError("429"), _resp('{"title":"T","contract_no":"C"}')],
+        rand=lambda: 1.0,
     )
     provider.cfg.max_retries = 3
     res = _call(provider)

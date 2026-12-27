@@ -351,29 +351,59 @@ def build_relations(
             ]
             add(_relation(task_id, "exact_duplicate", ca, cb, ev, "完全重复文件：SHA-256 与大小一致", anchor=sha, metrics={"size": ca["size"]}))
 
-    # 2) same project / same organisation
-    for i, a in enumerate(ids):
-        for b in ids[i + 1 :]:
+    # 2) same project / same organisation — bucketed by normalized value so
+    # only files that actually share a value are ever paired (was O(n^2)).
+    by_project: dict[str, list[str]] = {}
+    by_org: dict[str, list[str]] = {}
+    for fid in ids:
+        ca = ctxs[fid]
+        for v in ca.get("projects") or []:
+            nv = _norm(v)
+            if nv:
+                by_project.setdefault(nv, []).append(fid)
+        for v in ca.get("organizations") or []:
+            nv = _norm(v)
+            if len(nv) >= 2:
+                by_org.setdefault(nv, []).append(fid)
+    for nv, group in by_project.items():
+        if len(group) < 2:
+            continue
+        for a, b in combinations(sorted(group), 2):
             ca, cb = ctxs[a], ctxs[b]
             for val, evs in _pair_values(ca, cb, "project", ("entities.projects", "project"), "projects"):
-                add(_relation(task_id, "same_project", ca, cb, evs, f"同一项目：{val}", anchor=val))
+                if _norm(val) == nv:
+                    add(_relation(task_id, "same_project", ca, cb, evs, f"同一项目：{val}", anchor=val))
+    for nv, group in by_org.items():
+        if len(group) < 2:
+            continue
+        for a, b in combinations(sorted(group), 2):
+            ca, cb = ctxs[a], ctxs[b]
             for val, evs in _pair_values(ca, cb, "organization", ("entities.organizations", "organization"), "organizations"):
-                if len(_norm(val)) < 2:
-                    continue
-                add(_relation(task_id, "same_organization", ca, cb, evs, f"同一企业或机构：{val}", anchor=val))
+                if _norm(val) == nv:
+                    add(_relation(task_id, "same_organization", ca, cb, evs, f"同一企业或机构：{val}", anchor=val))
 
-    # 3) version relations
-    for i, a in enumerate(ids):
-        for b in ids[i + 1 :]:
+    # 3) version relations — bucketed by version base string (was O(n^2)).
+    version_info: dict[str, tuple[str | None, dict[str, Any] | None]] = {}
+    version_base: dict[str, str] = {}
+    by_base: dict[str, list[str]] = {}
+    for fid in ids:
+        ca = ctxs[fid]
+        vi = _version_info(ca)
+        base = _version_base(ca)
+        version_info[fid] = vi
+        version_base[fid] = base
+        if base and (vi[0] or vi[1]):
+            by_base.setdefault(base, []).append(fid)
+    for base, group in by_base.items():
+        if len(group) < 2:
+            continue
+        for a, b in combinations(sorted(group), 2):
             ca, cb = ctxs[a], ctxs[b]
             if ca.get("sha256") and ca.get("sha256") == cb.get("sha256"):
                 continue
-            va, eva = _version_info(ca)
-            vb, evb = _version_info(cb)
+            va, eva = version_info[a]
+            vb, evb = version_info[b]
             if not (va or vb):
-                continue
-            base_a, base_b = _version_base(ca), _version_base(cb)
-            if not base_a or base_a != base_b:
                 continue
             if va and vb and _norm(va) == _norm(vb):
                 continue
@@ -381,38 +411,57 @@ def build_relations(
                 continue
             title_ev = _ev_for(ca["evidence"], ("title",), ca["file_id"])[:1] or [_filename_ev(ca, "title", ca["title"] or ca["original_name"])]
             title_ev_b = _ev_for(cb["evidence"], ("title",), cb["file_id"])[:1] or [_filename_ev(cb, "title", cb["title"] or cb["original_name"])]
-            summary = f"文件版本关系：{base_a}（{va or '无版本标记'} → {vb or '无版本标记'}）"
-            add(_relation(task_id, "version_relation", ca, cb, [eva, evb, *title_ev, *title_ev_b], summary, anchor=base_a, metrics={"version_a": va, "version_b": vb}))
+            summary = f"文件版本关系：{base}（{va or '无版本标记'} → {vb or '无版本标记'}）"
+            add(_relation(task_id, "version_relation", ca, cb, [eva, evb, *title_ev, *title_ev_b], summary, anchor=base, metrics={"version_a": va, "version_b": vb}))
 
-    # 4) companion business materials
-    for i, a in enumerate(ids):
-        for b in ids[i + 1 :]:
-            ca, cb = ctxs[a], ctxs[b]
-            ta, tb = ca["doc_type"], cb["doc_type"]
-            if not ta or not tb or ta == tb:
-                continue
-            if frozenset((ta, tb)) not in _COMPLEMENTARY:
-                continue
-            shared_projects = _pair_values(ca, cb, "project", ("entities.projects", "project"), "projects")
-            shared_orgs = _pair_values(ca, cb, "organization", ("entities.organizations", "organization"), "organizations")
-            anchor_evs: list[dict[str, Any]] = []
-            anchor_label = ""
-            if shared_projects:
-                anchor_label = f"项目「{shared_projects[0][0]}」"
-                anchor_evs = shared_projects[0][1]
-            elif shared_orgs:
-                anchor_label = f"机构「{shared_orgs[0][0]}」"
-                anchor_evs = shared_orgs[0][1]
-            if not anchor_label:
-                continue
-            ev_a = _ev_for(ca["evidence"], ("document_type",), ca["file_id"])
-            ev_b = _ev_for(cb["evidence"], ("document_type",), cb["file_id"])
-            if not ev_a or not ev_b:
-                continue
-            summary = f"配套业务材料：{ta} 与 {tb}，共享{anchor_label}"
-            add(_relation(task_id, "companion_material", ca, cb, [*ev_a[:2], *ev_b[:2], *anchor_evs], summary, anchor=anchor_label))
+    # 4) companion business materials — only doc-type pairs in the small
+    # _COMPLEMENTARY table can interact, so pair those two doc-type buckets.
+    by_doc_type: dict[str, list[str]] = {}
+    for fid in ids:
+        t = ctxs[fid]["doc_type"]
+        if t:
+            by_doc_type.setdefault(t, []).append(fid)
+    seen_companion: set[tuple[str, str]] = set()
+    for ta, tb in sorted({(min(a, b), max(a, b)) for a, b in (tuple(sorted(p)) for p in _COMPLEMENTARY)}):
+        ga = by_doc_type.get(ta) or []
+        gb = by_doc_type.get(tb) or []
+        if ta == tb or not ga or not gb:
+            continue
+        for a in ga:
+            for b in gb:
+                pair_key = (a, b) if a < b else (b, a)
+                if pair_key in seen_companion:
+                    continue
+                ca, cb = ctxs[a], ctxs[b]
+                ta_, tb_ = ca["doc_type"], cb["doc_type"]
+                if not ta_ or not tb_ or ta_ == tb_:
+                    continue
+                if frozenset((ta_, tb_)) not in _COMPLEMENTARY:
+                    continue
+                shared_projects = _pair_values(ca, cb, "project", ("entities.projects", "project"), "projects")
+                shared_orgs = _pair_values(ca, cb, "organization", ("entities.organizations", "organization"), "organizations")
+                anchor_evs: list[dict[str, Any]] = []
+                anchor_label = ""
+                if shared_projects:
+                    anchor_label = f"项目「{shared_projects[0][0]}」"
+                    anchor_evs = shared_projects[0][1]
+                elif shared_orgs:
+                    anchor_label = f"机构「{shared_orgs[0][0]}」"
+                    anchor_evs = shared_orgs[0][1]
+                if not anchor_label:
+                    continue
+                ev_a = _ev_for(ca["evidence"], ("document_type",), ca["file_id"])
+                ev_b = _ev_for(cb["evidence"], ("document_type",), cb["file_id"])
+                if not ev_a or not ev_b:
+                    continue
+                seen_companion.add(pair_key)
+                summary = f"配套业务材料：{ta_} 与 {tb_}，共享{anchor_label}"
+                add(_relation(task_id, "companion_material", ca, cb, [*ev_a[:2], *ev_b[:2], *anchor_evs], summary, anchor=anchor_label))
 
-    # 5) similar content (parsed text segments only)
+    # 5) similar content (parsed text segments only) — inverted index over
+    # tokens produces candidate pairs sharing >= 10 tokens; the full cosine /
+    # jaccard check still runs only on candidates (was O(n^2) over all text
+    # files with per-pair set intersections and norm sums).
     raw_text: dict[str, str] = {}
     for fid in ids:
         if ctxs[fid]["meta_only"]:
@@ -421,61 +470,83 @@ def build_relations(
         if len(re.sub(r"\s+", "", text)) >= 120:
             raw_text[fid] = text
     counters: dict[str, Counter[str]] = {}
+    norms: dict[str, float] = {}
+    keysets: dict[str, frozenset[str]] = {}
+    postings: dict[str, list[str]] = {}
     for fid, text in raw_text.items():
         toks = tokenize(text)
         # drop single CJK chars / very noisy tokens; keep bigrams and ascii words
-        counters[fid] = Counter(t for t in toks if len(t) >= 2)
-    text_ids = sorted(counters)
-    for i, a in enumerate(text_ids):
-        for b in text_ids[i + 1 :]:
-            ca, cb = ctxs[a], ctxs[b]
-            if ca.get("sha256") and ca.get("sha256") == cb.get("sha256"):
-                continue
-            va, vb = counters[a], counters[b]
-            if len(va) < 12 or len(vb) < 12:
-                continue
-            shared = set(va) & set(vb)
-            if len(shared) < 10:
-                continue
-            dot = sum(va[t] * vb[t] for t in shared)
-            na = sum(v * v for v in va.values()) ** 0.5
-            nb = sum(v * v for v in vb.values()) ** 0.5
-            cosine = dot / (na * nb) if na and nb else 0.0
-            union = len(set(va) | set(vb))
-            jaccard = len(shared) / union if union else 0.0
-            if cosine < 0.62 or jaccard < 0.35:
-                continue
-            ranked = sorted(shared, key=lambda t: (-min(va[t], vb[t]), -len(t), t))
-            evs: list[dict[str, Any]] = []
-            used_terms: list[str] = []
-            for tok in ranked:
-                qa = _find_token_quote(ca, tok)
-                qb = _find_token_quote(cb, tok)
-                if qa and qb:
-                    evs.extend([qa, qb])
-                    used_terms.append(tok)
-                if len(used_terms) >= 4:
-                    break
-            if not used_terms:
-                continue
-            summary = f"内容相似：共享片段/词组 {len(shared)} 个（余弦 {cosine:.2f}，Jaccard {jaccard:.2f}）"
-            add(
-                _relation(
-                    task_id,
-                    "similar_content",
-                    ca,
-                    cb,
-                    evs,
-                    summary,
-                    anchor=",".join(used_terms[:4]),
-                    metrics={
-                        "cosine": round(cosine, 4),
-                        "jaccard": round(jaccard, 4),
-                        "shared_token_count": len(shared),
-                        "terms": used_terms,
-                    },
-                )
+        c = Counter(t for t in toks if len(t) >= 2)
+        counters[fid] = c
+        norms[fid] = sum(v * v for v in c.values()) ** 0.5
+        if len(c) >= 12:
+            keysets[fid] = frozenset(c)
+            for tok in c:
+                postings.setdefault(tok, []).append(fid)
+    # pairs sharing >= 10 tokens: count co-occurrences per (a, b), a < b
+    pair_shared: dict[tuple[str, str], int] = {}
+    for tok, group in postings.items():
+        if len(group) < 2:
+            continue
+        for a, b in combinations(group, 2):
+            key = (a, b) if a < b else (b, a)
+            pair_shared[key] = pair_shared.get(key, 0) + 1
+    for (a, b), shared_count in sorted(pair_shared.items()):
+        if shared_count < 10:
+            continue
+        ca, cb = ctxs[a], ctxs[b]
+        if ca.get("sha256") and ca.get("sha256") == cb.get("sha256"):
+            continue
+        va, vb = counters[a], counters[b]
+        ka, kb = keysets.get(a), keysets.get(b)
+        if ka is None or kb is None:
+            continue
+        # Intersect the smaller key set against the larger (pre-built frozensets;
+        # well-spread docs have very large vocabularies — rebuilding set(va) per
+        # candidate was the dominant cost).
+        shared = ka & kb if len(ka) <= len(kb) else kb & ka
+        if len(shared) < 10:
+            continue
+        union = len(ka) + len(kb) - len(shared)
+        jaccard = len(shared) / union if union else 0.0
+        if jaccard < 0.35:
+            continue
+        dot = sum(va[t] * vb[t] for t in shared)
+        na, nb = norms[a], norms[b]
+        cosine = dot / (na * nb) if na and nb else 0.0
+        if cosine < 0.62:
+            continue
+        ranked = sorted(shared, key=lambda t: (-min(va[t], vb[t]), -len(t), t))
+        evs: list[dict[str, Any]] = []
+        used_terms: list[str] = []
+        for tok in ranked:
+            qa = _find_token_quote(ca, tok)
+            qb = _find_token_quote(cb, tok)
+            if qa and qb:
+                evs.extend([qa, qb])
+                used_terms.append(tok)
+            if len(used_terms) >= 4:
+                break
+        if not used_terms:
+            continue
+        summary = f"内容相似：共享片段/词组 {len(shared)} 个（余弦 {cosine:.2f}，Jaccard {jaccard:.2f}）"
+        add(
+            _relation(
+                task_id,
+                "similar_content",
+                ca,
+                cb,
+                evs,
+                summary,
+                anchor=",".join(used_terms[:4]),
+                metrics={
+                    "cosine": round(cosine, 4),
+                    "jaccard": round(jaccard, 4),
+                    "shared_token_count": len(shared),
+                    "terms": used_terms,
+                },
             )
+        )
 
     return sorted(out.values(), key=lambda r: (r["relation_type"], r["file_a"], r["file_b"], r["fingerprint"]))
 
@@ -662,11 +733,10 @@ def validate_global_classification(
     }
 
 
-def refresh_task_relations(store: Any, task_id: str, *, persist: bool = True) -> dict[str, Any]:
-    """Recompute (and optionally persist) relations + global validation for a task.
-
-    Reads app DB only; never touches source or target directories.
-    """
+def _compute_task_relations(
+    store: Any, task_id: str
+) -> tuple[dict[str, Any] | None, list[dict[str, Any]], dict[str, Any] | None]:
+    """Pure computation: read inputs from the app DB, build relations and validation."""
     taxonomy_row = store.confirmed_taxonomy(task_id) or store.latest_taxonomy(task_id)
     files = [f for f in store.list_files(task_id) if f.get("kind") == "file"]
     profiles = {f["id"]: store.get_profile(f["id"]) for f in files}
@@ -684,8 +754,48 @@ def refresh_task_relations(store: Any, task_id: str, *, persist: bool = True) ->
             profiles=profiles,
             relations=relations,
         )
+    return taxonomy_row, relations, validation
+
+
+def refresh_task_relations(store: Any, task_id: str, *, persist: bool = True) -> dict[str, Any]:
+    """Recompute (and optionally persist) relations + global validation for a task.
+
+    Reads app DB only; never touches source or target directories.  Persisting
+    clears the task's relations_dirty flag in the same call, so the next read
+    does not recompute again.
+    """
+    taxonomy_row, relations, validation = _compute_task_relations(store, task_id)
     if persist:
         store.replace_file_relations(task_id, int(taxonomy_row["version"]) if taxonomy_row else 0, relations)
         if taxonomy_row is not None and validation is not None:
             store.save_global_validation(task_id, taxonomy_row["id"], validation, int(taxonomy_row["version"]))
+        store.clear_relations_dirty(task_id)
     return {"relations": relations, "validation": validation}
+
+
+def ensure_task_relations(store: Any, task_id: str) -> list[dict[str, Any]]:
+    """Read-side accessor used by API views (task detail / relations / validation).
+
+    Never computes on every call: returns the stored rows when they are current
+    (relations_dirty == 0 and rows exist or there is nothing to compute yet).
+    Recomputes + re-persists exactly once after a write invalidated them
+    (review changes, taxonomy change, profile re-save), which keeps relations
+    and the split-related check in sync with review edits instead of serving
+    the stale snapshot classified earlier.
+    """
+    rows = store.list_file_relations(task_id)
+    if not store.relations_dirty(task_id) and rows:
+        return rows
+    tax = store.confirmed_taxonomy(task_id) or store.latest_taxonomy(task_id)
+    if tax is None:
+        # Nothing to validate against yet; make sure a stale flag cannot loop.
+        if store.relations_dirty(task_id):
+            store.clear_relations_dirty(task_id)
+        return rows
+    if not store.list_decisions(task_id, tax["id"]):
+        return rows
+    files = store.list_files(task_id)
+    if not files or not any(store.get_profile(f["id"]) for f in files):
+        return rows
+    refresh_task_relations(store, task_id, persist=True)
+    return store.list_file_relations(task_id)

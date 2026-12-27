@@ -416,8 +416,6 @@ def enrich_profile_semantics(
                 continue
             field_path = f"entities.{key}"
             q = find_quote(val, segments, min_len=2)
-            if q is None:
-                q = find_quote(val, segments, min_len=2)
             already = any(
                 e.get("field") == field_path and str(val) in str(e.get("quote") or "")
                 for e in evidence

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactElement } from "react";
 import { errorCode, errorText, formatBytes, fmtTime, get, post, shortSha } from "../api";
 import type { PlanEntry, PlanView, TaskDetail } from "../types";
 import type { Route } from "../App";
@@ -70,6 +70,7 @@ export default function PreviewPage({ taskId, navigate }: { taskId: string; navi
   const [q, setQ] = useState("");
   const [opFilter, setOpFilter] = useState("all");
   const [dimensionFilter, setDimensionFilter] = useState("all");
+  const [viewMode, setViewMode] = useState<"table" | "tree">("table");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -178,6 +179,55 @@ export default function PreviewPage({ taskId, navigate }: { taskId: string; navi
       return true;
     });
   }, [entries, q, opFilter, dimensionFilter]);
+
+  // FR-08 目录树：按目标相对路径（COPY 项）或源相对路径（SKIP 项）分组，
+  // 每个节点带文件数、预估复制空间、异常与跳过数，叶子显示 原名 → 目标名。
+  const tree = useMemo(() => {
+    interface TreeNode {
+      name: string;
+      path: string;
+      dirs: Map<string, TreeNode>;
+      files: PlanEntry[];
+    }
+    const root: TreeNode = { name: "(目标目录)", path: "", dirs: new Map(), files: [] };
+    const dirKey = (rel: string) => {
+      const parts = rel.split("/");
+      parts.pop();
+      return parts.join("/");
+    };
+    for (const e of filtered) {
+      const rel = e.operation === "COPY" ? e.target_rel || "" : e.source_rel || "";
+      const dir = dirKey(rel);
+      const parts = dir ? dir.split("/") : [];
+      let node = root;
+      let acc = "";
+      for (const part of parts) {
+        acc = acc ? `${acc}/${part}` : part;
+        let child = node.dirs.get(part);
+        if (!child) {
+          child = { name: part, path: acc, dirs: new Map(), files: [] };
+          node.dirs.set(part, child);
+        }
+        node = child;
+      }
+      node.files.push(e);
+    }
+    const stats = (node: TreeNode): { files: number; bytes: number; skipped: number; conflicts: number } => {
+      let files = node.files.length;
+      let bytes = node.files.filter((e) => e.operation === "COPY").reduce((a, e) => a + (e.size || 0), 0);
+      let skipped = node.files.filter((e) => e.operation === "SKIP").length;
+      let conflicts = node.files.filter((e) => Boolean(e.conflict) || Boolean(e.insufficient_evidence)).length;
+      for (const child of node.dirs.values()) {
+        const cs = stats(child);
+        files += cs.files;
+        bytes += cs.bytes;
+        skipped += cs.skipped;
+        conflicts += cs.conflicts;
+      }
+      return { files, bytes, skipped, conflicts };
+    };
+    return { root, stats };
+  }, [filtered]);
 
   return (
     <div className="page">
@@ -379,6 +429,24 @@ export default function PreviewPage({ taskId, navigate }: { taskId: string; navi
                   <option value="COPY">仅 COPY</option>
                   <option value="SKIP">仅 SKIP</option>
                 </select>
+                <div className="segmented" role="tablist" aria-label="视图切换">
+                  <button
+                    type="button"
+                    className={`ghost ${viewMode === "table" ? "active" : ""}`}
+                    data-testid="plan-view-table"
+                    onClick={() => setViewMode("table")}
+                  >
+                    表格
+                  </button>
+                  <button
+                    type="button"
+                    className={`ghost ${viewMode === "tree" ? "active" : ""}`}
+                    data-testid="plan-view-tree"
+                    onClick={() => setViewMode("tree")}
+                  >
+                    目录树
+                  </button>
+                </div>
                 <input
                   data-testid="plan-search"
                   type="search"
@@ -392,6 +460,48 @@ export default function PreviewPage({ taskId, navigate }: { taskId: string; navi
             <div className="hint">
               原始路径 → 目标路径 → 执行操作：每个文件均有明确的 COPY 或 SKIP 状态。筛选仅影响查看，不改变执行范围；执行范围始终是冻结计划中的全部条目，分析、审核与预览均不写入源目录或目标目录。
             </div>
+            {viewMode === "tree" && (
+              <div className="plan-tree" data-testid="plan-tree">
+                {(function renderNode(node: typeof tree.root, depth: number): ReactElement {
+                  const st = tree.stats(node);
+                  return (
+                    <div key={node.path || "root"} className="plan-tree-node">
+                      <div className="plan-tree-row" style={{ paddingLeft: 8 + depth * 18 }}>
+                        <span className="mono">{depth === 0 ? node.name : `${node.name}/`}</span>
+                        <span className="muted small">
+                          {st.files} 项 · {formatBytes(st.bytes)}
+                          {st.skipped > 0 ? ` · 跳过 ${st.skipped}` : ""}
+                          {st.conflicts > 0 ? ` · 异常 ${st.conflicts}` : ""}
+                        </span>
+                      </div>
+                      {[...node.dirs.values()].map((child) => renderNode(child, depth + 1))}
+                      {node.files.map((e) => (
+                        <div key={e.file_id} className="plan-tree-row plan-tree-file" style={{ paddingLeft: 8 + (depth + 1) * 18 }}>
+                          <span className={`badge ${e.operation === "COPY" ? "ok" : "muted"}`}>{e.operation}</span>
+                          <span>
+                            <span className="mono muted">{e.original_name || e.source_rel}</span>
+                            <span className="compare-arrow">→</span>
+                            <span className="mono">{e.suggested_name || (e.operation === "COPY" ? e.target_rel : "—")}</span>
+                          </span>
+                          <span className="muted small">
+                            {formatBytes(e.size)}
+                            {e.skip_reason ? ` · ${e.skip_reason}` : ""}
+                            {e.conflict ? " · 命名冲突" : ""}
+                            {e.insufficient_evidence ? " · 证据不足" : ""}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })(tree.root, 0)}
+                {filtered.length === 0 && (
+                  <div className="empty" data-testid="plan-tree-empty">
+                    当前筛选条件下没有条目。
+                  </div>
+                )}
+              </div>
+            )}
+            {viewMode === "table" && (
             <div className="table-scroll">
               <table className="table" data-testid="plan-table">
                 <thead>
@@ -476,6 +586,7 @@ export default function PreviewPage({ taskId, navigate }: { taskId: string; navi
                 </tbody>
               </table>
             </div>
+            )}
           </section>
 
           <section className="card confirm-card" data-testid="confirm-panel">

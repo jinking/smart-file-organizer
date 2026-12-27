@@ -312,18 +312,23 @@ export default function ExecutionPage({ taskId, navigate }: { taskId: string; na
               <div>
                 <span className="k">原件完整性</span>
                 <span className="v" data-testid="source-integrity">
-                  {rep.source_integrity.all_unchanged ? "原件未变化" : "检测到变化"}（校验 {rep.source_integrity.checked} 项）
+                  {rep.source_integrity.computed === false
+                    ? "执行完成后校验（进行中不重复重哈希）"
+                    : rep.source_integrity.all_unchanged
+                      ? `原件未变化（校验 ${rep.source_integrity.checked} 项）`
+                      : `检测到变化（校验 ${rep.source_integrity.checked} 项）`}
                 </span>
               </div>
               <div>
                 <span className="k">副本完整性</span>
                 <span className="v" data-testid="output-integrity">
-                  {rep.output_integrity.checked === 0
-                    ? "尚未校验副本"
-                    : rep.output_integrity.all_verified
-                      ? "全部副本 SHA-256 一致"
-                      : "存在不一致"}
-                  （校验 {rep.output_integrity.checked} 项）
+                  {rep.output_integrity.computed === false
+                    ? "执行完成后校验（进行中不重复重哈希）"
+                    : rep.output_integrity.checked === 0
+                      ? "尚未校验副本"
+                      : rep.output_integrity.all_verified
+                        ? `全部副本 SHA-256 一致（校验 ${rep.output_integrity.checked} 项）`
+                        : `存在不一致（校验 ${rep.output_integrity.checked} 项）`}
                 </span>
               </div>
             </div>

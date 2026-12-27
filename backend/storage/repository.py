@@ -284,6 +284,24 @@ class Store:
         row = self.conn.execute("SELECT * FROM profiles WHERE file_id = ?", (file_id,)).fetchone()
         if row is None:
             return None
+        return self._profile_row(row)
+
+    def get_profiles(self, file_ids: list[str]) -> dict[str, dict[str, Any] | None]:
+        """Batch profile fetch for view builders (avoids one query per file)."""
+        out: dict[str, dict[str, Any] | None] = {fid: None for fid in file_ids}
+        ids = list(dict.fromkeys(file_ids))
+        # SQLite has a parameter limit; chunk to stay well below it.
+        for start in range(0, len(ids), 500):
+            chunk = ids[start : start + 500]
+            rows = self.conn.execute(
+                f"SELECT * FROM profiles WHERE file_id IN ({','.join('?' for _ in chunk)})", chunk
+            ).fetchall()
+            for r in rows:
+                out[r["file_id"]] = self._profile_row(r)
+        return out
+
+    @staticmethod
+    def _profile_row(row: Any) -> dict[str, Any]:
         d = dict(row)
         return {
             "file_id": d["file_id"],
@@ -301,6 +319,42 @@ class Store:
         }
 
     # ------------------------------------------------------------------- cache
+    def get_taxonomy_cache(self, digest: str) -> dict[str, Any] | None:
+        row = self.conn.execute("SELECT * FROM taxonomy_cache WHERE digest = ?", (digest,)).fetchone()
+        if row is None:
+            return None
+        d = dict(row)
+        return {
+            "digest": d["digest"],
+            "taxonomy": json.loads(d["taxonomy_json"]),
+            "model": d["model"],
+            "prompt_version": d["prompt_version"],
+            "schema_version": d["schema_version"],
+            "created_at": d["created_at"],
+        }
+
+    def put_taxonomy_cache(
+        self,
+        digest: str,
+        taxonomy: dict[str, Any],
+        *,
+        model: str,
+        prompt_version: str,
+        schema_version: str,
+    ) -> None:
+        self.conn.execute(
+            """INSERT INTO taxonomy_cache (digest, taxonomy_json, model, prompt_version, schema_version, created_at)
+               VALUES (?, ?, ?, ?, ?, ?)
+               ON CONFLICT(digest) DO UPDATE SET
+                 taxonomy_json=excluded.taxonomy_json,
+                 model=excluded.model,
+                 prompt_version=excluded.prompt_version,
+                 schema_version=excluded.schema_version,
+                 created_at=excluded.created_at""",
+            (digest, json.dumps(taxonomy, ensure_ascii=False), model, prompt_version, schema_version, utc_now()),
+        )
+        self.conn.commit()
+
     def get_cache(self, cache_key: str) -> dict[str, Any] | None:
         row = self.conn.execute("SELECT * FROM llm_cache WHERE cache_key = ?", (cache_key,)).fetchone()
         if row is None:
@@ -1093,6 +1147,28 @@ class Store:
             "payload": json.loads(d["payload_json"] or "{}"),
             "created_at": d["created_at"],
         }
+
+    # ------------------------------------------- relations freshness (P1 fix)
+    def mark_relations_dirty(self, task_id: str) -> None:
+        """Invalidate stored relations + global validation for a task.
+
+        Called whenever a write changes their inputs (classification decisions,
+        confirmed taxonomy, profiles).  Reads never compute or write on their
+        own: they only recompute once when the flag is set.  DELETE + flag in a
+        single commit so a crash in between cannot leave stale rows marked clean.
+        """
+        self.conn.execute("DELETE FROM file_relations WHERE task_id = ?", (task_id,))
+        self.conn.execute("DELETE FROM global_validations WHERE task_id = ?", (task_id,))
+        self.conn.execute("UPDATE tasks SET relations_dirty = 1 WHERE id = ?", (task_id,))
+        self.conn.commit()
+
+    def relations_dirty(self, task_id: str) -> bool:
+        row = self.conn.execute("SELECT relations_dirty FROM tasks WHERE id = ?", (task_id,)).fetchone()
+        return bool(row and row["relations_dirty"])
+
+    def clear_relations_dirty(self, task_id: str) -> None:
+        self.conn.execute("UPDATE tasks SET relations_dirty = 0 WHERE id = ?", (task_id,))
+        self.conn.commit()
 
     # ------------------------------------------------------------------ counts
     def task_counts(self, task_id: str) -> dict[str, Any]:

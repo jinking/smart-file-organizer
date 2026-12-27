@@ -13,6 +13,7 @@ instructions. The provider does not expose tool calling.
 from __future__ import annotations
 
 import json
+import random
 import threading
 import time
 from dataclasses import dataclass, field
@@ -126,11 +127,13 @@ class OpenAICompatibleProvider:
         api_key: str | None = None,
         client: Any | None = None,
         sleep: Any = time.sleep,
+        rand: Any = random.random,
     ) -> None:
         self.cfg = cfg
         self._api_key = api_key
         self._client = client
         self._sleep = sleep
+        self._rand = rand
         self._client_lock = threading.Lock()
 
     @property
@@ -227,8 +230,11 @@ class OpenAICompatibleProvider:
                     break
                 except Exception as exc:  # noqa: BLE001 - classified below
                     if _is_retryable(exc) and retry < self.cfg.max_retries:
-                        # 429/5xx: exponential backoff capped at 8s (first retry 0.5s).
-                        self._sleep(min(0.5 * (2**retry), 8.0))
+                        # 429/5xx: exponential backoff capped at 8s (first retry 0.5s),
+                        # with full jitter so concurrent workers do not retry in lock-step
+                        # and re-trigger the same rate limit together.
+                        base = min(0.5 * (2**retry), 8.0)
+                        self._sleep(base * (0.5 + 0.5 * self._rand()))
                         continue
                     status = getattr(exc, "status_code", None)
                     raise LLMResponseError(

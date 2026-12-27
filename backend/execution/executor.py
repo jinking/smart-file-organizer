@@ -784,8 +784,15 @@ def cleanup_outputs(
     }
 
 
-def execution_report(store: Any, execution_id: str) -> dict[str, Any]:
-    """Closed, auditable execution report computed from the journal and verified hashes."""
+def execution_report(store: Any, execution_id: str, *, rehash: bool = True) -> dict[str, Any]:
+    """Closed, auditable execution report computed from the journal and verified hashes.
+
+    ``rehash`` controls the full source/output SHA-256 re-read.  While an
+    execution is still QUEUED/EXECUTING the result is not final and the UI
+    polls this view every 400 ms, so callers that only need progress read it
+    with ``rehash=False`` (see service.execution_view); terminal-state reports
+    and report downloads always re-verify.
+    """
     ex = store.get_execution(execution_id)
     if ex is None:
         raise ExecutionError("EXECUTION_NOT_FOUND", f"unknown execution: {execution_id}")
@@ -795,6 +802,7 @@ def execution_report(store: Any, execution_id: str) -> dict[str, Any]:
     items = store.list_execution_items(execution_id)
     copy_items = [it for it in items if it["operation"] == "COPY"]
     skip_items = [it for it in items if it["operation"] == "SKIP"]
+    integrity_computed = bool(rehash) and ex["state"] not in ("QUEUED", "EXECUTING")
 
     item_counts: dict[str, int] = {}
     for it in items:
@@ -816,38 +824,42 @@ def execution_report(store: Any, execution_id: str) -> dict[str, Any]:
     target_root = plan.get("target_root", "")
     source_root = plan.get("source_root", "")
     source_checks: list[dict[str, Any]] = []
-    for it in copy_items:
-        if not it.get("expected_sha256"):
-            continue
-        try:
-            sha, size = hash_file_beneath(source_root, it["source_rel"])
-            ok = sha == it["expected_sha256"] and size == int(it["size"])
-            source_checks.append(
-                {"file_id": it["file_id"], "source_rel": it["source_rel"], "ok": ok, "sha256": sha, "size": size}
-            )
-        except PathSafetyError as exc:
-            source_checks.append(
-                {"file_id": it["file_id"], "source_rel": it["source_rel"], "ok": False, "error": str(exc)}
-            )
-        except OSError as exc:
-            source_checks.append(
-                {"file_id": it["file_id"], "source_rel": it["source_rel"], "ok": False, "error": str(exc)}
-            )
     output_checks: list[dict[str, Any]] = []
-    for it in copy_items:
-        if it["state"] != "VERIFIED":
-            continue
-        status, sha, size = _hash_under_target(target_root, it["owned_output_ref"] or it["target_rel"] or "")
-        ok = status == "ok" and sha == it["expected_sha256"] and size == int(it["size"])
-        output_checks.append(
-            {
-                "file_id": it["file_id"],
-                "target_rel": it["target_rel"],
-                "ok": ok,
-                "sha256": sha,
-                "status": status,
-            }
-        )
+    # Full re-hash only when it can be meaningful: a running execution's files
+    # are still being written and polling must stay cheap (was ~1 s per 400 ms
+    # poll on a 90 MB dataset, competing with the copy itself).
+    if integrity_computed:
+        for it in copy_items:
+            if not it.get("expected_sha256"):
+                continue
+            try:
+                sha, size = hash_file_beneath(source_root, it["source_rel"])
+                ok = sha == it["expected_sha256"] and size == int(it["size"])
+                source_checks.append(
+                    {"file_id": it["file_id"], "source_rel": it["source_rel"], "ok": ok, "sha256": sha, "size": size}
+                )
+            except PathSafetyError as exc:
+                source_checks.append(
+                    {"file_id": it["file_id"], "source_rel": it["source_rel"], "ok": False, "error": str(exc)}
+                )
+            except OSError as exc:
+                source_checks.append(
+                    {"file_id": it["file_id"], "source_rel": it["source_rel"], "ok": False, "error": str(exc)}
+                )
+        for it in copy_items:
+            if it["state"] != "VERIFIED":
+                continue
+            status, sha, size = _hash_under_target(target_root, it["owned_output_ref"] or it["target_rel"] or "")
+            ok = status == "ok" and sha == it["expected_sha256"] and size == int(it["size"])
+            output_checks.append(
+                {
+                    "file_id": it["file_id"],
+                    "target_rel": it["target_rel"],
+                    "ok": ok,
+                    "sha256": sha,
+                    "status": status,
+                }
+            )
 
     duration = _iso_seconds(ex.get("started_at"), ex.get("finished_at"))
     return {
@@ -896,12 +908,14 @@ def execution_report(store: Any, execution_id: str) -> dict[str, Any]:
         "bytes_written": int(ex["bytes_written"]),
         "source_integrity": {
             "scope": "planned COPY source files re-hashed after the run",
+            "computed": integrity_computed,
             "checked": len(source_checks),
             "all_unchanged": all(c["ok"] for c in source_checks) if source_checks else None,
             "files": source_checks,
             "note": "verifiable evidence only; cannot rule out external processes outside this process",
         },
         "output_integrity": {
+            "computed": integrity_computed,
             "checked": len(output_checks),
             "all_verified": all(c["ok"] for c in output_checks) if output_checks else None,
             "files": output_checks,

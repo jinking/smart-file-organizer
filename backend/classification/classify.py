@@ -453,6 +453,28 @@ def _decision_schema_errors(data: Any) -> list[str]:
     return [f"{'/'.join(str(p) for p in e.absolute_path) or '(root)'}: {e.message}" for e in errors]
 
 
+def _classify_cache_key(payload: dict[str, Any], *, prompt_version: str, model: str) -> str:
+    """Content-addressed key for P03 model decisions.
+
+    Excludes volatile identity fields (file_id / taxonomy_id / version) so the
+    same file+profile+taxonomy content reuses a prior decision even after a
+    re-classification run; includes scope fields (prompt/schema/model/schema
+    version) so policy changes invalidate it.
+    """
+    stable = copy.deepcopy(payload)
+    stable.pop("file_id", None)
+    stable.pop("taxonomy_id", None)
+    stable.pop("taxonomy_version", None)
+    body = {
+        "payload": stable,
+        "prompt_version": prompt_version,
+        "model": model,
+        "schema_version": decision_schema_version(),
+    }
+    canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return "p03:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
 def _call_classify_model(
     *,
     store: Any,
@@ -468,6 +490,40 @@ def _call_classify_model(
     """Returns (validated raw model decision | None, error_code | None, model, corrections)."""
     schema = augment_decision_schema(load_decision_schema())
     corrections: list[str] = []
+    cache_key = _classify_cache_key(payload, prompt_version=prompt_version, model=cfg.llm.model)
+    cached = store.get_cache(cache_key)
+    if cached is not None:
+        data = copy.deepcopy(cached["profile"])
+        # Re-apply server-owned identity fields against the *current* taxonomy.
+        if isinstance(data, dict):
+            if data.get("file_id") != file_rec["id"]:
+                corrections.append("FILE_ID_OVERRIDDEN")
+                data["file_id"] = file_rec["id"]
+            if data.get("taxonomy_id") != payload["taxonomy_id"]:
+                corrections.append("TAXONOMY_ID_OVERRIDDEN")
+                data["taxonomy_id"] = payload["taxonomy_id"]
+            if data.get("taxonomy_version") != payload["taxonomy_version"]:
+                corrections.append("TAXONOMY_VERSION_OVERRIDDEN")
+                data["taxonomy_version"] = payload["taxonomy_version"]
+            cid = data.get("category_id")
+            if cid is not None and cid not in category_ids:
+                # Cached decision referenced a category that no longer exists in
+                # the current taxonomy: fall through to a fresh model call.
+                cached = None
+        if cached is not None:
+            store.log_llm_call(
+                task_id=task_id,
+                file_id=file_rec["id"],
+                kind=CLASSIFY_TASK,
+                model=cached["model"] or cfg.llm.model,
+                prompt_version=cached["prompt_version"] or prompt_version,
+                cache_key=cache_key,
+                cached=1,
+                latency_s=0.0,
+                attempts=0,
+                repaired=False,
+            )
+            return data, None, cached["model"] or cfg.llm.model, corrections
     sp = system_prompt
     for attempt in range(2):
         try:
@@ -519,6 +575,17 @@ def _call_classify_model(
             if cid is not None and cid not in category_ids:
                 errors.append(f"category_id not in taxonomy: {cid}")
         if not errors:
+            try:
+                store.put_cache(
+                    cache_key,
+                    data,
+                    raw_response=resp.raw_text,
+                    model=resp.model or cfg.llm.model,
+                    prompt_version=prompt_version,
+                    schema_version=decision_schema_version(),
+                )
+            except Exception:  # pragma: no cover - cache write must never fail a decision
+                pass
             return data, None, (resp.model or cfg.llm.model), corrections
         if attempt == 0:
             sp = (
@@ -744,7 +811,7 @@ def classify_task(
     # network latency). The decision loop below stays sequential and writes in
     # file order, so results are identical to the sequential path.
     model_prefetch: dict[str, tuple[dict[str, Any] | None, str | None, str, list[str]]] = {}
-    classify_workers = max(1, min(int(getattr(cfg.llm, "max_concurrency", 6) or 1), 16))
+    classify_workers = max(1, min(int(getattr(cfg.llm, "max_concurrency", 4) or 1), 16))
     if use_model and prov is not None and prompt is not None and classify_workers > 1:
         pending: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
         for f in files:

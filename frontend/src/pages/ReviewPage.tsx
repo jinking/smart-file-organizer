@@ -27,6 +27,7 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
   const [detail, setDetail] = useState<TaskDetail | null>(null);
   const [tax, setTax] = useState<TaxonomyPayload | null>(null);
   const [rows, setRows] = useState<FileRow[]>([]);
+  const [filesTotal, setFilesTotal] = useState<number | null>(null);
   const [policy, setPolicy] = useState<NamingPolicy | null>(null);
   const [filter, setFilter] = useState("all");
   const [catFilter, setCatFilter] = useState<string | null>(null);
@@ -42,18 +43,35 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
   const [showTaxEditor, setShowTaxEditor] = useState(false);
   const [showNaming, setShowNaming] = useState(false);
 
+  // Backend caps a single page at 500 items.  Keep loading pages until
+  // every file is present so counts, filters and bulk actions never act on a
+  // silently truncated list (previously page_size=500 was the whole world).
+  const PAGE_FETCH = 500;
+
   const reload = useCallback(async () => {
     try {
-      const [d, t, f, p, m] = await Promise.all([
+      const [d, t, p, m] = await Promise.all([
         get<TaskDetail>(`/api/v1/tasks/${taskId}`),
         get<TaxonomyPayload>(`/api/v1/tasks/${taskId}/taxonomy`),
-        get<FilesResponse>(`/api/v1/tasks/${taskId}/files?page_size=500&sort=path`),
         get<{ policy: NamingPolicy }>(`/api/v1/tasks/${taskId}/naming-policy`),
         get<Meta>("/api/v1/meta"),
       ]);
+      let items: FileRow[] = [];
+      let page = 1;
+      let total = 0;
+      for (;;) {
+        const f = await get<FilesResponse>(
+          `/api/v1/tasks/${taskId}/files?page_size=${PAGE_FETCH}&page=${page}&sort=path`,
+        );
+        items = items.concat(f.items);
+        total = f.total;
+        page += 1;
+        if (f.items.length === 0 || items.length >= f.total || page > 200) break;
+      }
       setDetail(d);
       setTax(t);
-      setRows(f.items);
+      setRows(items);
+      setFilesTotal(total);
       setPolicy(p.policy);
       setMeta(m);
       setRefreshToken((x) => x + 1);
@@ -261,8 +279,11 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
   }
 
   const decisions = detail?.decisions;
-  const needClassify = Boolean(confirmed && rows.length > 0 && (decisions?.unclassified ?? 0) === rows.length);
-  const hasDecisions = Boolean(confirmed && rows.length > 0 && !needClassify);
+  // Use the server's true file total (also returned on every files page) for
+  // "全部文件": rows.length is only the number of loaded rows.
+  const allFileCount = filesTotal ?? rows.length;
+  const needClassify = Boolean(confirmed && allFileCount > 0 && (decisions?.unclassified ?? 0) === allFileCount);
+  const hasDecisions = Boolean(confirmed && allFileCount > 0 && !needClassify);
 
   return (
     <div className="page">
@@ -303,6 +324,11 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
           <div className="hint">
             源目录：<span className="mono">{detail.source_root}</span> · 原件未修改 · 修改分类、名称、命名规则或跳过项都会使旧计划与旧确认失效
           </div>
+          {filesTotal !== null && rows.length < filesTotal && (
+            <div className="banner info" data-testid="files-truncated">
+              文件数量较多：已加载 {rows.length} / {filesTotal} 项（分页上限），当前统计与批量操作仅覆盖已加载部分。
+            </div>
+          )}
           <div className="blockers" data-testid="execution-blockers">
             <b>执行阻塞提示：</b>
             {(detail.execution_blockers || []).length > 0 ? (
@@ -406,7 +432,7 @@ export default function ReviewPage({ taskId, navigate }: { taskId: string; navig
                 }}
               >
                 <span>全部文件</span>
-                <span className="count">{rows.length}</span>
+                <span className="count">{allFileCount}</span>
               </button>
               {confirmed.taxonomy.categories.map((c) => (
                 <button

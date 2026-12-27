@@ -12,6 +12,7 @@ Rules (docs/03 §3, specs/prompts.md P01):
 from __future__ import annotations
 
 import copy
+import functools
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -22,16 +23,26 @@ _WS = re.compile(r"\s+")
 
 META_ONLY_STATUSES = {"METADATA_ONLY", "UNKNOWN", "FAILED"}
 
+# Fields that may carry an evidence item.  Leaf fields only: container names
+# ("dates", "identifiers", "entities") are deliberately NOT here.  An evidence
+# item attached to a container is indistinguishable from a blanket assertion
+# that says nothing about which value it supports, so it cannot make a
+# critical fact (e.g. identifiers.contract_number) traceable.
 ALLOWED_FIELDS = {
     "file_id", "title", "summary", "document_type", "domain", "business_purpose",
-    "topics", "entities", "entities.organizations", "entities.persons", "entities.projects",
-    "entities.products", "entities.models", "dates", "dates.issue_date", "dates.signed_date",
-    "dates.expiry_date", "identifiers", "identifiers.document_number",
+    "topics", "entities.organizations", "entities.persons", "entities.projects",
+    "entities.products", "entities.models", "dates.issue_date", "dates.signed_date",
+    "dates.expiry_date", "identifiers.document_number",
     "identifiers.contract_number", "version", "keywords", "basis", "evidence",
     "needs_review", "review_reasons",
     # V1.1 semantic separation fields
     "file_format", "business_category", "content_parsed", "field_sources", "source_file",
 }
+
+# Legacy/structural containers some models still emit as evidence.field.
+# Rejected explicitly (CONTAINER_FIELD_NOT_ALLOWED) so existing stored profiles
+# and the model output log show a clear reason instead of a generic unknown field.
+CONTAINER_EVIDENCE_FIELDS = {"entities", "dates", "identifiers"}
 
 # Leaf names models commonly use for nested fields; normalized to canonical paths.
 FIELD_ALIASES = {
@@ -112,12 +123,16 @@ def _set_path(profile: dict[str, Any], path: str, value: Any) -> None:
 
 
 def _covered(field_path: str, ev_field: str) -> bool:
-    if ev_field == field_path:
-        return True
-    if field_path.startswith(ev_field + "."):
-        return True
-    parent = field_path.rsplit(".", 1)[0] if "." in field_path else None
-    return parent is not None and ev_field == parent
+    """Whether one validated evidence item can substantiate ``field_path``.
+
+    Deliberately strict: an evidence item covers only the exact field it is
+    attached to.  Container evidence (e.g. field="identifiers" or "dates")
+    must not cover a leaf fact such as identifiers.contract_number or
+    dates.issue_date — that would let an arbitrary quote validate any value
+    in the container.  Alias normalization happens before this check, so a
+    model using a leaf alias (e.g. "contract_number") is unaffected.
+    """
+    return ev_field == field_path
 
 
 def _dedupe(items: list[str]) -> list[str]:
@@ -160,7 +175,9 @@ def validate_profile(
         locator = str(ev.get("locator", ""))
         reason: str | None = None
         actual_source = source
-        if field_name not in ALLOWED_FIELDS:
+        if field_name in CONTAINER_EVIDENCE_FIELDS:
+            reason = "CONTAINER_FIELD_NOT_ALLOWED"
+        elif field_name not in ALLOWED_FIELDS:
             reason = "UNKNOWN_FIELD"
         elif source in ("TEXT_SEGMENT", "OCR"):
             if meta_only or not seg_map:
@@ -260,40 +277,67 @@ def _nospace(text: str) -> str:
     return _WS.sub("", str(text or ""))
 
 
+@functools.lru_cache(maxsize=64)
+def _segment_nospace_index(text: str) -> tuple[str, tuple[int, ...]]:
+    """Whitespace-stripped view of a segment + original-char index (cached).
+
+    Building this mapping inside find_quote for every call was the dominant
+    cost when one profile enriches many entity values against the same long
+    segments (each call re-walked the whole segment text).  The mapping is a
+    pure function of the text, so a small bounded LRU is safe.
+    """
+    chars: list[str] = []
+    idx: list[int] = []
+    for i, ch in enumerate(text):
+        if not ch.isspace():
+            chars.append(ch)
+            idx.append(i)
+    return "".join(chars), tuple(idx)
+
+
 def find_quote(value: str, segments: list[dict[str, Any]], *, min_len: int = 4) -> dict[str, Any] | None:
     """Locate the longest substring of ``value`` inside the given segments.
 
     Returns a TEXT_SEGMENT evidence dict whose quote is an exact substring of
     the segment (original spacing kept), or None when no substring of at least
     ``min_len`` non-space characters can be found.
+
+    Semantics preserved: the longest whitespace-insensitive common substring,
+    leftmost window in ``value`` first, first segment that contains it.  The
+    whitespace-free segment view is cached per segment text, and a verbatim
+    hit of the whole value (necessarily the longest possible match) short-
+    circuits the length search.
     """
     target = _nospace(value)
     if len(target) < min_len:
         return None
     for seg in segments or []:
         text = str(seg.get("text") or "")
-        chars: list[str] = []
-        idx: list[int] = []
-        for i, ch in enumerate(text):
-            if not ch.isspace():
-                chars.append(ch)
-                idx.append(i)
-        ns = "".join(chars)
+        ns, idx = _segment_nospace_index(text)
         if not ns:
             continue
-        max_len = min(len(target), len(ns))
-        for size in range(max_len, min_len - 1, -1):
-            for start in range(0, len(target) - size + 1):
-                sub = target[start : start + size]
-                pos = ns.find(sub)
+        pos = -1
+        size = 0
+        if target in ns:
+            pos, size = ns.find(target), len(target)
+        else:
+            max_len = min(len(target), len(ns))
+            for cand in range(max_len, min_len - 1, -1):
+                for start in range(0, len(target) - cand + 1):
+                    p = ns.find(target[start : start + cand])
+                    if p >= 0:
+                        pos, size = p, cand
+                        break
                 if pos >= 0:
-                    quote = text[idx[pos] : idx[pos + size - 1] + 1]
-                    return {
-                        "source": "TEXT_SEGMENT",
-                        "source_ref": seg["segment_id"],
-                        "quote": quote[:240],
-                        "locator": seg.get("locator", ""),
-                    }
+                    break
+        if pos >= 0:
+            quote = text[idx[pos] : idx[pos + size - 1] + 1]
+            return {
+                "source": "TEXT_SEGMENT",
+                "source_ref": seg["segment_id"],
+                "quote": quote[:240],
+                "locator": seg.get("locator", ""),
+            }
     return None
 
 

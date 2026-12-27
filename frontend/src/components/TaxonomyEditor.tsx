@@ -35,6 +35,8 @@ export default function TaxonomyEditor({
 }) {
   const [dimension, setDimension] = useState(doc.primary_dimension);
   const [rationale, setRationale] = useState(doc.rationale);
+  const [mergeFrom, setMergeFrom] = useState<string | null>(null);
+  const [mergeInto, setMergeInto] = useState<string>("");
   const [cats, setCats] = useState<EditCat[]>(() =>
     doc.categories.map((c) => ({
       category_id: c.category_id,
@@ -70,6 +72,50 @@ export default function TaxonomyEditor({
     setCats((prev) => prev.filter((_, i) => i !== idx));
   }
 
+  function mergeCategories() {
+    if (!mergeFrom || !mergeInto || mergeFrom === mergeInto) return;
+    setCats((prev) => {
+      const from = prev.find((c) => c.category_id === mergeFrom);
+      const into = prev.find((c) => c.category_id === mergeInto);
+      if (!from || !into) return prev;
+      const merged: EditCat = {
+        ...into,
+        definition: into.definition.trim() ? into.definition : from.definition,
+        include: [into.include, from.include].filter(Boolean).join("，"),
+        exclude: [into.exclude, from.exclude].filter(Boolean).join("，"),
+        representative_file_ids: [...new Set([...into.representative_file_ids, ...from.representative_file_ids])],
+      };
+      // Any category whose parent was the merged-away category now points at the survivor.
+      const rehomed = prev
+        .filter((c) => c.category_id !== mergeFrom)
+        .map((c) => (c.parent_id === mergeFrom ? { ...c, parent_id: mergeInto } : c))
+        .map((c) => (c.category_id === mergeInto ? merged : c));
+      return rehomed;
+    });
+    setMergeFrom(null);
+    setMergeInto("");
+  }
+
+  // Split the category at ``idx`` into a new sibling: the new category starts
+  // with the rule words moved over by the user, so the original keeps its
+  // identity and the new one can be renamed/edited freely.
+  function splitCategory(idx: number) {
+    setCats((prev) => {
+      const src = prev[idx];
+      if (!src) return prev;
+      const next: EditCat = {
+        category_id: newCategoryId(),
+        name: `${src.name || "未命名"}（拆分）`,
+        definition: "",
+        parent_id: src.parent_id,
+        include: "",
+        exclude: "",
+        representative_file_ids: [],
+      };
+      return [...prev, next];
+    });
+  }
+
   function save() {
     const categories: Category[] = cats.map((c) => ({
       category_id: c.category_id,
@@ -102,6 +148,7 @@ export default function TaxonomyEditor({
             <th>定义</th>
             <th>包含词（逗号分隔）</th>
             <th>排除词</th>
+            <th>上级类别</th>
             <th></th>
           </tr>
         </thead>
@@ -132,14 +179,76 @@ export default function TaxonomyEditor({
                 <input value={c.exclude} onChange={(e) => update(i, { exclude: e.target.value })} aria-label={`类别 ${i + 1} 排除词`} />
               </td>
               <td>
-                <button className="link danger-text" onClick={() => removeCategory(i)} aria-label={`删除类别 ${c.name || i + 1}`}>
-                  删除
-                </button>
+                <select
+                  value={c.parent_id ?? ""}
+                  data-testid={`tax-parent-${i}`}
+                  aria-label={`类别 ${i + 1} 上级类别`}
+                  onChange={(e) => update(i, { parent_id: e.target.value ? e.target.value : null })}
+                >
+                  <option value="">（顶层）</option>
+                  {cats
+                    .filter((o) => o.category_id !== c.category_id)
+                    .map((o) => (
+                      <option key={o.category_id} value={o.category_id}>
+                        {o.name || o.category_id}
+                      </option>
+                    ))}
+                </select>
+              </td>
+              <td>
+                <div className="row gap-xs">
+                  <button className="link" onClick={() => splitCategory(i)} aria-label={`拆分类别 ${c.name || i + 1}`} data-testid={`tax-split-${i}`}>
+                    拆分
+                  </button>
+                  <button className="link danger-text" onClick={() => removeCategory(i)} aria-label={`删除类别 ${c.name || i + 1}`}>
+                    删除
+                  </button>
+                </div>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+      <div className="row gap-sm wrap" data-testid="tax-merge-controls">
+        <span className="muted">合并分类：</span>
+        <select
+          value={mergeFrom ?? ""}
+          data-testid="tax-merge-from"
+          aria-label="要合并掉的类别"
+          onChange={(e) => setMergeFrom(e.target.value || null)}
+        >
+          <option value="">选择要合并掉的类别</option>
+          {cats.map((c) => (
+            <option key={c.category_id} value={c.category_id}>
+              {c.name || c.category_id}
+            </option>
+          ))}
+        </select>
+        <span>并入</span>
+        <select
+          value={mergeInto}
+          data-testid="tax-merge-into"
+          aria-label="合并后的目标类别"
+          onChange={(e) => setMergeInto(e.target.value)}
+        >
+          <option value="">选择目标类别</option>
+          {cats
+            .filter((c) => c.category_id !== mergeFrom)
+            .map((c) => (
+              <option key={c.category_id} value={c.category_id}>
+                {c.name || c.category_id}
+              </option>
+            ))}
+        </select>
+        <button
+          className="ghost"
+          disabled={!mergeFrom || !mergeInto || mergeFrom === mergeInto}
+          onClick={mergeCategories}
+          data-testid="tax-merge-apply"
+        >
+          合并
+        </button>
+      </div>
       <div className="row gap">
         <button className="ghost" onClick={addCategory} data-testid="tax-add-category">
           + 添加类别

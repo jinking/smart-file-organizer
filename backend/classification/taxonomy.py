@@ -416,6 +416,18 @@ def _input_digest(payload: dict[str, Any], *, prompt_version: str, model: str, s
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def _taxonomy_cache_digest(payload: dict[str, Any], *, prompt_version: str, model: str, schema_ver: str, cfg: AppConfig) -> str:
+    """Stable cache key for a P02 draft: the payload minus volatile identity fields.
+
+    ``taxonomy_id`` / ``version`` change on every generation by design (a new
+    immutable version), so they must not take part in the cache identity;
+    everything that shapes the draft (clusters, representative profiles,
+    goal, constraints, prompt/schema/model) does.
+    """
+    stable = {k: v for k, v in payload.items() if k not in ("taxonomy_id", "version")}
+    return _input_digest(stable, prompt_version=prompt_version, model=model, schema_ver=schema_ver, cfg=cfg)
+
+
 def generate_taxonomy(
     store: Any,
     cfg: AppConfig,
@@ -495,43 +507,64 @@ def generate_taxonomy(
         taxonomy_id=taxonomy_id, version=version, user_goal=goal, context=context, cfg=cfg
     )
     digest = _input_digest(payload, prompt_version=prompt.version, model=cfg.llm.model, schema_ver=schema_ver, cfg=cfg)
+    cache_digest = _taxonomy_cache_digest(payload, prompt_version=prompt.version, model=cfg.llm.model, schema_ver=schema_ver, cfg=cfg)
 
     done: dict[str, Any] | None = None
     corrections: list[str] = []
     all_errors: list[str] = []
     system_prompt = prompt.text
-    for attempt in range(2):
-        out = _call_taxonomy_llm(store, cfg, task_id, prov, system_prompt, payload, prompt.version)
-        data = out["data"]
-        normalized, corr = server_normalize_taxonomy(data, taxonomy_id=taxonomy_id, version=version)
-        if attempt == 0:
+    cache_hit = False
+    cached = store.get_taxonomy_cache(cache_digest)
+    if cached is not None:
+        normalized, corr = server_normalize_taxonomy(
+            cached["taxonomy"], taxonomy_id=taxonomy_id, version=version
+        )
+        cached_errors = validate_taxonomy_schema(normalized) + validate_taxonomy_business(
+            normalized,
+            file_ids=file_ids,
+            max_depth=cfg.classification.max_taxonomy_depth,
+            max_categories=cfg.classification.max_taxonomy_categories,
+        )
+        if not cached_errors:
+            done = {"taxonomy": normalized, "model": cached["model"] or cfg.llm.model}
             corrections.extend(corr)
-            errors = validate_taxonomy_schema(normalized) + validate_taxonomy_business(
-                normalized,
-                file_ids=file_ids,
-                max_depth=cfg.classification.max_taxonomy_depth,
-                max_categories=cfg.classification.max_taxonomy_categories,
-            )
-            if not errors:
-                done = {"taxonomy": normalized, "model": out["model"]}
-                break
-            all_errors = errors
-            system_prompt = (
-                prompt.text
-                + "\n\n上一轮输出未通过服务端校验，必须修正以下问题后重新输出完整 JSON：\n- "
-                + "\n- ".join(all_errors[:10])
-            )
+            cache_hit = True
         else:
-            errors = validate_taxonomy_schema(normalized) + validate_taxonomy_business(
-                normalized,
-                file_ids=file_ids,
-                max_depth=cfg.classification.max_taxonomy_depth,
-                max_categories=cfg.classification.max_taxonomy_categories,
-            )
-            if not errors:
-                done = {"taxonomy": normalized, "model": out["model"]}
-            else:
+            # Stale/incompatible cache entry: ignore it and ask the model again.
+            cached = None
+    if done is None:
+        for attempt in range(2):
+            out = _call_taxonomy_llm(store, cfg, task_id, prov, system_prompt, payload, prompt.version)
+            data = out["data"]
+            normalized, corr = server_normalize_taxonomy(data, taxonomy_id=taxonomy_id, version=version)
+            if attempt == 0:
+                corrections.extend(corr)
+                errors = validate_taxonomy_schema(normalized) + validate_taxonomy_business(
+                    normalized,
+                    file_ids=file_ids,
+                    max_depth=cfg.classification.max_taxonomy_depth,
+                    max_categories=cfg.classification.max_taxonomy_categories,
+                )
+                if not errors:
+                    done = {"taxonomy": normalized, "model": out["model"]}
+                    break
                 all_errors = errors
+                system_prompt = (
+                    prompt.text
+                    + "\n\n上一轮输出未通过服务端校验，必须修正以下问题后重新输出完整 JSON：\n- "
+                    + "\n- ".join(all_errors[:10])
+                )
+            else:
+                errors = validate_taxonomy_schema(normalized) + validate_taxonomy_business(
+                    normalized,
+                    file_ids=file_ids,
+                    max_depth=cfg.classification.max_taxonomy_depth,
+                    max_categories=cfg.classification.max_taxonomy_categories,
+                )
+                if not errors:
+                    done = {"taxonomy": normalized, "model": out["model"]}
+                else:
+                    all_errors = errors
 
     if done is None:
         raise ClassificationError(
@@ -555,11 +588,23 @@ def generate_taxonomy(
             "clustering": context["clusters"],
             "profiles_sent": profile_count,
             "user_goal_sent": bool(goal),
+            "cache_hit": cache_hit,
         },
         model=done["model"],
         prompt_version=prompt.version,
         schema_version=schema_ver,
     )
+    if not cache_hit:
+        try:
+            store.put_taxonomy_cache(
+                cache_digest,
+                taxonomy,
+                model=done["model"],
+                prompt_version=prompt.version,
+                schema_version=schema_ver,
+            )
+        except Exception:  # pragma: no cover - cache write must never fail generation
+            pass
     new_rev = store.bump_task_revision(task_id, phase="REVIEW")
     return {"taxonomy": record, "revision": new_rev, "clusters": context["clusters"], "corrections": corrections}
 
@@ -632,6 +677,7 @@ def edit_taxonomy(
         prompt_version="",
         schema_version=taxonomy_schema_version(),
     )
+    store.mark_relations_dirty(task_id)
     new_rev = store.bump_task_revision(task_id, phase="REVIEW")
     store.add_review(
         task_id=task_id,
@@ -682,6 +728,7 @@ def confirm_taxonomy(
         return {"taxonomy": row, "revision": int(task["revision"]), "already_confirmed": True}
     store.supersede_taxonomies(task_id, keep_version=version)
     store.confirm_taxonomy_row(row["id"])
+    store.mark_relations_dirty(task_id)
     new_rev = store.bump_task_revision(task_id, phase="REVIEW")
     store.add_review(
         task_id=task_id,

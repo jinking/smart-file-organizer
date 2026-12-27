@@ -138,6 +138,11 @@ def batch_confirm(
                 actor=actor,
                 revision=revision,
             )
+    # Any state transition here changes inputs of relations/global validation
+    # (e.g. a newly confirmed item no longer counts as pending).  Invalidate so
+    # the next read recomputes once instead of serving the classify-time snapshot.
+    if to_confirm:
+        store.mark_relations_dirty(task_id)
     # Re-evaluate name collisions (cheap, deterministic); never downgrades user-confirmed items.
     policy = ensure_naming_policy(store, cfg, task_id)
     compute_name_collisions(
@@ -280,6 +285,9 @@ def review_file(
     decision["server_fields"] = sf
     revision = store.bump_task_revision(task_id, phase="REVIEW")
     store.upsert_decision(decision)
+    # Category decisions feed validate_global_classification (split-related etc.);
+    # invalidate so views never show the pre-edit verdict.
+    store.mark_relations_dirty(task_id)
     store.add_review(
         task_id=task_id,
         taxonomy_id=taxonomy["id"],

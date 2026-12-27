@@ -54,7 +54,9 @@ class LLMConfig:
     max_retries: int = 3
     # Concurrent remote model calls (profiling / classification); each call is
     # 20-60 s of network latency, so running a few in parallel dominates.
-    max_concurrency: int = 6
+    # 6 concurrent calls were observed to trigger MiniMax 429 on the default
+    # plan (docs/12_P5_BLIND.md); 4 keeps a margin while staying parallel.
+    max_concurrency: int = 4
 
 
 @dataclass

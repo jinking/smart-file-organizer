@@ -644,11 +644,13 @@ def create_app(
         all_files = store.list_files(plan["task_id"])
         files = {f["id"]: f for f in all_files}
         names: dict[str, dict[str, Any]] = {}
+        # One batched profile fetch for the whole plan view (was 2 x N queries:
+        # once for compute_task_names and again per entry below).
+        profiles_all = store.get_profiles([f["id"] for f in all_files])
         if tax is not None and decs:
             from backend.naming.naming import compute_task_names
             from backend.naming.policy import default_policy_dict
 
-            profiles_all = {f["id"]: store.get_profile(f["id"]) for f in all_files}
             policy = store.latest_naming_policy(plan["task_id"]) or default_policy_dict(ctx.cfg)
             names = compute_task_names(
                 files=all_files,
@@ -667,7 +669,7 @@ def create_app(
             d = decs.get(fid) or {}
             nm = names.get(fid) or {}
             sf = d.get("server_fields") or {}
-            prof_row = store.get_profile(fid)
+            prof_row = profiles_all.get(fid)
             prof_data = (prof_row or {}).get("profile") or {}
             orig_name = f.get("original_name")
             target_name = None

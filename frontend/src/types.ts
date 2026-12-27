@@ -536,8 +536,8 @@ export interface ExecutionReport {
   item_states: Record<string, number>;
   bytes_planned: number;
   bytes_written: number;
-  source_integrity: { scope: string; checked: number; all_unchanged: boolean; files: unknown[]; note?: string };
-  output_integrity: { checked: number; all_verified: boolean; files: unknown[] };
+  source_integrity: { scope: string; computed: boolean; checked: number; all_unchanged: boolean | null; files: unknown[]; note?: string };
+  output_integrity: { computed: boolean; checked: number; all_verified: boolean | null; files: unknown[] };
   items: ExecutionItem[];
   job: Job | null;
   running: boolean;
