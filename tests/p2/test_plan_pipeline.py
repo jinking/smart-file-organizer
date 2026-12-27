@@ -507,3 +507,43 @@ def test_cli_p2_commands_are_analysis_only(tmp_path, capsys) -> None:
     assert rc == 2
     err = json.loads(capsys.readouterr().out)
     assert err["code"] == "FILE_NOT_FOUND"
+
+
+def test_plan_preserves_system_file_skip_reason(tmp_path) -> None:
+    """A file skipped by a system rule keeps its own skip_reason (SYSTEM_FILE),
+    not the generic USER_SKIPPED."""
+    task = seed_task(tmp_path, goal="整理")
+    task.add("合同/采购合同.docx", contract_profile())
+    # simulate the scanner marking a system file SKIPPED/SYSTEM_FILE
+    task.add(".DS_Store", None, status="SKIPPED", skip_reason="SYSTEM_FILE", detected_type="dsstore")
+    prov = FakeP2Provider()
+    setup_confirmed_taxonomy(task, provider=prov)
+    classify_task(task.store, task.cfg, task.task_id, provider=prov)
+    rows = decisions_with_files(task.store, task.task_id)
+    proposed = [r["file_id"] for r in rows if r["review_state"] == "PROPOSED"]
+    if proposed:
+        rev = task.store.get_task(task.task_id)["revision"]
+        batch_confirm(task.store, task.cfg, task.task_id, proposed, expected_revision=rev)
+    out = build_plan_draft(task.store, task.cfg, task.task_id)
+    skip = {e["source_rel"]: e.get("skip_reason") for e in out["plan"]["entries"] if e["operation"] == "SKIP"}
+    assert skip.get(".DS_Store") == "SYSTEM_FILE", skip
+
+
+def test_plan_preserves_system_file_skip_reason(tmp_path) -> None:
+    """A file skipped by a system rule keeps its own skip_reason (SYSTEM_FILE),
+    not the generic USER_SKIPPED."""
+    task = seed_task(tmp_path, goal="整理")
+    task.add("合同/采购合同.docx", contract_profile())
+    # simulate the scanner marking a system file SKIPPED/SYSTEM_FILE
+    task.add(".DS_Store", None, status="SKIPPED", skip_reason="SYSTEM_FILE", detected_type="dsstore")
+    prov = FakeP2Provider()
+    setup_confirmed_taxonomy(task, provider=prov)
+    classify_task(task.store, task.cfg, task.task_id, provider=prov)
+    rows = decisions_with_files(task.store, task.task_id)
+    proposed = [r["file_id"] for r in rows if r["review_state"] == "PROPOSED"]
+    if proposed:
+        rev = task.store.get_task(task.task_id)["revision"]
+        batch_confirm(task.store, task.cfg, task.task_id, proposed, expected_revision=rev)
+    out = build_plan_draft(task.store, task.cfg, task.task_id)
+    skip = {e["source_rel"]: e.get("skip_reason") for e in out["plan"]["entries"] if e["operation"] == "SKIP"}
+    assert skip.get(".DS_Store") == "SYSTEM_FILE", skip

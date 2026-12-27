@@ -17,8 +17,39 @@ from pathlib import Path
 from backend.domain.models import FileRecord, FileStatus, new_id, utc_now
 
 PACKAGE_DIR_SUFFIXES = (".app", ".bundle")
+
+# OS / tool metadata files that are not user documents: never organized.
+# Matched by lowercase basename (exact) plus dot-prefixed hidden files.
+SYSTEM_FILE_NAMES = {
+    ".ds_store",
+    ".localized",
+    "thumbs.db",
+    "desktop.ini",
+    "$recycle.bin",
+    ".spotlight-v100",
+    ".documentrevisions-v100",
+    ".trashes",
+    ".fseventsd",
+    ".temporaryitems",
+    ".apdisk",
+    ".vol",
+    ".com.apple.timemachine.donotpresent",
+}
 _CHUNK = 1024 * 1024
 _magika_instance = None
+
+
+def is_system_file(name: str) -> bool:
+    """True for OS/tool metadata files that should be skipped, not organized."""
+    low = (name or "").strip().lower()
+    if not low:
+        return False
+    if low in SYSTEM_FILE_NAMES:
+        return True
+    # dot-prefixed hidden files/dirs are config/state, not user documents
+    if low.startswith(".") and low not in (".", ".."):
+        return True
+    return False
 
 
 def _magika():
@@ -160,6 +191,17 @@ def scan_source(
                         FileRecord(
                             id=new_id(), task_id=task_id, original_name=name, relative_path=rel,
                             kind="special", status=FileStatus.EXCLUDED.value, skip_reason="NON_REGULAR",
+                            created_at=now, updated_at=now,
+                        )
+                    )
+                    continue
+                if is_system_file(name):
+                    st = full.lstat()
+                    add(
+                        FileRecord(
+                            id=new_id(), task_id=task_id, original_name=name, relative_path=rel,
+                            kind="file", size=st.st_size, mtime_ns=st.st_mtime_ns,
+                            status=FileStatus.SKIPPED.value, skip_reason="SYSTEM_FILE",
                             created_at=now, updated_at=now,
                         )
                     )

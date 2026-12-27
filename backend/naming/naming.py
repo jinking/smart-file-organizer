@@ -39,9 +39,52 @@ _WINDOWS_RESERVED = {"CON", "PRN", "AUX", "NUL"} | {f"COM{i}" for i in range(1, 
 _DATE_RE = re.compile(r"(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})\s*日?")
 _DATE_ANY_RE = re.compile(r"\d{4}\s*[-/.年]\s*\d{1,2}\s*[-/.月]\s*\d{1,2}\s*日?")
 _WS = re.compile(r"\s+")
+
+# Extensions that a model occasionally leaves on a title/subject (e.g.
+# "LWScreenShot 2026-12-14 at 10.41.47.png").  Only these are stripped: using a
+# generic rsplit(".") would chop real dotted names like "Report v1.2".
+_KNOWN_TITLE_EXTENSIONS = {
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif", ".tiff", ".heic", ".svg",
+    ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".txt", ".md", ".rtf",
+    ".csv", ".json", ".xml", ".html", ".htm", ".zip", ".rar", ".7z", ".tar", ".gz",
+    ".mp3", ".wav", ".m4a", ".flac", ".mp4", ".mov", ".avi", ".mkv", ".epub", ".py",
+}
 _UNDERSCORES = re.compile(r"_{2,}")
 _PUNCT_RE = re.compile(r"[\s_\-—–·•,，、.。/\\:：;；'\"“”‘’()（）\[\]【】{}<>《》]+")
-_EDGE_PUNCT = re.compile(r"^[\s_\-—–·•,，、.。/\\:：;；()（）\[\]【】]+|[\s_\-—–·•,，、.。/\\:：;；()（）\[\]【】]+$")
+# Edge punctuation stripped from a subject.  Brackets are NOT included here:
+# a balanced pair such as "电子发票(普通发票)" must be kept intact.
+_EDGE_PUNCT = re.compile(r"^[\s_\-—–·•,，、.。/\\:：;；]+|[\s_\-—–·•,，、.。/\\:：;；]+$")
+_OPEN_BRACKETS = "([{（【《〈「『"
+_CLOSE_BRACKETS = ")]}）】》〉」』"
+
+
+def _strip_edge_punct(text: str) -> str:
+    """Strip leading/trailing punctuation, dropping edge brackets ONLY when unpaired."""
+    t = _EDGE_PUNCT.sub("", text)
+    changed = True
+    while changed and t:
+        changed = False
+        # a leading opening bracket with no matching close is dangling -> drop it
+        cand = t.lstrip()
+        if cand and cand[0] in _OPEN_BRACKETS and cand.count(cand[0]) > t.count(_matching_close(cand[0])):
+            t = _EDGE_PUNCT.sub("", cand[1:])
+            changed = True
+            continue
+        # a trailing closing bracket with no matching open is dangling -> drop it
+        cand = t.rstrip()
+        if cand and cand[-1] in _CLOSE_BRACKETS and cand.count(cand[-1]) > t.count(_matching_open(cand[-1])):
+            t = _EDGE_PUNCT.sub("", cand[:-1])
+            changed = True
+            continue
+    return t
+
+
+def _matching_open(close: str) -> str:
+    return {")": "(", "]": "[", "}": "{", "）": "（", "】": "【", "》": "《", "〉": "〈", "」": "「", "』": "『"}.get(close, close)
+
+
+def _matching_close(open_ch: str) -> str:
+    return {"(": ")", "[": "]", "{": "}", "（": "）", "【": "】", "《": "》", "〈": "〉", "「": "」", "『": "』"}.get(open_ch, open_ch)
 
 # Key business fields are never removed by deduplication or length fitting.
 KEY_FIELDS = {"document_number", "contract_number", "product_model", "version", "project"}
@@ -153,6 +196,64 @@ def _remove_ci(text: str, needle: str) -> str:
     return re.sub(re.escape(needle), " ", text, flags=re.IGNORECASE)
 
 
+# document_type values that are pure containers/placeholders and carry no
+# information as a filename prefix.  Distinct from _GENERIC_WORDS, which also
+# lists real business types (合同/报告/发票) that must stay in the name.
+_GENERIC_DOCUMENT_TYPES = {
+    "图片", "图像", "照片", "截图", "屏幕截图", "视频", "音频",
+    "其他", "其它", "未知", "待定", "杂项", "临时", "临时文件", "归档",
+    "文件", "文档", "资料", "附件", "正文", "内容", "副本", "拷贝",
+    "新建", "未命名", "无标题", "通用", "材料",
+}
+
+
+# Trailing words that are modifiers/adjectives rather than a noun: if removing
+# a type word leaves one of these at the end, the noun head was chopped off.
+_TRAILING_MODIFIERS = (
+    "普通", "电子", "专用", "增值", "增值税", "一般", "普通电子", "普通发票",
+    "卷票", "定额", "通用", "正式", "标准", "年度", "季度", "月度", "综合",
+)
+
+
+def _strip_leaves_incomplete(title: str, document_type: str) -> bool:
+    """True when removing ``document_type`` from ``title`` would leave a broken remainder.
+
+    Two observed shapes:
+    - the type word is the trailing head noun -> remainder ends in a bare modifier
+      ("北京增值税电子普通发票" -> "北京增值税电子普通");
+    - the type word occurs more than once and stripping empties the brackets
+      ("电子发票（普通发票）—…" -> "电子 (普通 )—…").
+    """
+    dn = _norm(document_type)
+    if not dn:
+        return False
+    stripped = _remove_ci(title, document_type)
+    if stripped == title:
+        return False
+    remainder = _strip_edge_punct(stripped).strip()
+    rn = _norm(remainder)
+    if not rn:
+        return True
+    # brackets left behind by the removal whose content is empty or only a bare
+    # modifier ("电子 (普通 )" came from "电子发票(普通发票)")
+    for m in re.finditer(r"\(([^()]*)\)", stripped):
+        inner = _norm(m.group(1))
+        if not inner or any(inner in _norm(x) for x in _TRAILING_MODIFIERS):
+            return True
+    tn = _norm(title)
+    if tn.endswith(dn) and tn.count(dn) == 1:
+        return any(rn.endswith(_norm(m)) for m in _TRAILING_MODIFIERS)
+    return False
+
+
+def _is_generic_document_type(value: str) -> bool:
+    """True when a document_type is a contentless container/placeholder word."""
+    t = unicodedata.normalize("NFKC", str(value or "")).strip()
+    if not t:
+        return True
+    return _norm(t) in {_norm(w) for w in _GENERIC_DOCUMENT_TYPES}
+
+
 def is_generic_stem(stem: str) -> bool:
     """True for meaningless / camera / copy / anonymised names that carry no business meaning."""
     raw = unicodedata.normalize("NFKC", str(stem or "")).strip()
@@ -255,13 +356,26 @@ def derive_subject(
     if not isinstance(title, str) or not title.strip():
         return None
     t = unicodedata.normalize("NFKC", title).strip()
+    # A title that carries a file extension (e.g. "…10.41.47.png") must not leak it
+    # into the subject, or the final name ends up with a doubled ".png.png".
+    _stem, _ext = split_name(t)
+    if _ext and _ext.lower() in _KNOWN_TITLE_EXTENSIONS:
+        t = _stem
     t = _DATE_ANY_RE.sub(" ", t)
     if isinstance(document_type, str) and document_type.strip():
-        t = _remove_ci(t, document_type.strip())
+        dt_clean = document_type.strip()
+        # Stripping a type word is only safe when the remainder still reads as a
+        # noun phrase.  When the type word is the trailing head noun of the title
+        # ("北京增值税电子普通发票" -> "北京增值税电子普通"), the remainder ends in a
+        # bare modifier and is incomplete, so the title is kept intact instead.
+        if _strip_leaves_incomplete(t, dt_clean):
+            pass
+        else:
+            t = _remove_ci(t, dt_clean)
     for org in organizations or []:
         if isinstance(org, str) and len(org.strip()) >= 3:
             t = _remove_ci(t, org.strip())
-    t = _EDGE_PUNCT.sub("", t)
+    t = _strip_edge_punct(t)
     t = _WS.sub(" ", t).strip()
     t = t.strip(" ._-")
     if not t:
@@ -814,6 +928,12 @@ def suggest_base_name(
         if f == "original_name":
             continue
         v = values.get(f)
+        if f == "document_type" and v and _is_generic_document_type(v):
+            # A generic type word ("图片", "其他", "文档"...) carries no information;
+            # it must not become a fixed prefix on every name (observed: 45/72
+            # screenshot names prefixed "图片_").  Treat it as absent instead.
+            missing_fields.append(f)
+            continue
         if v:
             parts.append((f, v))
         else:

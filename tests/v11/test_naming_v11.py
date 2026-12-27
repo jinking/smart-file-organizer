@@ -325,3 +325,99 @@ def test_listing_profiles_evaluated_readable_and_bounded() -> None:
     assert r["quality"]["readable"] is True
     assert r["quality"]["longest_segment"] <= 60
     assert len(r["name"]) <= 90
+
+
+# --------------------------------------------------------------------------
+# A: title that carries a file extension must not produce a doubled extension
+# --------------------------------------------------------------------------
+def test_title_with_extension_does_not_double_extension() -> None:
+    from backend.naming.naming import derive_subject
+
+    assert derive_subject("LWScreenShot 2026-12-14 at 10.41.47.png", "图片", None, []) == "LWScreenShot at 10.41.47"
+    assert derive_subject("截屏2026-12-14 17.57.53.png", "图片", None, []) == "截屏 17.57.53"
+    # a dotted version is NOT an extension
+    assert derive_subject("Medical Report v1.2", "报告", None, []) == "Medical Report v1.2"
+
+    prof = make_profile(
+        "x",
+        document_type="图片",
+        title="LWScreenShot 2026-12-14 at 10.41.47.png",
+        basis="CONTENT",
+    )
+    # force a non-generic type so the template renders the subject
+    prof["document_type"] = "截图说明"
+    r = suggest_base_name(original_name="LWScreenShot 2026-12-14 at 10.41.47.png", profile=prof, policy=_policy())
+    assert not r["name"].lower().endswith(".png.png"), r["name"]
+    assert r["name"].count(".png") == 1
+
+
+# --------------------------------------------------------------------------
+# B: balanced brackets survive; only dangling edge brackets are stripped
+# --------------------------------------------------------------------------
+def test_subject_keeps_balanced_brackets() -> None:
+    from backend.naming.naming import derive_subject
+
+    assert derive_subject("电子发票（普通发票）", None, None, []) == "电子发票(普通发票)"
+    assert derive_subject("标题(含括号说明)", None, None, []) == "标题(含括号说明)"
+    assert derive_subject("(括号在首部)标题", None, None, []) == "(括号在首部)标题"
+    # dangling edge brackets are still removed
+    assert derive_subject("(未闭合", None, None, []) == "未闭合"
+    assert derive_subject("未闭合)", None, None, []) == "未闭合"
+
+
+# --------------------------------------------------------------------------
+# C: a generic document_type (图片/其他) is not used as a forced prefix
+# --------------------------------------------------------------------------
+def test_generic_document_type_not_prefixed() -> None:
+    prof = make_profile(
+        "x",
+        document_type="图片",
+        title="阴影面积挑战",
+        dates={"issue_date": "2026-12-05", "signed_date": None, "expiry_date": None},
+        basis="CONTENT",
+    )
+    r = suggest_base_name(original_name="d0001.png", profile=prof, policy=_policy(), folder="数学教学与题库")
+    assert not r["name"].startswith("图片_"), r["name"]
+    assert "阴影面积挑战" in r["name"]
+
+    # a real business type is still used as prefix
+    contract = make_profile(
+        "x",
+        document_type="合同",
+        title="设备采购合同",
+        dates={"issue_date": "2026-12-01", "signed_date": "2026-12-01", "expiry_date": None},
+        entities={"organizations": ["星河公司"], "persons": [], "projects": [], "products": [], "models": []},
+        identifiers={"document_number": None, "contract_number": "HT-1"},
+    )
+    rc = suggest_base_name(original_name="d0002.pdf", profile=contract, policy=_policy(), folder="商务资料")
+    assert "合同" in rc["name"], rc["name"]
+
+
+def test_head_noun_document_type_not_stripped_to_bare_modifier() -> None:
+    """A document_type that is the title's trailing head noun must not be removed when
+    the remainder would end in a bare modifier (电子普通 / 电子普通发票)."""
+    from backend.naming.naming import derive_subject
+
+    # stripping 发票 would leave "北京增值税电子普通" (ends in modifier 普通) -> keep title
+    assert derive_subject("北京增值税电子普通发票", "发票", None, []) == "北京增值税电子普通发票"
+    # ordinary cases: stripping still leaves a noun phrase -> stripped as before
+    assert derive_subject("医院后勤管理系统运维服务合同", "合同", None, []) == "医院后勤管理系统运维服务"
+    assert derive_subject("2026-12-01 项目启动会会议纪要", "会议纪要", None, []) == "项目启动会"
+    # a type word appearing twice whose removal empties/leaves a bare modifier in
+    # brackets is also left intact ("电子发票(普通发票)—…" -> "电子 (普通 )—…")
+    assert (
+        derive_subject("电子发票（普通发票）—北京大学人民医院 伤口敷贴", "发票", None, [])
+        == "电子发票(普通发票)—北京大学人民医院 伤口敷贴"
+    )
+
+    prof = make_profile(
+        "x",
+        document_type="发票",
+        title="北京增值税电子普通发票",
+        dates={"issue_date": "2026-04-27", "signed_date": None, "expiry_date": None},
+        identifiers={"document_number": "64731364", "contract_number": None},
+    )
+    r = suggest_base_name(original_name="发票.pdf", profile=prof, policy=_policy(), folder="发票税务与交易凭证")
+    assert "北京增值税电子普通发票" in r["name"], r["name"]
+    assert r["name"].endswith(".pdf")
+    assert r["quality"]["readable"] is True

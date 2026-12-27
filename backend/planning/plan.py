@@ -272,7 +272,9 @@ def build_plan_draft(
             entries.append(_skip_entry(f, f.get("skip_reason") or str(f.get("kind") or "NON_REGULAR").upper()))
             continue
         if state == "SKIPPED":
-            entries.append(_skip_entry(f, "USER_SKIPPED"))
+            # A file skipped by a system rule (e.g. SYSTEM_FILE, USER_EXCLUDED_DIR)
+            # keeps its own reason instead of being reported as a user skip.
+            entries.append(_skip_entry(f, f.get("skip_reason") or "USER_SKIPPED"))
             continue
         if state == "NEEDS_REVIEW" or d.get("needs_review"):
             entries.append(_skip_entry(f, "UNRESOLVED_REVIEW"))

@@ -166,3 +166,45 @@ def test_scan_excludes_dir_names_without_recursing(tmp_path):
     write_file(src2 / "OpenClaw_Backup", "x.json", "{}")
     outcome2 = scan_source(src2, "t2", exclude_dir_names=["openclaw_backup"])
     assert _by_path(outcome2)["OpenClaw_Backup"].status == "EXCLUDED"
+
+
+def test_system_files_are_skipped_not_discovered(tmp_path):
+    """OS/tool metadata files (.DS_Store, .localized, Thumbs.db, hidden dotfiles)
+    are marked SKIPPED/SYSTEM_FILE and never enter extraction/profiling."""
+    src = tmp_path / "src"
+    write_file(src, "keep.txt", "keep me")
+    write_file(src, ".DS_Store", "\x00\x01drop")
+    write_file(src, ".localized", "")
+    write_file(src, "Thumbs.db", "thumbs")
+    write_file(src, "desktop.ini", "[.ShellClassInfo]")
+    write_file(src, ".hidden-config", "secret")
+
+    outcome = scan_source(src, "t")
+    recs = _by_path(outcome)
+    for name in (".DS_Store", ".localized", "Thumbs.db", "desktop.ini", ".hidden-config"):
+        assert recs[name].status == "SKIPPED", name
+        assert recs[name].skip_reason == "SYSTEM_FILE", name
+    assert recs["keep.txt"].status == "DISCOVERED"
+    # system files are not hashed / type-detected (cheap skip before I/O work)
+    assert recs[".DS_Store"].detected_type is None
+
+
+def test_system_files_are_skipped_not_discovered(tmp_path):
+    """OS/tool metadata files (.DS_Store, .localized, Thumbs.db, hidden dotfiles)
+    are marked SKIPPED/SYSTEM_FILE and never enter extraction/profiling."""
+    src = tmp_path / "src"
+    write_file(src, "keep.txt", "keep me")
+    write_file(src, ".DS_Store", "\x00\x01drop")
+    write_file(src, ".localized", "")
+    write_file(src, "Thumbs.db", "thumbs")
+    write_file(src, "desktop.ini", "[.ShellClassInfo]")
+    write_file(src, ".hidden-config", "secret")
+
+    outcome = scan_source(src, "t")
+    recs = _by_path(outcome)
+    for name in (".DS_Store", ".localized", "Thumbs.db", "desktop.ini", ".hidden-config"):
+        assert recs[name].status == "SKIPPED", name
+        assert recs[name].skip_reason == "SYSTEM_FILE", name
+    assert recs["keep.txt"].status == "DISCOVERED"
+    # system files are not hashed / type-detected (cheap skip before I/O work)
+    assert recs[".DS_Store"].detected_type is None
