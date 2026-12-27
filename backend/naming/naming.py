@@ -47,6 +47,11 @@ _EDGE_PUNCT = re.compile(r"^[\s_\-—–·•,，、.。/\\:：;；()（）\[\]�
 KEY_FIELDS = {"document_number", "contract_number", "product_model", "version", "project"}
 _NON_KEY_TEXT_FIELDS = {"document_type", "subject", "title", "organization", "date"}
 
+# A single field segment (subject/title/organization/key token) longer than this
+# is treated as a concatenation smell: a listing of many products/models forced
+# into one part (e.g. 7 systems joined by "_" into one 60+ char segment).
+MAX_SEGMENT_LEN = 60
+
 _GENERIC_WORDS = {
     "产品", "文档", "文件", "报告", "合同", "扫描件", "资料", "附件", "正文", "内容",
     "材料", "通用", "图片", "图像", "副本", "拷贝", "新建", "未命名", "无标题",
@@ -207,12 +212,21 @@ def extract_key_tokens(
     add(ids.get("contract_number"))
     add(ids.get("document_number"))
     ents = p.get("entities") or {}
-    for m in ents.get("models") or []:
+    model_tokens = [m for m in (ents.get("models") or []) if isinstance(m, str) and m.strip()]
+    for m in model_tokens:
         add(m)
-    for prod in ents.get("products") or []:
-        s = str(prod or "")
-        if re.search(r"\d", s) and re.search(r"[A-Za-z]", s):
-            add(s)
+    # ``entities.products`` is normally a portfolio/listing (e.g. a bid response
+    # covering 7 systems) rather than a single unique identifier.  Treating every
+    # product as a mandatory key token bloats the name (observed: 7 products +
+    # number forced into a 120-char cap, pushing the subject/date out).  Keep a
+    # single representative product token, and only when there is no explicit
+    # model identifier to carry the identity.
+    if not model_tokens:
+        for prod in ents.get("products") or []:
+            s = str(prod or "")
+            if re.search(r"\d", s) and re.search(r"[A-Za-z]", s):
+                add(s)
+                break
     add(p.get("version"))
 
     sources: list[str] = []
@@ -388,17 +402,25 @@ def _dedupe_parts(
     return result
 
 
+# A document often lists many device models (a contract naming 18 models, a bid
+# covering 7 systems).  Only a bounded number of explicit model tokens may be
+# treated as mandatory "critical" identifiers, otherwise every model is forced
+# into the filename and the 120-char cap evicts the subject/date.
+MAX_CRITICAL_MODEL_TOKENS = 1
+
+
 def _critical_key_tokens(profile: dict[str, Any] | None, key_tokens: list[str]) -> list[str]:
     """Business-critical identifiers: project/contract numbers, models, versions."""
     p = profile or {}
     ids = p.get("identifiers") or {}
     ents = p.get("entities") or {}
+    models = [m for m in (ents.get("models") or []) if isinstance(m, str) and m.strip()]
     raw = [
         ids.get("project_number"),
         ids.get("contract_number"),
         ids.get("document_number"),
         p.get("version"),
-        *(ents.get("models") or []),
+        *models[:MAX_CRITICAL_MODEL_TOKENS],
     ]
     out: list[str] = []
     for val in raw:
@@ -414,10 +436,18 @@ def _critical_key_tokens(profile: dict[str, Any] | None, key_tokens: list[str]) 
     return out
 
 
+# Upper bound on how many key tokens may be appended after the template parts.
+# Keeps a multi-item product listing (e.g. a bid covering 7 systems) from
+# turning a short subject into a 120-char concatenation.
+MAX_APPENDED_KEY_TOKENS = 2
+
+
 def _append_missing_tokens(parts: list[tuple[str, str, str]], key_tokens: list[str]) -> list[str]:
     added: list[str] = []
     stem_norm = _norm("".join(v for _, v, _ in parts))
     for tok in key_tokens:
+        if len(added) >= MAX_APPENDED_KEY_TOKENS:
+            break
         nt = _norm(tok)
         if nt and nt not in stem_norm:
             safe = sanitize_component(tok, max_len=48, fallback="")
@@ -570,6 +600,10 @@ def evaluate_name_quality(
     if len(parts) > 6:
         score -= 10
         issues.append("TOO_MANY_SEGMENTS")
+    longest_segment = max((len(p) for p in parts), default=0)
+    if longest_segment > MAX_SEGMENT_LEN:
+        score -= 15
+        issues.append("SEGMENT_TOO_LONG")
     if not meaningful:
         score -= 25
         issues.append("NOT_READABLE")
@@ -582,6 +616,7 @@ def evaluate_name_quality(
         and not generic
         and not illegal
         and len(parts) <= 6
+        and longest_segment <= MAX_SEGMENT_LEN
         and len(_norm(stem)) >= 4
         and len(raw) <= max_len
     )
@@ -600,6 +635,7 @@ def evaluate_name_quality(
         "readable": readable,
         "meaningful_segments": len(meaningful),
         "length": len(raw),
+        "longest_segment": longest_segment,
         "issues": issues,
     }
 

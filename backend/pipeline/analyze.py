@@ -147,7 +147,12 @@ def analyze_task(
 
     # ---- 1. scan (checkpointed via scanned_at) ----
     if not task.get("scanned_at"):
-        outcome = scan_source(task["source_root"], task_id, exclude_dirs=[cfg.data_dir])
+        outcome = scan_source(
+            task["source_root"],
+            task_id,
+            exclude_dirs=[cfg.data_dir],
+            exclude_dir_names=list(getattr(cfg, "scan_exclude_dir_names", []) or []),
+        )
         store.insert_files(outcome.records)
         store.set_scanned(task_id)
         scanned_now = True

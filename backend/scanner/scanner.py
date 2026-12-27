@@ -88,9 +88,11 @@ def scan_source(
     task_id: str,
     *,
     exclude_dirs: list[str | Path] | None = None,
+    exclude_dir_names: list[str] | None = None,
 ) -> ScanOutcome:
     root = Path(source_root)
     excluded = {os.path.realpath(str(p)) for p in (exclude_dirs or [])}
+    excluded_names = {str(n).strip().lower() for n in (exclude_dir_names or []) if str(n).strip()}
     outcome = ScanOutcome()
     now = utc_now()
 
@@ -137,6 +139,16 @@ def scan_source(
                                 id=new_id(), task_id=task_id, original_name=name, relative_path=rel,
                                 kind="dir", size=0, mtime_ns=full.lstat().st_mtime_ns,
                                 status=FileStatus.EXCLUDED.value, skip_reason="APP_PRIVATE_DATA",
+                                created_at=now, updated_at=now,
+                            )
+                        )
+                        continue
+                    if name.lower() in excluded_names:
+                        add(
+                            FileRecord(
+                                id=new_id(), task_id=task_id, original_name=name, relative_path=rel,
+                                kind="dir", size=0, mtime_ns=full.lstat().st_mtime_ns,
+                                status=FileStatus.EXCLUDED.value, skip_reason="USER_EXCLUDED_DIR",
                                 created_at=now, updated_at=now,
                             )
                         )

@@ -118,3 +118,51 @@ def test_hash_file_matches_and_reports_missing(tmp_path):
     assert size == 3000 and mtime > 0
     sha2, _, _, err2 = hash_file(tmp_path / "missing.bin")
     assert sha2 is None and err2 and err2.startswith("STAT_ERROR")
+
+
+def test_scan_excludes_dir_names_without_recursing(tmp_path):
+    """Configurable directory-name exclusion: matched dir is EXCLUDED and its children are never scanned."""
+    src = tmp_path / "src"
+    write_file(src, "keep.txt", "keep me")
+    write_file(src / "backup_dump", "noise.jsonl", "{}")
+    write_file(src / "backup_dump", "secret.txt", "do not scan")
+    write_file(src / "nested" / "backup_dump", "deeper.txt", "also skipped")
+
+    outcome = scan_source(src, "t", exclude_dir_names=["backup_dump"])
+    recs = _by_path(outcome)
+    assert recs["backup_dump"].status == "EXCLUDED"
+    assert recs["backup_dump"].skip_reason == "USER_EXCLUDED_DIR"
+    assert recs["nested/backup_dump"].status == "EXCLUDED"
+    assert "backup_dump/noise.jsonl" not in recs
+    assert "backup_dump/secret.txt" not in recs
+    assert "nested/backup_dump/deeper.txt" not in recs
+    assert recs["keep.txt"].status == "DISCOVERED"
+    # case-insensitive name match
+    src2 = tmp_path / "src2"
+    write_file(src2 / "OpenClaw_Backup", "x.json", "{}")
+    outcome2 = scan_source(src2, "t2", exclude_dir_names=["openclaw_backup"])
+    assert _by_path(outcome2)["OpenClaw_Backup"].status == "EXCLUDED"
+
+
+def test_scan_excludes_dir_names_without_recursing(tmp_path):
+    """Configurable directory-name exclusion: matched dir is EXCLUDED and its children are never scanned."""
+    src = tmp_path / "src"
+    write_file(src, "keep.txt", "keep me")
+    write_file(src / "backup_dump", "noise.jsonl", "{}")
+    write_file(src / "backup_dump", "secret.txt", "do not scan")
+    write_file(src / "nested" / "backup_dump", "deeper.txt", "also skipped")
+
+    outcome = scan_source(src, "t", exclude_dir_names=["backup_dump"])
+    recs = _by_path(outcome)
+    assert recs["backup_dump"].status == "EXCLUDED"
+    assert recs["backup_dump"].skip_reason == "USER_EXCLUDED_DIR"
+    assert recs["nested/backup_dump"].status == "EXCLUDED"
+    assert "backup_dump/noise.jsonl" not in recs
+    assert "backup_dump/secret.txt" not in recs
+    assert "nested/backup_dump/deeper.txt" not in recs
+    assert recs["keep.txt"].status == "DISCOVERED"
+    # case-insensitive name match
+    src2 = tmp_path / "src2"
+    write_file(src2 / "OpenClaw_Backup", "x.json", "{}")
+    outcome2 = scan_source(src2, "t2", exclude_dir_names=["openclaw_backup"])
+    assert _by_path(outcome2)["OpenClaw_Backup"].status == "EXCLUDED"

@@ -197,3 +197,131 @@ def test_six_segment_contract_name_is_readable() -> None:
     name = "PRJ-XS-2027_设备采购合同_星枢软件工作室_星枢平台采购合同_HT-XS-2701_2027-08-08.txt"
     q = evaluate_name_quality(name, original_name="采购协议.txt", profile=prof)
     assert q["readable"] is True and q["semantic_duplicate_count"] == 0
+
+
+def test_products_listing_does_not_explode_name() -> None:
+    """Regression: a bid response listing many products must not concatenate every
+    product name into the filename (observed 120-char name pushed subject/date out)."""
+    prof = make_profile(
+        "x",
+        document_type="投标文件",
+        title="2026年医院后勤管理系统运维服务磋商响应文件",
+        dates={"issue_date": "2026-11-23", "signed_date": None, "expiry_date": None},
+        entities={
+            "organizations": ["北京中科医信科技有限公司"],
+            "persons": [],
+            "projects": ["2026年医院后勤管理系统运维服务"],
+            "products": [
+                "综合能耗智能监管系统V2.0",
+                "医疗废物全周期智能管理系统V1.0",
+                "智能水控管理系统V1.0",
+                "医用气体智能监测预警系统V1.0",
+                "公区照明监控管理系统V1.0",
+                "供配电监测管理系统V1.0",
+                "UPS智能监测管理系统V1.0",
+            ],
+            "models": [],
+        },
+        identifiers={"document_number": "SJT20261116-005", "contract_number": None},
+    )
+    tokens = extract_key_tokens(prof, "2026磋商响应文件-中科医信", prof["title"])
+    product_tokens = [t for t in tokens if t not in ("SJT20261116-005",)]
+    # only one representative product token may be kept (not the whole listing)
+    assert len(product_tokens) <= 1, product_tokens
+    assert "SJT20261116-005" in tokens
+    r = suggest_base_name(original_name="2026磋商响应文件-中科医信.docx", profile=prof, policy=_policy(), folder="合同授权与投标文件")
+    assert len(r["name"]) <= 80, (len(r["name"]), r["name"])
+    # subject stays in the name (not displaced by concatenated products)
+    assert "磋商响应文件" in r["name"]
+    assert "2026-11-23" in r["name"]
+    assert "SJT20261116-005" in r["name"]
+    # at most two appended key tokens after the template fields
+    assert len(r["key_tokens_added"]) <= 2
+
+
+def test_models_take_priority_over_product_listing() -> None:
+    """When an explicit model identifier exists, product listings are not key tokens."""
+    prof = make_profile(
+        "x",
+        document_type="产品检测报告",
+        title="XH-9000 产品检测报告",
+        entities={"organizations": [], "persons": [], "projects": [], "products": ["配套探头V1.0", "软件套件V2.0"], "models": ["XH-9000"]},
+    )
+    tokens = extract_key_tokens(prof, "scan", prof["title"])
+    assert "XH-9000" in tokens
+    assert not any("V1.0" in t or "V2.0" in t for t in tokens if t != "XH-9000")
+
+
+def test_models_listing_does_not_explode_name() -> None:
+    """Regression: a contract listing 18 device models must not concatenate all
+    model ids into the name (observed: 130-char target path, subject displaced)."""
+    models = [
+        "S5735S-L32ST4X-A", "S5720S-52P-LI-AC", "SM-WM-US", "SM-FM-VX", "SM-DT-LB500",
+        "SM-EEM-SF", "SM-SW-CEAM", "SM-SW-PSDM", "SM-GSR-CO2", "SM-PE-WAC",
+        "SM-SW-MWS", "SM-PM-DS", "SM-HS-MGS-1000", "SM-SW-GASM", "SM-HS-UPS-2000",
+        "SM-PE-COC-1027", "MW-D46-S1", "VC-A30-2U",
+    ]
+    prof = make_profile(
+        "x",
+        document_type="合同",
+        title="医院后勤管理系统运维服务合同",
+        dates={"issue_date": "2025-11-25", "signed_date": None, "expiry_date": None},
+        entities={"organizations": ["北京世纪坛医院"], "persons": [], "projects": [], "products": [], "models": models},
+        identifiers={"document_number": None, "contract_number": None},
+    )
+    r = suggest_base_name(
+        original_name="医院后勤管理系统运维服务合同20251125.docx", profile=prof, policy=_policy(), folder="合同授权与投标文件"
+    )
+    assert len(r["name"]) <= 90, (len(r["name"]), r["name"])
+    # the JSON code-token scan may still recover a couple of model ids, but only
+    # a bounded number is appended (MAX_APPENDED_KEY_TOKENS = 2), never the whole listing
+    present = [m for m in models if m in r["name"]]
+    assert len(present) <= 2, present
+    assert len(r["key_tokens_added"]) <= 2
+
+
+def test_quality_evaluator_flags_oversized_segment() -> None:
+    """Defence 1: a single over-long segment (concatenated products/models) must be
+    flagged SEGMENT_TOO_LONG and make the name unreadable."""
+    from backend.naming.naming import MAX_SEGMENT_LEN
+
+    one_part = (
+        "SJT20261116-005_综合能耗智能监管系统V2.0医疗废物全周期智能管理系统V1.0智能水控管理系统V1.0"
+        "医用气体智能监测预警系统V1.0公区照明监控管理系统V1.0供配电监测管理系统V1.0UPS智能监测管理系统V1.0.docx"
+    )
+    q = evaluate_name_quality(one_part, original_name="2026磋商响应文件-中科医信.docx")
+    assert "SEGMENT_TOO_LONG" in q["issues"]
+    assert q["readable"] is False
+    assert q["longest_segment"] > MAX_SEGMENT_LEN
+    # a legitimately long original title (not a concatenation) stays readable
+    legit = "把一本书做成 AI skill，挂闲鱼 ¥19.9、小红书 ¥99~199——保姆级教程，全部开源直接抄！_Claude Opus 4.8.md"
+    ql = evaluate_name_quality(legit, original_name="x.md")
+    assert "SEGMENT_TOO_LONG" not in ql["issues"]
+    assert ql["readable"] is True
+
+
+def test_listing_profiles_evaluated_readable_and_bounded() -> None:
+    """Defence 2: listing-type profiles must not be reported as 'not readable' by
+    accident, and the generated name must stay bounded."""
+    prof = make_profile(
+        "x",
+        document_type="投标文件",
+        title="2026年医院后勤管理系统运维服务磋商响应文件",
+        dates={"issue_date": "2026-11-23", "signed_date": None, "expiry_date": None},
+        entities={
+            "organizations": ["北京中科医信科技有限公司"],
+            "persons": [],
+            "projects": ["2026年医院后勤管理系统运维服务"],
+            "products": [
+                "综合能耗智能监管系统V2.0", "医疗废物全周期智能管理系统V1.0", "智能水控管理系统V1.0",
+                "医用气体智能监测预警系统V1.0", "公区照明监控管理系统V1.0", "供配电监测管理系统V1.0",
+                "UPS智能监测管理系统V1.0",
+            ],
+            "models": [],
+        },
+        identifiers={"document_number": "SJT20261116-005", "contract_number": None},
+    )
+    r = suggest_base_name(original_name="2026磋商响应文件-中科医信.docx", profile=prof, policy=_policy(), folder="合同授权与投标文件")
+    assert r["quality"]["readable"] is True
+    assert r["quality"]["longest_segment"] <= 60
+    assert len(r["name"]) <= 90

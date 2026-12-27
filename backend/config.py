@@ -108,6 +108,10 @@ class NamingConfig:
 class AppConfig:
     data_dir: Path = field(default_factory=default_data_dir)
     credentials_path: Path = field(default_factory=default_credentials_path)
+    # Directory *names* (not paths) excluded from scanning at any depth, e.g.
+    # machine backups or app-private dumps that must not be organized or sent
+    # to the remote model. Case-insensitive exact match on the entry name.
+    scan_exclude_dir_names: list[str] = field(default_factory=list)
     extraction: ExtractionConfig = field(default_factory=ExtractionConfig)
     llm: LLMConfig = field(default_factory=LLMConfig)
     ocr_cloud: OCRCloudConfig = field(default_factory=OCRCloudConfig)
@@ -140,6 +144,8 @@ def load_config(path: str | Path | None = None) -> AppConfig:
                 cfg.data_dir = Path(os.path.expanduser(app_tbl["data_dir"]))
             if "credentials_path" in app_tbl:
                 cfg.credentials_path = Path(os.path.expanduser(app_tbl["credentials_path"]))
+            if "scan_exclude_dir_names" in app_tbl:
+                cfg.scan_exclude_dir_names = [str(x) for x in app_tbl["scan_exclude_dir_names"]]
         if "extraction" in raw:
             _apply_table(cfg.extraction, raw["extraction"])
         if "llm" in raw:
